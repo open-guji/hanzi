@@ -1,0 +1,32 @@
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e ".[dev]"
+      - name: 单元测试与仓内数据自洽（不联网）
+        run: python -m pytest tests/ -q
+      - name: 小表里还没进库的边（只列出，不算失败）
+        run: python scripts/build_hanzi_db.py --pending
+
+  rebuild:
+    # 按清单的 sha 取回原始资料（公开域名，不要令牌），重建当前版，核对与仓里逐字节相同
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e .
+      - run: python scripts/build_hanzi_db.py --verify
+        env:
+          GUJI_DATA_HOME: ${{ runner.temp }}/guji-data

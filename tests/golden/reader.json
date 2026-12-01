@@ -1,0 +1,12532 @@
+{
+"by": "open_guji_cv.hanzi",
+"chars": {
+"㐀": {
+"family": {
+"丘": [
+"related|charcomp:rt|0",
+"variant|hydzd|1",
+"variant|twedu|1",
+"variant|unihan:kSemanticVariant|0",
+"variant|yitizi|0",
+"variant|zi:link|0"
+],
+"丠": [
+"variant|yitizi|0"
+],
+"坵": [
+"variant|yitizi|0"
+]
+},
+"family_all": [
+"丘",
+"丠",
+"坵"
+],
+"family_d2": [
+"㘳",
+"㙃",
+"丘",
+"业",
+"丛",
+"丠",
+"亡",
+"冀",
+"區",
+"坵",
+"坻",
+"塸",
+"孤",
+"扣",
+"拞",
+"邱",
+"龷",
+"𠀈",
+"𠀉",
+"𠀌",
+"𠔊",
+"𠤢",
+"𡊣",
+"𡍢",
+"𤤘",
+"𪲀",
+"𭎌"
+],
+"near": [],
+"near_ids": [],
+"pool": {
+"㐀": {
+"p": "㐀",
+"src": "piv"
+},
+"丘": {
+"p": "㐀",
+"src": "v,rt,zi"
+},
+"丠": {
+"p": "㐀",
+"src": "v"
+},
+"坵": {
+"p": "㐀",
+"src": "v"
+}
+},
+"regulars_of": [
+[
+"丘",
+[
+"hydzd",
+"twedu"
+]
+]
+],
+"variants_of": [
+[
+"丘",
+[
+"hydzd",
+"twedu",
+"unihan:kSemanticVariant",
+"yitizi"
+]
+],
+[
+"丠",
+[
+"yitizi"
+]
+],
+[
+"坵",
+[
+"yitizi"
+]
+]
+]
+},
+"㘀": {
+"family": {
+"𠹠": [
+"variant|twedu|1"
+]
+},
+"family_all": [
+"𠹠"
+],
+"family_d2": [
+"𠹠"
+],
+"near": [],
+"near_ids": [],
+"pool": {
+"㘀": {
+"p": "㘀",
+"src": "piv"
+},
+"𠹠": {
+"p": "㘀",
+"src": "v"
+}
+},
+"regulars_of": [],
+"variants_of": [
+[
+"𠹠",
+[
+"twedu"
+]
+]
+]
+},
+"㠁": {
+"family": {
+"嵾": [
+"related|charcomp:rt|0",
+"variant|hydzd|1",
+"variant|twedu|1",
+"variant|zi:link|0"
+],
+"𡼶": [
+"variant|zi:link|0"
+],
+"𫶅": [
+"variant|zi:link|0"
+]
+},
+"family_all": [
+"嵾",
+"𡼶",
+"𫶅"
+],
+"family_d2": [
+"㟥",
+"參",
+"嵾",
+"𡼶",
+"𫶅"
+],
+"near": [],
+"near_ids": [],
+"pool": {
+"㠁": {
+"p": "㠁",
+"src": "piv"
+},
+"嵾": {
+"p": "㠁",
+"src": "v,rt,zi"
+},
+"𡼶": {
+"p": "㠁",
+"src": "zi"
+},
+"𫶅": {
+"p": "㠁",
+"src": "v,zi"
+}
+},
+"regulars_of": [
+[
+"嵾",
+[
+"hydzd",
+"twedu"
+]
+]
+],
+"variants_of": [
+[
+"嵾",
+[
+"hydzd",
+"twedu"
+]
+],
+[
+"𫶅",
+[
+"cjkvi-simplified",
+"unihan:kSimplifiedVariant",
+"unihan:kTraditionalVariant"
+]
+]
+]
+},
+"㧿": {
+"family": {
+"摐": [
+"related|charcomp:rt|0",
+"variant|hydzd|1",
+"variant|twedu|1"
+]
+},
+"family_all": [
+"摐"
+],
+"family_d2": [
+"摐",
+"𢰑",
+"𪭢"
+],
+"near": [],
+"near_ids": [],
+"pool": {
+"㧿": {
+"p": "㧿",
+"src": "piv"
+},
+"摐": {
+"p": "㧿",
+"src": "v,rt"
+}
+},
+"regulars_of": [
+[
+"摐",
+[
+"hydzd",
+"twedu"
+]
+]
+],
+"variants_of": [
+[
+"摐",
+[
+"hydzd",
+"twedu"
+]
+]
+]
+},
+"㫖": {
+"family": {
+"旨": [
+"related|charcomp:rt|0",
+"variant|local:keben|1",
+"variant|zi:link|0"
+],
+"𡗶": [
+"variant|zi:link|0"
+],
+"𮌈": [
+"variant|zi:GZ|1"
+]
+},
+"family_all": [
+"旨",
+"𡗶",
+"𮌈"
+],
+"family_d2": [
+"㫑",
+"丄",
+"勤",
+"忐",
+"恉",
+"指",
+"旨",
+"群",
+"肯",
+"𠤔",
+"𠩊",
+"𠮛",
+"𡗶",
+"𡱔",
+"𣅀",
+"𣅌",
+"𣥜",
+"𤮻",
+"𨑗",
+"𫯝",
+"𫶸",
+"𭆦",
+"𭆽",
+"𭥍",
+"𭥎",
+"𮌈",
+"𰀏"
+],
+"near": [
+[
+"昔",
+"visual",
+0.9647,
+""
+],
+[
+"𦊨",
+"visual",
+0.962,
+""
+],
+[
+"𣙗",
+"visual",
+0.9616,
+""
+],
+[
+"𥙐",
+"visual",
+0.9613,
+""
+],
+[
+"𢦤",
+"visual",
+0.961,
+""
+]
+],
+"near_ids": [
+[
+"冑",
+"atom1",
+0.8333,
+"多一个原子: 冂"
+],
+[
+"卓",
+"atom1",
+0.8333,
+"多一个原子: 丨"
+],
+[
+"厘",
+"atom1",
+0.8333,
+"多一个原子: 厂"
+]
+],
+"pool": {
+"㫖": {
+"p": "㫖",
+"src": "piv"
+},
+"旨": {
+"p": "㫖",
+"src": "v,rt,zi"
+},
+"昔": {
+"p": "㫖",
+"src": "near"
+},
+"𡗶": {
+"p": "㫖",
+"src": "zi"
+},
+"𢦤": {
+"p": "㫖",
+"src": "near"
+},
+"𣙗": {
+"p": "㫖",
+"src": "near"
+},
+"𥙐": {
+"p": "㫖",
+"src": "near"
+},
+"𦊨": {
+"p": "㫖",
+"src": "near"
+},
+"𮌈": {
+"p": "㫖",
+"src": "zi"
+}
+},
+"regulars_of": [
+[
+"旨",
+[
+"local:keben"
+]
+],
+[
+"𮌈",
+[
+"zi:GZ"
+]
+]
+],
+"variants_of": [
+[
+"旨",
+[
+"local:keben"
+]
+]
+]
+},
+"㯦": {
+"family": {
+"棋": [
+"related|charcomp:rt|0",
+"variant|hydzd|1",
+"variant|twedu|1"
+]
+},
+"family_all": [
+"棋"
+],
+"family_d2": [
+"䃆",
+"核",
+"棊",
+"棋",
+"檱",
+"櫀",
+"碁",
+"簯",
+"該",
+"𬂻"
+],
+"near": [],
+"near_ids": [],
+"pool": {
+"㯦": {
+"p": "㯦",
+"src": "piv"
+},
+"棋": {
+"p": "㯦",
+"src": "v,rt"
+}
+},
+"regulars_of": [
+[
+"棋",
+[
+"hydzd",
+"twedu"
+]
+]
+],
+"variants_of": [
+[
+"棋",
+[
+"hydzd",
+"twedu"
+]
+]
+]
+},
+"㷣": {
+"family": {
+"𤏽": [
+"variant|charcomp:rt|0",
+"variant|twedu|1",
+"variant|twedu|1"
+]
+},
+"family_all": [
+"𤏽"
+],
+"family_d2": [
+"𤏽"
+],
+"near": [],
+"near_ids": [],
+"pool": {
+"㷣": {
+"p": "㷣",
+"src": "piv"
+},
+"𤏽": {
+"p": "㷣",
+"src": "v,rt"
+}
+},
+"regulars_of": [
+[
+"𤏽",
+[
+"twedu"
+]
+]
+],
+"variants_of": [
+[
+"𤏽",
+[
+"twedu"
+]
+]
+]
+},
+"㿧": {
+"family": {
+"嚋": [
+"related|charcomp:rt|0",
+"variant|twedu|1"
+],
+"搗": [
+"variant|charcomp:rt|0"
+],
+"疇": [
+"variant|charcomp:rt|0",
+"variant|hydzd|1",
+"variant|zi:link|0"
+],
+"譸": [
+"variant|charcomp:rt|0",
+"variant|hydzd|1",
+"variant|zi:link|0"
+],
+"𤽯": [
+"related|charcomp:rt|0",
+"variant|twedu|1",
+"variant|yitizi|0",
+"variant|zi:link|0"
+],
+"𤾊": [
+"related|charcomp:rt|0",
+"variant|twedu|1"
+],
+"𤾦": [
+"related|charcomp:rt|0",
+"variant|twedu|1"
+]
+},
+"family_all": [
+"嚋",
+"搗",
+"疇",
+"譸",
+"𤽯",
+"𤾊",
+"𤾦"
+],
+"family_d2": [
+"㧅",
+"㨶",
+"侜",
+"倒",
+"儔",
+"嚋",
+"捣",
+"捯",
+"搗",
+"擣",
+"檮",
+"畤",
+"畴",
+"疇",
+"籌",
+"譸",
+"诪",
+"酬",
+"﨩",
+"𠝽",
+"𠷎",
+"𠼡",
+"𠾉",
+"𡃮",
+"𡆓",
+"𢏚",
+"𢐉",
+"𢑔",
+"𢑜",
+"𢭏",
+"𢶈",
+"𢷬",
+"𣋬",
+"𤲮",
+"𤽯",
+"𤾊",
+"𤾦",
+"𦦰",
+"𦦺",
+"𦦾",
+"𧪀",
+"𨤷",
+"𫮖",
+"𬢪",
+"𭻪",
+"𰣚",
+"𱒦",
+"𱰿"
+],
+"near": [],
+"near_ids": [],
+"pool": {
+"㿧": {
+"p": "㿧",
+"src": "piv"
+},
+"嚋": {
+"p": "㿧",
+"src": "v,rt"
+},
+"搗": {
+"p": "㿧",
+"src": "rt"
+},
+"疇": {
+"p": "㿧",
+"src": "v,rt,zi"
+},
+"譸": {
+"p": "㿧",
+"src": "v,rt,zi"
+},
+"𤽯": {
+"p": "㿧",
+"src": "v,rt,zi"
+},
+"𤾊": {
+"p": "㿧",
+"src": "v,rt"
+},
+"𤾦": {
+"p": "㿧",
+"src": "v,rt"
+}
+},
+"regulars_of": [
+[
+"疇",
+[
+"hydzd"
+]
+]
+],
+"variants_of": [
+[
+"嚋",
+[
+"twedu"
+]
+],
+[
+"疇",
+[
+"hydzd"
+]
+],
+[
+"譸",
+[
+"hydzd"
+]
+],
+[
+"𤽯",
+[
+"cjkvi-simplified",
+"twedu",
+"unihan:kSimplifiedVariant",
+"unihan:kTraditionalVariant",
+"yitizi"
+]
+],
+[
+"𤾊",
+[
+"twedu"
+]
+],
+[
+"𤾦",
+[
+"twedu"
+]
+]
+]
+},
+"䈂": {
+"family": {
+"笄": [
+"variant|charcomp:rt|0",
+"variant|hydzd|1",
+"variant|twedu|1"
+],
+"𠚙": [
+"related|charcomp:rt|0",
+"variant|hydzd|1"
+]
+},
+"family_all": [
+"笄",
+"𠚙"
+],
+"family_d2": [
+"笄",
+"筓",
+"𠚙",
+"𥬆"
+],
+"near": [
+[
+"笄",
+"slot",
+0.9826,
+"⿱:B:并/开"
+],
+[
+"筓",
+"slot",
+0.9814,
+"⿱:B:并/幵"
+],
+[
+"箕",
+"slot",
+0.96,
+"⿱:B:并/其"
+],
+[
+"𦊨",
+"visual",
+0.9578,
+""
+],
+[
+"𥙐",
+"visual",
+0.9571,
+""
+]
+],
+"near_ids": [],
+"pool": {
+"䈂": {
+"p": "䈂",
+"src": "piv"
+},
+"笄": {
+"p": "䈂",
+"src": "v,rt,near"
+},
+"筓": {
+"p": "䈂",
+"src": "near"
+},
+"箕": {
+"p": "䈂",
+"src": "near"
+},
+"𠚙": {
+"p": "䈂",
+"src": "v,rt"
+},
+"𥙐": {
+"p": "䈂",
+"src": "near"
+},
+"𦊨": {
+"p": "䈂",
+"src": "near"
+}
+},
+"regulars_of": [
+[
+"笄",
+[
+"twedu"
+]
+]
+],
+"variants_of": [
+[
+"笄",
+[
+"hydzd",
+"twedu"
+]
+],
+[
+"𠚙",
+[
+"hydzd"
+]
+]
+]
+},
+"䐍": {
+"family": {
+"䐢": [
+"related|charcomp:rt|0",
+"variant|hydzd|1",
+"variant|twedu|1"
+],
+"脰": [
+"related|charcomp:rt|0",
+"variant|twedu|1"
+]
+},
+"family_all": [
+"䐢",
+"脰"
+],
+"family_d2": [
+"䐢",
+"脰",
+"𦚲",
+"𦛑",
+"𦛴",
+"𦜻",
+"𦣓",
+"𰖉",
+"𰮙"
+],
+"near": [],
+"near_ids": [],
+"pool": {
+"䐍": {
+"p": "䐍",
+"src": "piv"
+},
+"䐢": {
+"p": "䐍",
+"src": "v,rt"
+},
+"脰": {
+"p": "䐍",
+"src": "v,rt"
+}
+},
+"regulars_of": [
+[
+"䐢",
+[
+"hydzd",
+"twedu"
+]
+],
+[
+"脰",
+[
+"twedu"
+]
+]
+],
+"variants_of": [
+[
+"䐢",
+[
+"hydzd",
+"twedu"
+]
+],
+[
+"脰",
+[
+"twedu"
+]
+]
+]
+},
+"䘩": {
+"family": {
+"㡄": [
+"related|charcomp:rt|0",
+"variant|hydzd|1",
+"variant|twedu|1"
+],
+"袨": [
+"related|charcomp:rt|0",
+"variant|hydzd|1",
+"variant|twedu|1"
+]
+},
+"family_all": [
+"㡄",
+"袨"
+],
+"family_d2": [
+"㡄",
+"衒",
+"袨"
+],
+"near": [],
+"near_ids": [],
+"pool": {
+"㡄": {
+"p": "䘩",
+"src": "v,rt"
+},
+"䘩": {
+"p": "䘩",
+"src": "piv"
+},
+"袨": {
+"p": "䘩",
+"src": "v,rt"
+}
+},
+"regulars_of": [
+[
+"㡄",
+[
+"hydzd",
+"twedu"
+]
+],
+[
+"袨",
+[
+"hydzd",
+"twedu"
+]
+]
+],
+"variants_of": [
+[
+"㡄",
+[
+"hydzd",
+"twedu"
+]
+],
+[
+"袨",
+[
+"hydzd",
+"twedu"
+]
+]
+]
+},
+"䠱": {
+"family": {
+"蠋": [
+"related|charcomp:rt|0",
+"variant|hydzd|1"
+],
+"躅": [
+"related|charcomp:rt|0",
+"variant|twedu|1",
+"variant|unihan:kSemanticVariant|0",
+"variant|yitizi|0"
+],
+"𨅛": [
+"variant|yitizi|0"
+]
+},
+"family_all": [
+"蠋",
+"躅",
+"𨅛"
+],
+"family_d2": [
+"畜",
+"蜀",
+"蠋",
+"蠾",
+"躅",
+"𨁿",
+"𨄃",
+"𨅛"
+],
+"near": [],
+"near_ids": [],
+"pool": {
+"䠱": {
+"p": "䠱",
+"src": "piv"
+},
+"蠋": {
+"p": "䠱",
+"src": "v,rt"
+},
+"躅": {
+"p": "䠱",
+"src": "v,rt"
+},
+"𨅛": {
+"p": "䠱",
+"src": "v"
+}
+},
+"regulars_of": [
+[
+"蠋",
+[
+"hydzd"
+]
+],
+[
+"躅",
+[
+"twedu"
+]
+]
+],
+"variants_of": [
+[
+"蠋",
+[
+"hydzd"
+]
+],
+[
+"躅",
+[
+"twedu",
+"unihan:kSemanticVariant",
+"yitizi"
+]
+],
+[
+"𨅛",
+[
+"cjkvi-simplified",
+"unihan:kSimplifiedVariant",
+"unihan:kTraditionalVariant",
+"yitizi"
+]
+]
+]
+},
+"䨨": {
+"family": {
+"頤": [
+"variant|charcomp:rt|0",
+"variant|hydzd|1",
+"variant|zi:link|0"
+]
+},
+"family_all": [
+"頤"
+],
+"family_d2": [
+"㶊",
+"頉",
+"頙",
+"頣",
+"頤",
+"頥",
+"顊",
+"颐",
+"𦣝",
+"𦣞",
+"𩑪",
+"𩒫",
+"𩠛",
+"𩠝",
+"𩠞",
+"𩠡",
+"𩠢",
+"𫆺",
+"𮨈",
+"𱼧"
+],
+"near": [],
+"near_ids": [],
+"pool": {
+"䨨": {
+"p": "䨨",
+"src": "piv"
+},
+"頤": {
+"p": "䨨",
+"src": "v,rt,zi"
+}
+},
+"regulars_of": [
+[
+"頤",
+[
+"hydzd"
+]
+]
+],
+"variants_of": [
+[
+"頤",
+[
+"hydzd"
+]
+]
+]
+},
+"䰞": {
+"family": {
+"煑": [
+"variant|zi:link|0"
+],
+"煮": [
+"related|charcomp:rt|0",
+"variant|hydzd|1",
+"variant|twedu|1",
+"variant|unihan:kSemanticVariant|0",
+"variant|zi:link|0"
+]
+},
+"family_all": [
+"煑",
+"煮"
+],
+"family_d2": [
+"庶",
+"煑",
+"煮",
+"𢐼",
+"𣎧",
+"𤆯",
+"𤋯",
+"𤌄",
+"𤑜",
+"𤑨",
+"𩱰",
+"𭧶"
+],
+"near": [],
+"near_ids": [],
+"pool": {
+"䰞": {
+"p": "䰞",
+"src": "piv"
+},
+"煑": {
+"p": "䰞",
+"src": "zi"
+},
+"煮": {
+"p": "䰞",
+"src": "v,rt,zi"
+}
+},
+"regulars_of": [
+[
+"煮",
+[
+"hydzd",
+"twedu"
+]
+]
+],
+"variants_of": [
+[
+"煮",
+[
+"hydzd",
+"twedu",
+"unihan:kSemanticVariant"
+]
+]
+]
+},
+"丰": {
+"family": {
+"䒠": [
+"related|charcomp:rt|0",
+"variant|hydzd|1",
+"variant|twedu|1"
+],
+"丯": [
+"variant|charcomp:rt|0",
+"variant|twedu|1",
+"variant|zi:TVAR|1",
+"variant|zi:link|0"
+],
+"仹": [
+"variant|charcomp:rt|0",
+"variant|hydzd|1",
+"variant|zi:link|0"
+],
+"封": [
+"variant|charcomp:rt|0"
+],
+"豊": [
+"variant|yitizi|0"
+],
+"豐": [
+"variant|charcomp:rt|0",
+"variant|twedu|1",
+"variant|yitizi|0",
+"variant|zi:link|0"
+],
+"風": [
+"variant|zi:link|0"
+],
+"龵": [
+"variant|zi:TVAR|1",
+"variant|zi:link|0"
+],
+"𡴀": [
+"related|charcomp:rt|0",
+"variant|hydzd|1",
+"variant|twedu|1",
+"variant|zi:link|0"
+],
+"𡴇": [
+"related|charcomp:rt|0",
+"variant|hydzd|1",
+"variant|zi:link|0"
+],
+"𡵄": [
+"variant|zi:GHZH|1",
+"variant|zi:link|0"
+],
+"𫵮": [
+"related|charcomp:rt|0",
+"variant|zi:FZK|1",
+"variant|zi:link|0"
+]
+},
+"family_all": [
+"䒠",
+"丯",
+"仹",
+"封",
+"豊",
+"豐",
+"風",
+"龵",
+"𡴀",
+"𡴇",
+"𡵄",
+"𫵮"
+],
+"family_d2": [
+"㞷",
+"䒠",
+"丯",
+"介",
+"仹",
+"凨",
+"凬",
+"凮",
+"夆",
+"封",
+"峯",
+"手",
+"檒",
+"甡",
+"瘋",
+"禮",
+"芥",
+"諷",
+"豊",
+"豐",
+"酆",
+"醴",
+"闏",
+"風",
+"飌",
+"风",
+"麷",
+"龵",
+"𠂡",
+"𠓢",
+"𠘨",
+"𠘴",
+"𠘾",
+"𠙄",
+"𠙈",
+"𠙊",
+"𠙗",
+"𡉘",
+"𡉚",
+"𡊋",
+"𡊽",
+"𡎈",
+"𡴀",
+"𡴇",
+"𡵄",
+"𣍈",
+"𤲊",
+"𦵯",
+"𧯮",
+"𧯽",
+"𨒷",
+"𩙐",
+"𩙣",
+"𪢽",
+"𫡗",
+"𫵮",
+"𬏆",
+"𭂱",
+"𭔵",
+"𭖒",
+"𮙘",
+"𰉨",
+"𰢷",
+"𱛣",
+"𲋄"
+],
+"near": [
+[
+"羊",
+"visual",
+0.9562,
+""
+],
+[
+"半",
+"slot",
+0.9537,
+"⿻:A:十/⺌"
+],
+[
+"聿",
+"slot",
+0.9496,
+"⿻:A:十/肀"
+]
+],
+"near_ids": [
+[
+"㫖",
+"atom1",
+0.8,
+"多一个原子: 囗"
+],
+[
+"主",
+"atom1",
+0.8,
+"多一个原子: 丶"
+],
+[
+"乍",
+"atom1",
+0.8,
+"多一个原子: 丿"
+]
+],
+"pool": {
+"䒠": {
+"p": "丰",
+"src": "v,rt"
+},
+"丯": {
+"p": "丰",
+"src": "v,rt,zi"
+},
+"丰": {
+"p": "丰",
+"src": "piv"
+},
+"仹": {
+"p": "丰",
+"src": "v,rt,zi"
+},
+"半": {
+"p": "丰",
+"src": "near"
+},
+"封": {
+"p": "丰",
+"src": "rt"
+},
+"羊": {
+"p": "丰",
+"src": "near"
+},
+"聿": {
+"p": "丰",
+"src": "near"
+},
+"豊": {
+"p": "丰",
+"src": "v"
+},
+"豐": {
+"p": "丰",
+"src": "v,rt,zi"
+},
+"風": {
+"p": "丰",
+"src": "zi"
+},
+"龵": {
+"p": "丰",
+"src": "zi"
+},
+"𡴀": {
+"p": "丰",
+"src": "v,rt,zi"
+},
+"𡴇": {
+"p": "丰",
+"src": "v,rt,zi"
+},
+"𡵄": {
+"p": "丰",
+"src": "zi"
+},
+"𫵮": {
+"p": "丰",
+"src": "rt,zi"
+}
+},
+"regulars_of": [
+[
+"丯",
+[
+"twedu",
+"zi:TVAR"
+]
+],
+[
+"豐",
+[
+"cjkvi-simplified",
+"hydzd",
+"twedu",
+"unihan:kSimplifiedVariant",
+"unihan:kTraditionalVariant"
+]
+]
+],
+"variants_of": [
+[
+"䒠",
+[
+"hydzd",
+"twedu"
+]
+],
+[
+"丯",
+[
+"twedu"
+]
+],
+[
+"仹",
+[
+"hydzd"
+]
+],
+[
+"豊",
+[
+"yitizi"
+]
+],
+[
+"豐",
+[
+"cjkvi-simplified",
+"hydzd",
+"twedu",
+"unihan:kSimplifiedVariant",
+"unihan:kTraditionalVariant",
+"yitizi"
+]
+],
+[
+"𡴀",
+[
+"hydzd",
+"twedu"
+]
+],
+[
+"𡴇",
+[
+"hydzd"
+]
+]
+]
+},
+"互": {
+"family": {
+"㸦": [
+"related|charcomp:rt|0",
+"variant|hydzd|1",
+"variant|twedu|1",
+"variant|zi:link|0"
+],
+"䇘": [
+"variant|charcomp:rt|0",
+"variant|hydzd|1",
+"variant|zi:link|0"
+],
+"枑": [
+"variant|charcomp:rt|0",
+"variant|hydzd|1",
+"variant|zi:link|0"
+],
+"氐": [
+"variant|charcomp:rt|0",
+"variant|twedu|1",
+"variant|zi:TVAR|1",
+"variant|zi:link|0"
+],
+"牙": [
+"variant|zi:GHZR|1",
+"variant|zi:link|0"
+],
+"𠀕": [
+"related|charcomp:rt|0",
+"variant|hydzd|1"
+],
+"𢆰": [
+"variant|zi:link|0"
+],
+"𢜜": [
+"variant|zi:link|0"
+]
+},
+"family_all": [
+"㸦",
+"䇘",
+"枑",
+"氐",
+"牙",
+"𠀕",
+"𢆰",
+"𢜜"
+],
+"family_d2": [
+"㸦",
+"䇘",
+"䊺",
+"亙",
+"伢",
+"低",
+"底",
+"弖",
+"抵",
+"枑",
+"柢",
+"氐",
+"牙",
+"芽",
+"衙",
+"雅",
+"齖",
+"𠀅",
+"𠀕",
+"𢆰",
+"𢎮",
+"𢎶",
+"𢚪",
+"𢜜",
+"𣏛",
+"𣏳",
+"𤘆",
+"𤘈",
+"𤘉",
+"𤘋",
+"𤘍",
+"𥫻",
+"𥾙",
+"𨈏",
+"𨈑",
+"𬌘",
+"𬺷",
+"𮨸",
+"𤘈",
+"𰁘",
+"𰚷"
+],
+"near": [
+[
+"五",
+"slot",
+0.9591,
+"⿱:B:彑/丄𠃍"
+],
+[
+"亘",
+"slot",
+0.9585,
+"⿱:B:旦/彑"
+],
+[
+"瓦",
+"slot",
+0.9514,
+"⿱:B:𠄌㇈丶/彑"
+]
+],
+"near_ids": [],
+"pool": {
+"㸦": {
+"p": "互",
+"src": "v,rt,zi"
+},
+"䇘": {
+"p": "互",
+"src": "v,rt,zi"
+},
+"互": {
+"p": "互",
+"src": "piv"
+},
+"五": {
+"p": "互",
+"src": "near"
+},
+"亘": {
+"p": "互",
+"src": "near"
+},
+"枑": {
+"p": "互",
+"src": "v,rt,zi"
+},
+"氐": {
+"p": "互",
+"src": "v,rt,zi"
+},
+"牙": {
+"p": "互",
+"src": "zi"
+},
+"瓦": {
+"p": "互",
+"src": "near"
+},
+"𠀕": {
+"p": "互",
+"src": "v,rt"
+},
+"𢆰": {
+"p": "互",
+"src": "zi"
+},
+"𢜜": {
+"p": "互",
+"src": "zi"
+}
+},
+"regulars_of": [
+[
+"䇘",
+[
+"hydzd"
+]
+],
+[
+"枑",
+[
+"hydzd"
+]
+],
+[
+"氐",
+[
+"twedu",
+"zi:TVAR"
+]
+]
+],
+"variants_of": [
+[
+"㸦",
+[
+"hydzd",
+"twedu"
+]
+],
+[
+"䇘",
+[
+"hydzd"
+]
+],
+[
+"枑",
+[
+"hydzd"
+]
+],
+[
+"氐",
+[
+"twedu"
+]
+],
+[
+"𠀕",
+[
+"hydzd"
+]
+]
+]
+},
+"俶": {
+"family": {
+"倜": [
+"variant|charcomp:rt|0",
+"variant|hydzd|1"
+],
+"埱": [
+"variant|charcomp:rt|0",
+"variant|hydzd|1"
+]
+},
+"family_all": [
+"倜",
+"埱"
+],
+"family_d2": [
+"侏",
+"倜",
+"埱",
+"徟",
+"透"
+],
+"near": [
+[
+"淑",
+"slot",
+0.9627,
+"⿰:L:亻/氵"
+],
+[
+"椒",
+"slot",
+0.9601,
+"⿰:L:亻/木"
+],
+[
+"倣",
+"slot",
+0.9543,
+"⿰:R:叔/放"
+],
+[
+"似",
+"slot",
+0.9474,
+"⿰:R:叔/以"
+]
+],
+"near_ids": [
+[
+"歩",
+"atom1",
+0.8889,
+"多一个原子: 又"
+],
+[
+"椒",
+"slot",
+0.5,
+"槽位差: 亻/木"
+],
+[
+"淑",
+"slot",
+0.5,
+"槽位差: 亻/氵"
+]
+],
+"pool": {
+"似": {
+"p": "俶",
+"src": "near"
+},
+"俶": {
+"p": "俶",
+"src": "piv"
+},
+"倜": {
+"p": "俶",
+"src": "v,rt"
+},
+"倣": {
+"p": "俶",
+"src": "near"
+},
+"埱": {
+"p": "俶",
+"src": "v,rt"
+},
+"椒": {
+"p": "俶",
+"src": "near"
+},
+"淑": {
+"p": "俶",
+"src": "near"
+}
+},
+"regulars_of": [
+[
+"倜",
+[
+"hydzd"
+]
+]
+],
+"variants_of": [
+[
+"倜",
+[
+"hydzd"
+]
+],
+[
+"埱",
+[
+"hydzd"
+]
+]
+]
+},
+"凃": {
+"family": {
+"塗": [
+"variant|yitizi|0"
+],
+"涂": [
+"related|charcomp:rt|0",
+"variant|hydzd|1",
+"variant|twedu|1",
+"variant|yitizi|0",
+"variant|zi:link|0"
+]
+},
+"family_all": [
+"塗",
+"涂"
+],
+"family_d2": [
+"㙦",
+"㶆",
+"塗",
+"屠",
+"嵞",
+"徒",
+"悇",
+"涂",
+"滁",
+"突",
+"荼",
+"途",
+"鍍",
+"𡌆",
+"𡌘",
+"𡍼",
+"𡒎",
+"𪞡",
+"𪶢",
+"𭏚",
+"𱦑",
+"𱧕"
+],
+"near": [],
+"near_ids": [
+[
+"涂",
+"atom1",
+0.8889,
+"多一个原子: 丶"
+],
+[
+"㓗",
+"slot",
+0.5,
+"槽位差: 絜/余"
+],
+[
+"冮",
+"slot",
+0.5,
+"槽位差: 工/余"
+]
+],
+"pool": {
+"凃": {
+"p": "凃",
+"src": "piv"
+},
+"塗": {
+"p": "凃",
+"src": "v"
+},
+"涂": {
+"p": "凃",
+"src": "v,rt,zi"
+}
+},
+"regulars_of": [
+[
+"涂",
+[
+"hydzd",
+"twedu"
+]
+]
+],
+"variants_of": [
+[
+"塗",
+[
+"yitizi"
+]
+],
+[
+"涂",
+[
+"hydzd",
+"twedu",
+"yitizi"
+]
+]
+]
+},
+"却": {
+"family": {
+"㕁": [
+"variant|dypytz|1"
+],
+"刧": [
+"variant|zi:ZITOOLS|1",
+"variant|zi:link|0"
+],
+"卻": [
+"related|charcomp:rt|0",
+"variant|dypytz|1",
+"variant|hydzd|1",
+"variant|twedu|1",
+"variant|unihan:kSemanticVariant|0",
+"variant|yitizi|0",
+"variant|zi:GZ|1",
+"variant|zi:link|0"
+],
+"𭦎": [
+"variant|zi:link|0"
+],
+"𱟌": [
+"variant|zi:link|0"
+]
+},
+"family_all": [
+"㕁",
+"刧",
+"卻",
+"𭦎",
+"𱟌"
+],
+"family_d2": [
+"㕁",
+"刦",
+"刧",
+"刼",
+"助",
+"劫",
+"卓",
+"卻",
+"怯",
+"昨",
+"晫",
+"給",
+"脚",
+"腳",
+"覚",
+"郄",
+"郤",
+"隙",
+"𠉨",
+"𠛗",
+"𠞏",
+"𠞗",
+"𠮶",
+"𢔱",
+"𢭙",
+"𤏲",
+"𨚥",
+"𨚫",
+"𪠱",
+"𬐼",
+"𭂌",
+"𭦎",
+"𰖭",
+"𱞶",
+"𱟌",
+"𲆕"
+],
+"near": [
+[
+"刦",
+"slot",
+0.9707,
+"⿰:R:刂/卩"
+],
+[
+"知",
+"visual",
+0.9567,
+""
+],
+[
+"即",
+"slot",
+0.9565,
+"⿰:L:𢀳丶/去"
+],
+[
+"刼",
+"slot",
+0.956,
+"⿰:R:刃/卩"
+],
+[
+"劫",
+"slot",
+0.9534,
+"⿰:R:力/卩"
+]
+],
+"near_ids": [
+[
+"去",
+"atom1",
+0.8333,
+"多一个原子: 卩"
+],
+[
+"䪺",
+"slot",
+0.5,
+"槽位差: 頁/卩"
+],
+[
+"刦",
+"slot",
+0.5,
+"槽位差: 刂/卩"
+]
+],
+"pool": {
+"㕁": {
+"p": "却",
+"src": "v"
+},
+"刦": {
+"p": "却",
+"src": "near"
+},
+"刧": {
+"p": "却",
+"src": "zi"
+},
+"刼": {
+"p": "却",
+"src": "near"
+},
+"劫": {
+"p": "却",
+"src": "near"
+},
+"即": {
+"p": "却",
+"src": "near"
+},
+"却": {
+"p": "却",
+"src": "piv"
+},
+"卻": {
+"p": "却",
+"src": "v,rt,zi"
+},
+"知": {
+"p": "却",
+"src": "near"
+},
+"𭦎": {
+"p": "却",
+"src": "zi"
+},
+"𱟌": {
+"p": "却",
+"src": "zi"
+}
+},
+"regulars_of": [
+[
+"㕁",
+[
+"cjkvi-simplified"
+]
+],
+[
+"卻",
+[
+"cjkvi-simplified",
+"hydzd",
+"twedu",
+"unihan:kSimplifiedVariant",
+"unihan:kTraditionalVariant",
+"zi:GZ"
+]
+]
+],
+"variants_of": [
+[
+"㕁",
+[
+"cjkvi-simplified",
+"dypytz"
+]
+],
+[
+"卻",
+[
+"cjkvi-simplified",
+"dypytz",
+"hydzd",
+"twedu",
+"unihan:kSemanticVariant",
+"unihan:kSimplifiedVariant",
+"unihan:kTraditionalVariant",
+"yitizi"
+]
+]
+]
+},
+"卻": {
+"family": {
+"㕁": [
+"related|charcomp:rt|0",
+"variant|hydzd|1",
+"variant|twedu|1",
+"variant|zi:link|0"
+],
+"却": [
+"related|charcomp:rt|0",
+"variant|dypytz|1",
+"variant|hydzd|1",
+"variant|twedu|1",
+"variant|unihan:kSemanticVariant|0",
+"variant|yitizi|0",
+"variant|zi:GZ|1",
+"variant|zi:link|0"
+],
+"脚": [
+"variant|charcomp:rt|0",
+"variant|hydzd|1"
+],
+"腳": [
+"variant|zi:link|0"
+],
+"郄": [
+"variant|zi:link|0"
+],
+"郤": [
+"variant|charcomp:rt|0",
+"variant|twedu|1",
+"variant|zi:GHZR|1",
+"variant|zi:link|0"
+],
+"隙": [
+"variant|zi:link|0"
+],
+"𠞗": [
+"related|charcomp:rt|0"
+],
+"𢔱": [
+"variant|charcomp:rt|0",
+"variant|hydzd|1",
+"variant|zi:link|0"
+],
+"𨚥": [
+"related|charcomp:rt|0",
+"variant|hydzd|1",
+"variant|zi:link|0"
+],
+"𨚫": [
+"related|charcomp:rt|0",
+"variant|zi:link|0"
+],
+"𲆕": [
+"related|charcomp:rt|0"
+]
+},
+"family_all": [
+"㕁",
+"却",
+"脚",
+"腳",
+"郄",
+"郤",
+"隙",
+"𠞗",
+"𢔱",
+"𨚥",
+"𨚫",
+"𲆕"
+],
+"family_d2": [
+"㕁",
+"䧍",
+"刧",
+"却",
+"脚",
+"腳",
+"踋",
+"郄",
+"郤",
+"隙",
+"隟",
+"𠜗",
+"𠞗",
+"𡁸",
+"𡭴",
+"𡭽",
+"𡮱",
+"𢔘",
+"𢔱",
+"𦛶",
+"𧈅",
+"𧮬",
+"𧯈",
+"𧯊",
+"𨚥",
+"𨚫",
+"𨛠",
+"𨜪",
+"𨻈",
+"𨻩",
+"𨻶",
+"𫕔",
+"𬯍",
+"𭞜",
+"𭦎",
+"𮛷",
+"𮟼",
+"𱟌",
+"𲆕"
+],
+"near": [
+[
+"欲",
+"slot",
+0.9584,
+"⿰:R:欠/卩"
+],
+[
+"即",
+"slot",
+0.9496,
+"⿰:L:𢀳丶/谷"
+]
+],
+"near_ids": [
+[
+"谷",
+"atom1",
+0.8,
+"多一个原子: 卩"
+],
+[
+"䜪",
+"slot",
+0.5,
+"槽位差: 九/卩"
+],
+[
+"卬",
+"slot",
+0.5,
+"槽位差: #(丿𠃊)/谷"
+]
+],
+"pool": {
+"㕁": {
+"p": "卻",
+"src": "v,rt,zi"
+},
+"即": {
+"p": "卻",
+"src": "near"
+},
+"却": {
+"p": "卻",
+"src": "v,rt,zi"
+},
+"卻": {
+"p": "卻",
+"src": "piv"
+},
+"欲": {
+"p": "卻",
+"src": "near"
+},
+"脚": {
+"p": "卻",
+"src": "v,rt"
+},
+"腳": {
+"p": "卻",
+"src": "zi"
+},
+"郄": {
+"p": "卻",
+"src": "zi"
+},
+"郤": {
+"p": "卻",
+"src": "v,rt,zi"
+},
+"隙": {
+"p": "卻",
+"src": "zi"
+},
+"𠞗": {
+"p": "卻",
+"src": "rt"
+},
+"𢔱": {
+"p": "卻",
+"src": "v,rt,zi"
+},
+"𨚥": {
+"p": "卻",
+"src": "v,rt,zi"
+},
+"𨚫": {
+"p": "卻",
+"src": "rt,zi"
+},
+"𲆕": {
+"p": "卻",
+"src": "rt"
+}
+},
+"regulars_of": [
+[
+"却",
+[
+"dypytz"
+]
+],
+[
+"脚",
+[
+"hydzd"
+]
+]
+],
+"variants_of": [
+[
+"㕁",
+[
+"hydzd",
+"twedu"
+]
+],
+[
+"却",
+[
+"cjkvi-simplified",
+"dypytz",
+"hydzd",
+"twedu",
+"unihan:kSemanticVariant",
+"unihan:kSimplifiedVariant",
+"unihan:kTraditionalVariant",
+"yitizi"
+]
+],
+[
+"脚",
+[
+"hydzd"
+]
+],
+[
+"郤",
+[
+"twedu"
+]
+],
+[
+"隙",
+[
+"hydzd-borrowed"
+]
+],
+[
+"𢔱",
+[
+"hydzd"
+]
+],
+[
+"𨚥",
+[
+"hydzd"
+]
+]
+]
+},
+"卽": {
+"family": {
+"即": [
+"related|charcomp:rt|0",
+"variant|charcomp:rt|0",
+"variant|hydzd|1",
+"variant|twedu|1",
+"variant|unihan:kSemanticVariant|0",
+"variant|yitizi|0",
+"variant|zi:link|0"
+],
+"堲": [
+"related|charcomp:rt|0",
+"variant|hydzd|1"
+],
+"皍": [
+"related|charcomp:rt|0",
+"variant|hydzd|1"
+],
+"𣪘": [
+"related|charcomp:rt|0"
+]
+},
+"family_all": [
+"即",
+"堲",
+"皍",
+"𣪘"
+],
+"family_d2": [
+"㑡",
+"㘹",
+"㲃",
+"䢸",
+"䬦",
+"即",
+"垐",
+"堲",
+"疾",
+"皍",
+"節",
+"簋",
+"𣪘",
+"𤊵",
+"𫏯",
+"𭅺",
+"𮞲",
+"即",
+"卽",
+"堲"
+],
+"near": [
+[
+"即",
+"slot",
+0.9905,
+"⿰:L:皀/𢀳丶"
+],
+[
+"既",
+"visual",
+0.9558,
+""
+],
+[
+"卯",
+"slot",
+0.9523,
+"⿰:L:皀/#(丿𠃊)丿"
+]
+],
+"near_ids": [
+[
+"皂",
+"atom1",
+0.8333,
+"多一个原子: 卩"
+],
+[
+"見",
+"atom1",
+0.8333,
+"多一个原子: 卩"
+],
+[
+"卬",
+"slot",
+0.5,
+"槽位差: #(丿𠃊)/皀"
+]
+],
+"pool": {
+"卯": {
+"p": "卽",
+"src": "near"
+},
+"即": {
+"p": "卽",
+"src": "v,rt,zi,near"
+},
+"卽": {
+"p": "卽",
+"src": "piv"
+},
+"堲": {
+"p": "卽",
+"src": "v,rt"
+},
+"既": {
+"p": "卽",
+"src": "near"
+},
+"皍": {
+"p": "卽",
+"src": "v,rt"
+},
+"𣪘": {
+"p": "卽",
+"src": "rt"
+}
+},
+"regulars_of": [
+[
+"即",
+[
+"twedu"
+]
+],
+[
+"堲",
+[
+"hydzd"
+]
+]
+],
+"variants_of": [
+[
+"即",
+[
+"hydzd",
+"twedu",
+"unihan:kSemanticVariant",
+"yitizi"
+]
+],
+[
+"堲",
+[
+"hydzd"
+]
+],
+[
+"皍",
+[
+"hydzd"
+]
+]
+]
+},
+"唫": {
+"family": {
+"㖉": [
+"related|charcomp:rt|0"
+],
+"吟": [
+"variant|charcomp:rt|0",
+"variant|dypytz|1",
+"variant|hydzd|1",
+"variant|unihan:kSemanticVariant|0",
+"variant|yitizi|0",
+"variant|zi:link|0"
+],
+"噤": [
+"variant|zi:link|0"
+],
+"𠱴": [
+"related|charcomp:rt|0",
+"variant|zi:link|0"
+],
+"𠾬": [
+"variant|zi:link|0"
+],
+"𡄎": [
+"variant|zi:link|0"
+],
+"𡅧": [
+"variant|zi:link|0"
+],
+"𬑛": [
+"variant|zi:link|0"
+]
+},
+"family_all": [
+"㖉",
+"吟",
+"噤",
+"𠱴",
+"𠾬",
+"𡄎",
+"𡅧",
+"𬑛"
+],
+"family_d2": [
+"㕂",
+"㖉",
+"㖗",
+"䪩",
+"䫴",
+"今",
+"企",
+"吟",
+"哽",
+"唅",
+"唵",
+"嗛",
+"噖",
+"噤",
+"忴",
+"扲",
+"欽",
+"砛",
+"能",
+"訡",
+"金",
+"錦",
+"齽",
+"𠱴",
+"𠾣",
+"𠾤",
+"𠾬",
+"𡄎",
+"𡅧",
+"𡅨",
+"𦠴",
+"𦧈",
+"𧦹",
+"𪑑",
+"𫩒",
+"𫪜",
+"𫪽",
+"𬑛",
+"𭉼",
+"𮘅",
+"𱔪"
+],
+"near": [],
+"near_ids": [],
+"pool": {
+"㖉": {
+"p": "唫",
+"src": "rt"
+},
+"吟": {
+"p": "唫",
+"src": "v,rt,zi"
+},
+"唫": {
+"p": "唫",
+"src": "piv"
+},
+"噤": {
+"p": "唫",
+"src": "zi"
+},
+"𠱴": {
+"p": "唫",
+"src": "rt,zi"
+},
+"𠾬": {
+"p": "唫",
+"src": "zi"
+},
+"𡄎": {
+"p": "唫",
+"src": "zi"
+},
+"𡅧": {
+"p": "唫",
+"src": "zi"
+},
+"𬑛": {
+"p": "唫",
+"src": "zi"
+}
+},
+"regulars_of": [
+[
+"吟",
+[
+"dypytz",
+"hydzd"
+]
+]
+],
+"variants_of": [
+[
+"吟",
+[
+"cjkvi-simplified",
+"dypytz",
+"hydzd",
+"unihan:kSemanticVariant",
+"yitizi"
+]
+],
+[
+"崟",
+[
+"hydzd-borrowed"
+]
+],
+[
+"嶔",
+[
+"hydzd-borrowed"
+]
+]
+]
+},
+"囮": {
+"family": {
+"㘥": [
+"related|charcomp:rt|0",
+"variant|hydzd|1",
+"variant|twedu|1",
+"variant|zi:link|0"
+],
+"化": [
+"variant|zi:link|0"
+],
+"吪": [
+"variant|zi:link|0"
+],
+"游": [
+"variant|zi:link|0"
+],
+"諤": [
+"variant_partial|unihan:kSpecializedSemanticVariant|0"
+],
+"𡇀": [
+"related|charcomp:rt|0"
+],
+"𡈙": [
+"related|charcomp:rt|0",
+"variant|hydzd|1",
+"variant|twedu|1",
+"variant|unihan:kSemanticVariant|0",
+"variant|yitizi|0",
+"variant|zi:link|0"
+],
+"𡈫": [
+"related|charcomp:rt|0",
+"variant|hydzd|1"
+],
+"𡈰": [
+"related|charcomp:rt|0"
+],
+"𡈱": [
+"related|charcomp:rt|0",
+"variant|twedu|1",
+"variant|zi:link|0"
+],
+"𡈸": [
+"related|charcomp:rt|0",
+"variant|hydzd|1",
+"variant|twedu|1",
+"variant|zi:link|0"
+]
+},
+"family_all": [
+"㘥",
+"化",
+"吪",
+"游",
+"諤",
+"𡇀",
+"𡈙",
+"𡈫",
+"𡈰",
+"𡈱",
+"𡈸"
+],
+"family_d2": [
+"㐶",
+"㘥",
+"㳺",
+"偽",
+"匕",
+"化",
+"叱",
+"吪",
+"哦",
+"寡",
+"斿",
+"旒",
+"汓",
+"沋",
+"流",
+"游",
+"瓦",
+"花",
+"訛",
+"詻",
+"諤",
+"譌",
+"讍",
+"谔",
+"貨",
+"过",
+"逰",
+"遊",
+"𠆧",
+"𠏁",
+"𠤎",
+"𠯒",
+"𠷸",
+"𠾈",
+"𡅡",
+"𡇀",
+"𡈙",
+"𡈫",
+"𡈰",
+"𡈱",
+"𡈸",
+"𢡺",
+"𣤲",
+"𣸯",
+"𧧀",
+"𨅌",
+"𨒣",
+"𨒰",
+"𨓎",
+"𩲏",
+"𫁉",
+"𫢮",
+"𭂗",
+"𮕬",
+"𰛶",
+"𰠘",
+"𰨊",
+"𰵆",
+"𱦂",
+"𱨈",
+"𲅒"
+],
+"near": [],
+"near_ids": [],
+"pool": {
+"㘥": {
+"p": "囮",
+"src": "v,rt,zi"
+},
+"化": {
+"p": "囮",
+"src": "zi"
+},
+"吪": {
+"p": "囮",
+"src": "zi"
+},
+"囮": {
+"p": "囮",
+"src": "piv"
+},
+"游": {
+"p": "囮",
+"src": "zi"
+},
+"諤": {
+"p": "囮",
+"src": "v"
+},
+"𡇀": {
+"p": "囮",
+"src": "rt"
+},
+"𡈙": {
+"p": "囮",
+"src": "v,rt,zi"
+},
+"𡈫": {
+"p": "囮",
+"src": "v,rt"
+},
+"𡈰": {
+"p": "囮",
+"src": "rt"
+},
+"𡈱": {
+"p": "囮",
+"src": "v,rt,zi"
+},
+"𡈸": {
+"p": "囮",
+"src": "v,rt,zi"
+}
+},
+"regulars_of": [],
+"variants_of": [
+[
+"㘥",
+[
+"hydzd",
+"twedu"
+]
+],
+[
+"諤",
+[
+"unihan:kSpecializedSemanticVariant"
+]
+],
+[
+"𡈙",
+[
+"hydzd",
+"twedu",
+"unihan:kSemanticVariant",
+"yitizi"
+]
+],
+[
+"𡈫",
+[
+"hydzd"
+]
+],
+[
+"𡈱",
+[
+"twedu"
+]
+],
+[
+"𡈸",
+[
+"hydzd",
+"twedu"
+]
+]
+]
+},
+"壇": {
+"family": {
+"䃪": [
+"variant|charcomp:rt|0",
+"variant|hydzd|1",
+"variant|zi:link|0"
+],
+"嘽": [
+"variant|zi:link|0"
+],
+"坛": [
+"related|charcomp:rt|0",
+"variant|unihan:kSemanticVariant|0",
+"variant|yitizi|0",
+"variant|zi:link|0"
+],
+"坦": [
+"variant|zi:link|0"
+],
+"墠": [
+"variant|zi:link|0"
+],
+"嬗": [
+"variant|zi:link|0"
+],
+"廛": [
+"variant|zi:link|0"
+],
+"𡊨": [
+"related|charcomp:rt|0",
+"variant|hydzd|1",
+"variant|zi:link|0"
+],
+"𨭖": [
+"variant|zi:link|0"
+],
+"𨱪": [
+"variant|zi:link|0"
+],
+"𪿖": [
+"variant|zi:link|0"
+],
+"𫝠": [
+"related|charcomp:rt|0",
+"variant|zi:JH|1",
+"variant|zi:link|0"
+],
+"𭐀": [
+"related|charcomp:rt|0",
+"variant|zi:link|0"
+]
+},
+"family_all": [
+"䃪",
+"嘽",
+"坛",
+"坦",
+"墠",
+"嬗",
+"廛",
+"𡊨",
+"𨭖",
+"𨱪",
+"𪿖",
+"𫝠",
+"𭐀"
+],
+"family_d2": [
+"㔊",
+"㕓",
+"㙻",
+"㢆",
+"䃪",
+"䣑",
+"傳",
+"厘",
+"啴",
+"善",
+"單",
+"嘽",
+"坛",
+"坦",
+"增",
+"墠",
+"墰",
+"壜",
+"壥",
+"嬋",
+"嬗",
+"廛",
+"怛",
+"慬",
+"憻",
+"禪",
+"罈",
+"罎",
+"達",
+"鄽",
+"驒",
+"𠡧",
+"𠪨",
+"𡊨",
+"𡏂",
+"𡐕",
+"𢋨",
+"𢌅",
+"𥑲",
+"𨞬",
+"𨬧",
+"𨭖",
+"𨮮",
+"𨱪",
+"𨲷",
+"𨴻",
+"𨷅",
+"𨷠",
+"𪠊",
+"𪣠",
+"𪿖",
+"𫑮",
+"𫔑",
+"𫝠",
+"𫮃",
+"𫮈",
+"𭐀",
+"𭚆",
+"𭚌",
+"𮠒",
+"𮠔",
+"𱐩",
+"𱖦"
+],
+"near": [
+[
+"擅",
+"slot",
+0.9648,
+"⿰:L:土/扌"
+],
+[
+"增",
+"slot",
+0.9607,
+"⿰:R:亶/曾"
+],
+[
+"𭥆",
+"slot",
+0.9559,
+"⿰:L:方/土"
+],
+[
+"埴",
+"slot",
+0.9557,
+"⿰:R:亶/直"
+],
+[
+"壊",
+"slot",
+0.9543,
+"⿰:R:亶/十罒衣"
+]
+],
+"near_ids": [
+[
+"璮",
+"atom1",
+0.9091,
+"多一个原子: 一"
+],
+[
+"嬗",
+"slot",
+0.5,
+"槽位差: 土/女"
+],
+[
+"擅",
+"slot",
+0.5,
+"槽位差: 土/扌"
+]
+],
+"pool": {
+"䃪": {
+"p": "壇",
+"src": "v,rt,zi"
+},
+"嘽": {
+"p": "壇",
+"src": "zi"
+},
+"坛": {
+"p": "壇",
+"src": "v,rt,zi"
+},
+"坦": {
+"p": "壇",
+"src": "zi"
+},
+"埴": {
+"p": "壇",
+"src": "near"
+},
+"增": {
+"p": "壇",
+"src": "near"
+},
+"墠": {
+"p": "壇",
+"src": "zi"
+},
+"壇": {
+"p": "壇",
+"src": "piv"
+},
+"壊": {
+"p": "壇",
+"src": "near"
+},
+"嬗": {
+"p": "壇",
+"src": "zi"
+},
+"廛": {
+"p": "壇",
+"src": "zi"
+},
+"擅": {
+"p": "壇",
+"src": "near"
+},
+"𡊨": {
+"p": "壇",
+"src": "v,rt,zi"
+},
+"𨭖": {
+"p": "壇",
+"src": "zi"
+},
+"𨱪": {
+"p": "壇",
+"src": "zi"
+},
+"𪿖": {
+"p": "壇",
+"src": "zi"
+},
+"𫝠": {
+"p": "壇",
+"src": "rt,zi"
+},
+"𭐀": {
+"p": "壇",
+"src": "rt,zi"
+},
+"𭥆": {
+"p": "壇",
+"src": "near"
+}
+},
+"regulars_of": [],
+"variants_of": [
+[
+"䃪",
+[
+"hydzd"
+]
+],
+[
+"嘽",
+[
+"hydzd-borrowed"
+]
+],
+[
+"坛",
+[
+"cjkvi-simplified",
+"hydzd",
+"unihan:kSemanticVariant",
+"unihan:kSimplifiedVariant",
+"unihan:kTraditionalVariant",
+"yitizi"
+]
+],
+[
+"坦",
+[
+"hydzd-borrowed"
+]
+],
+[
+"墠",
+[
+"hydzd-borrowed"
+]
+],
+[
+"嬗",
+[
+"hydzd-borrowed"
+]
+],
+[
+"廛",
+[
+"hydzd-borrowed"
+]
+],
+[
+"𡊨",
+[
+"hydzd"
+]
+]
+]
+},
+"嫋": {
+"family": {
+"嬝": [
+"variant|charcomp:rt|0",
+"variant|hydzd|1",
+"variant|yitizi|0"
+],
+"袅": [
+"variant|yitizi|0"
+],
+"裊": [
+"variant|dypytz|1",
+"variant|yitizi|0"
+],
+"𩿴": [
+"related|charcomp:rt|0"
+]
+},
+"family_all": [
+"嬝",
+"袅",
+"裊",
+"𩿴"
+],
+"family_d2": [
+"㜵",
+"䙚",
+"嬝",
+"袅",
+"裊",
+"褭",
+"𡠿",
+"𩿴"
+],
+"near": [],
+"near_ids": [],
+"pool": {
+"嫋": {
+"p": "嫋",
+"src": "piv"
+},
+"嬝": {
+"p": "嫋",
+"src": "v,rt"
+},
+"袅": {
+"p": "嫋",
+"src": "v"
+},
+"裊": {
+"p": "嫋",
+"src": "v"
+},
+"𩿴": {
+"p": "嫋",
+"src": "rt"
+}
+},
+"regulars_of": [
+[
+"裊",
+[
+"dypytz"
+]
+]
+],
+"variants_of": [
+[
+"嬝",
+[
+"hydzd",
+"yitizi"
+]
+],
+[
+"袅",
+[
+"cjkvi-simplified",
+"yitizi"
+]
+],
+[
+"裊",
+[
+"dypytz",
+"yitizi"
+]
+]
+]
+},
+"岚": {
+"family": {
+"嵐": [
+"related|charcomp:rt|0",
+"variant|yitizi|0"
+]
+},
+"family_all": [
+"嵐"
+],
+"family_d2": [
+"㞩",
+"嵐",
+"𫵽"
+],
+"near": [],
+"near_ids": [],
+"pool": {
+"岚": {
+"p": "岚",
+"src": "piv"
+},
+"嵐": {
+"p": "岚",
+"src": "v,rt"
+}
+},
+"regulars_of": [
+[
+"嵐",
+[
+"cjkvi-simplified",
+"hydzd",
+"unihan:kSimplifiedVariant",
+"unihan:kTraditionalVariant"
+]
+]
+],
+"variants_of": [
+[
+"嵐",
+[
+"cjkvi-simplified",
+"hydzd",
+"unihan:kSimplifiedVariant",
+"unihan:kTraditionalVariant",
+"yitizi"
+]
+]
+]
+},
+"己": {
+"family": {
+"㔾": [
+"variant|zi:UCV|1",
+"variant|zi:link|0"
+],
+"其": [
+"variant|zi:link|0"
+],
+"几": [
+"variant|zi:link|0"
+],
+"忌": [
+"variant|zi:link|0"
+],
+"紀": [
+"variant|charcomp:rt|0",
+"variant|zi:link|0"
+],
+"𠮯": [
+"variant|charcomp:rt|0",
+"variant|zi:link|0"
+],
+"𢀒": [
+"related|charcomp:rt|0",
+"variant|hydzd|1",
+"variant|twedu|1",
+"variant|zi:link|0"
+]
+},
+"family_all": [
+"㔾",
+"其",
+"几",
+"忌",
+"紀",
+"𠮯",
+"𢀒"
+],
+"family_d2": [
+"㔾",
+"㤅",
+"丌",
+"亓",
+"亣",
+"人",
+"仉",
+"伎",
+"其",
+"几",
+"凡",
+"凢",
+"卞",
+"卩",
+"台",
+"嘰",
+"坖",
+"基",
+"堅",
+"嫉",
+"幾",
+"忌",
+"忮",
+"技",
+"明",
+"期",
+"机",
+"楴",
+"槣",
+"機",
+"殳",
+"濟",
+"箕",
+"紀",
+"紦",
+"綦",
+"纪",
+"記",
+"誋",
+"諅",
+"諆",
+"部",
+"𠀃",
+"𠏠",
+"𠘧",
+"𠮯",
+"𠴜",
+"𡢁",
+"𢀒",
+"𢍌",
+"𢗂",
+"𢗏",
+"𢗹",
+"𢚁",
+"𢭄",
+"𣖟",
+"𥾏",
+"𥿓",
+"𦓿",
+"𦫸",
+"𧦔",
+"𪫥",
+"𫤱",
+"𭜓",
+"𭝚",
+"𭥊",
+"紀",
+"𰁖",
+"𰂌",
+"𰐺",
+"𰫣",
+"𱅱",
+"𱭴"
+],
+"near": [
+[
+"已",
+"visual",
+0.9783,
+""
+]
+],
+"near_ids": [],
+"pool": {
+"㔾": {
+"p": "己",
+"src": "zi"
+},
+"其": {
+"p": "己",
+"src": "zi"
+},
+"几": {
+"p": "己",
+"src": "zi"
+},
+"己": {
+"p": "己",
+"src": "piv"
+},
+"已": {
+"p": "己",
+"src": "near"
+},
+"忌": {
+"p": "己",
+"src": "zi"
+},
+"紀": {
+"p": "己",
+"src": "rt,zi"
+},
+"𠮯": {
+"p": "己",
+"src": "rt,zi"
+},
+"𢀒": {
+"p": "己",
+"src": "v,rt,zi"
+}
+},
+"regulars_of": [
+[
+"㔾",
+[
+"zi:UCV"
+]
+]
+],
+"variants_of": [
+[
+"𢀒",
+[
+"hydzd",
+"twedu"
+]
+]
+]
+},
+"已": {
+"family": {
+"以": [
+"variant|charcomp:rt|0",
+"variant|hydzd|1",
+"variant|zi:link|0"
+],
+"巳": [
+"variant|charcomp:rt|0",
+"variant|hydzd|1",
+"variant|yitizi|0",
+"variant|zi:link|0"
+],
+"汜": [
+"variant|zi:link|0"
+],
+"矣": [
+"variant|zi:link|0"
+],
+"祀": [
+"variant|zi:link|0"
+],
+"與": [
+"variant|zi:link|0"
+],
+"𠯇": [
+"variant|zi:link|0"
+],
+"𣹘": [
+"variant|zi:link|0"
+],
+"𫩞": [
+"variant|zi:link|0"
+],
+"𱞁": [
+"variant|zi:link|0"
+]
+},
+"family_all": [
+"以",
+"巳",
+"汜",
+"矣",
+"祀",
+"與",
+"𠯇",
+"𣹘",
+"𫩞",
+"𱞁"
+],
+"family_d2": [
+"㒜",
+"㕥",
+"㕽",
+"㠯",
+"㭉",
+"与",
+"亦",
+"以",
+"似",
+"俟",
+"典",
+"叱",
+"司",
+"唉",
+"嗣",
+"始",
+"姒",
+"子",
+"巳",
+"忋",
+"怠",
+"怡",
+"有",
+"歖",
+"歟",
+"氾",
+"汜",
+"治",
+"熙",
+"異",
+"矣",
+"祀",
+"祠",
+"禩",
+"與",
+"舉",
+"袍",
+"詞",
+"豫",
+"越",
+"辝",
+"辭",
+"預",
+"𠂕",
+"𠔔",
+"𠔜",
+"𠙉",
+"𠙋",
+"𠤘",
+"𠤜",
+"𠯇",
+"𡗞",
+"𡨸",
+"𢌱",
+"𢦕",
+"𣲆",
+"𣲩",
+"𣹘",
+"𥘰",
+"𥙉",
+"𥚯",
+"𥛴",
+"𥜥",
+"𦥸",
+"𦦲",
+"𫜸",
+"𫝌",
+"𫟋",
+"𫤰",
+"𫨦",
+"𫩞",
+"𫺙",
+"𬉺",
+"𬓚",
+"𭁇",
+"𭁈",
+"𭁉",
+"𭁕",
+"𭖀",
+"𮍫",
+"𮍬",
+"𮍭",
+"𮍰",
+"𮫻",
+"𢌱",
+"𢌱",
+"𰦒",
+"𱆦",
+"𱒄",
+"𱞁",
+"𱵲"
+],
+"near": [
+[
+"己",
+"visual",
+0.9783,
+""
+],
+[
+"巳",
+"visual",
+0.9699,
+""
+],
+[
+"𢦤",
+"visual",
+0.9559,
+""
+]
+],
+"near_ids": [],
+"pool": {
+"以": {
+"p": "已",
+"src": "v,rt,zi"
+},
+"己": {
+"p": "已",
+"src": "near"
+},
+"已": {
+"p": "已",
+"src": "piv"
+},
+"巳": {
+"p": "已",
+"src": "v,rt,zi,near"
+},
+"汜": {
+"p": "已",
+"src": "zi"
+},
+"矣": {
+"p": "已",
+"src": "zi"
+},
+"祀": {
+"p": "已",
+"src": "zi"
+},
+"與": {
+"p": "已",
+"src": "zi"
+},
+"𠯇": {
+"p": "已",
+"src": "zi"
+},
+"𢦤": {
+"p": "已",
+"src": "near"
+},
+"𣹘": {
+"p": "已",
+"src": "zi"
+},
+"𫩞": {
+"p": "已",
+"src": "zi"
+},
+"𱞁": {
+"p": "已",
+"src": "zi"
+}
+},
+"regulars_of": [
+[
+"以",
+[
+"hydzd"
+]
+]
+],
+"variants_of": [
+[
+"以",
+[
+"hydzd",
+"hydzd-borrowed"
+]
+],
+[
+"巳",
+[
+"hydzd",
+"yitizi"
+]
+],
+[
+"祀",
+[
+"hydzd-borrowed"
+]
+]
+]
+},
+"床": {
+"family": {
+"㾁": [
+"variant|charcomp:rt|0"
+],
+"廂": [
+"variant|zi:link|0"
+],
+"張": [
+"variant|zi:link|0"
+],
+"棖": [
+"variant|zi:link|0"
+],
+"樑": [
+"variant|zi:link|0"
+],
+"江": [
+"variant|zi:link|0"
+],
+"牀": [
+"related|charcomp:rt|0",
+"variant|charcomp:rt|0",
+"variant|dypytz|1",
+"variant|hydzd|1",
+"variant|twedu|1",
+"variant|unihan:kSemanticVariant|0",
+"variant|yitizi|0",
+"variant|zi:link|0"
+],
+"相": [
+"variant|zi:link|0"
+],
+"𢬥": [
+"variant|zi:link|0"
+],
+"𤘬": [
+"related|charcomp:rt|0"
+],
+"𤴷": [
+"related|charcomp:rt|0",
+"variant|twedu|1"
+],
+"𪲝": [
+"variant|zi:link|0"
+],
+"𬕌": [
+"variant|zi:link|0"
+]
+},
+"family_all": [
+"㾁",
+"廂",
+"張",
+"棖",
+"樑",
+"江",
+"牀",
+"相",
+"𢬥",
+"𤘬",
+"𤴷",
+"𪲝",
+"𬕌"
+],
+"family_d2": [
+"㘖",
+"㾁",
+"䛫",
+"䩨",
+"倀",
+"兢",
+"冮",
+"厢",
+"帳",
+"庄",
+"廂",
+"延",
+"张",
+"弡",
+"張",
+"扛",
+"揚",
+"攔",
+"杖",
+"杠",
+"枨",
+"栕",
+"梁",
+"棖",
+"楊",
+"樑",
+"江",
+"牀",
+"牬",
+"相",
+"禳",
+"箱",
+"紅",
+"綾",
+"脹",
+"蠅",
+"豇",
+"象",
+"邛",
+"鑲",
+"長",
+"陽",
+"障",
+"𠒥",
+"𠻞",
+"𢃅",
+"𢏠",
+"𢪏",
+"𢪷",
+"𢬥",
+"𢭩",
+"𣏬",
+"𣔥",
+"𣥺",
+"𣲅",
+"𤘬",
+"𤴷",
+"𤷼",
+"𥄢",
+"𥆀",
+"𦁢",
+"𨉽",
+"𪜮",
+"𪧇",
+"𪲝",
+"𪵹",
+"𫣖",
+"𫷭",
+"𬇔",
+"𬕌",
+"𭝒",
+"𭥺",
+"𮤏",
+"𰅧",
+"𰥚",
+"𰧳",
+"𱥿",
+"𱭏"
+],
+"near": [],
+"near_ids": [
+[
+"术",
+"atom1",
+0.8,
+"多一个原子: 厂"
+],
+[
+"㡳",
+"slot",
+0.5,
+"槽位差: 氏/木"
+],
+[
+"㡹",
+"slot",
+0.5,
+"槽位差: 且/木"
+]
+],
+"pool": {
+"㾁": {
+"p": "床",
+"src": "rt"
+},
+"床": {
+"p": "床",
+"src": "piv"
+},
+"廂": {
+"p": "床",
+"src": "zi"
+},
+"張": {
+"p": "床",
+"src": "zi"
+},
+"棖": {
+"p": "床",
+"src": "zi"
+},
+"樑": {
+"p": "床",
+"src": "zi"
+},
+"江": {
+"p": "床",
+"src": "zi"
+},
+"牀": {
+"p": "床",
+"src": "v,rt,zi"
+},
+"相": {
+"p": "床",
+"src": "zi"
+},
+"𢬥": {
+"p": "床",
+"src": "zi"
+},
+"𤘬": {
+"p": "床",
+"src": "rt"
+},
+"𤴷": {
+"p": "床",
+"src": "v,rt"
+},
+"𪲝": {
+"p": "床",
+"src": "zi"
+},
+"𬕌": {
+"p": "床",
+"src": "zi"
+}
+},
+"regulars_of": [
+[
+"牀",
+[
+"cjkvi-simplified",
+"hydzd"
+]
+]
+],
+"variants_of": [
+[
+"牀",
+[
+"cjkvi-simplified",
+"dypytz",
+"hydzd",
+"twedu",
+"unihan:kSemanticVariant",
+"yitizi"
+]
+],
+[
+"𤴷",
+[
+"twedu"
+]
+]
+]
+},
+"廳": {
+"family": {
+"㕔": [
+"related|charcomp:rt|0",
+"variant|twedu|1",
+"variant|zi:link|0"
+],
+"厅": [
+"related|charcomp:rt|0",
+"variant|yitizi|0",
+"variant|zi:link|0"
+],
+"厛": [
+"related|charcomp:rt|0",
+"variant|hydzd|1",
+"variant|yitizi|0",
+"variant|zi:link|0"
+],
+"庁": [
+"variant|charcomp:rt|0",
+"variant|hydzd|1",
+"variant|twedu|1",
+"variant|yitizi|0",
+"variant|zi:link|0"
+],
+"庍": [
+"variant|charcomp:rt|0",
+"variant|hydzd|1",
+"variant|twedu|1",
+"variant|zi:link|0"
+],
+"廰": [
+"related|charcomp:rt|0",
+"variant|twedu|1",
+"variant|yitizi|0",
+"variant|zi:link|0"
+],
+"聽": [
+"variant|charcomp:rt|0",
+"variant|hydzd|1",
+"variant|zi:link|0"
+],
+"𠫇": [
+"related|charcomp:rt|0",
+"variant|zi:link|0"
+],
+"𠫊": [
+"related|charcomp:rt|0",
+"variant|hydzd|1",
+"variant|zi:link|0"
+],
+"𢌖": [
+"variant|zi:GHZH|1",
+"variant|zi:link|0"
+],
+"𤘖": [
+"related|charcomp:rt|0",
+"variant|twedu|1",
+"variant|zi:link|0"
+],
+"𪪚": [
+"related|charcomp:rt|0"
+],
+"𱑠": [
+"variant|zi:VTDCNDG|1",
+"variant|zi:link|0"
+]
+},
+"family_all": [
+"㕔",
+"厅",
+"厛",
+"庁",
+"庍",
+"廰",
+"聽",
+"𠫇",
+"𠫊",
+"𢌖",
+"𤘖",
+"𪪚",
+"𱑠"
+],
+"family_d2": [
+"㕔",
+"厅",
+"厛",
+"吤",
+"听",
+"庁",
+"庍",
+"廰",
+"所",
+"聲",
+"聴",
+"聼",
+"聽",
+"靖",
+"𠫇",
+"𠫊",
+"𠯸",
+"𢇩",
+"𢈕",
+"𢌖",
+"𤘖",
+"𤴾",
+"𥑈",
+"𦔻",
+"𦔽",
+"𦕘",
+"𦕢",
+"𦖆",
+"𦗟",
+"𪢧",
+"𪪚",
+"𱑠"
+],
+"near": [
+[
+"㕔",
+"slot",
+0.9778,
+"⿸:O:厂/广"
+],
+[
+"廢",
+"slot",
+0.9529,
+"⿸:I:耳十罒一心壬/發"
+],
+[
+"廪",
+"slot",
+0.9497,
+"⿸:I:耳十罒一心壬/㐭示"
+],
+[
+"廡",
+"slot",
+0.9486,
+"⿸:I:耳十罒一心壬/無"
+],
+[
+"龐",
+"slot",
+0.947,
+"⿸:I:耳十罒一心壬/龍"
+]
+],
+"near_ids": [
+[
+"㕔",
+"atom1",
+0.9545,
+"多一个原子: 丶"
+]
+],
+"pool": {
+"㕔": {
+"p": "廳",
+"src": "v,rt,zi,near"
+},
+"厅": {
+"p": "廳",
+"src": "v,rt,zi"
+},
+"厛": {
+"p": "廳",
+"src": "v,rt,zi"
+},
+"庁": {
+"p": "廳",
+"src": "v,rt,zi"
+},
+"庍": {
+"p": "廳",
+"src": "v,rt,zi"
+},
+"廡": {
+"p": "廳",
+"src": "near"
+},
+"廢": {
+"p": "廳",
+"src": "near"
+},
+"廪": {
+"p": "廳",
+"src": "near"
+},
+"廰": {
+"p": "廳",
+"src": "v,rt,zi"
+},
+"廳": {
+"p": "廳",
+"src": "piv"
+},
+"聽": {
+"p": "廳",
+"src": "v,rt,zi"
+},
+"龐": {
+"p": "廳",
+"src": "near"
+},
+"𠫇": {
+"p": "廳",
+"src": "rt,zi"
+},
+"𠫊": {
+"p": "廳",
+"src": "v,rt,zi"
+},
+"𢌖": {
+"p": "廳",
+"src": "zi"
+},
+"𤘖": {
+"p": "廳",
+"src": "v,rt,zi"
+},
+"𪪚": {
+"p": "廳",
+"src": "rt"
+},
+"𱑠": {
+"p": "廳",
+"src": "zi"
+}
+},
+"regulars_of": [],
+"variants_of": [
+[
+"㕔",
+[
+"twedu"
+]
+],
+[
+"厅",
+[
+"cjkvi-simplified",
+"hydzd",
+"unihan:kSimplifiedVariant",
+"unihan:kTraditionalVariant",
+"yitizi"
+]
+],
+[
+"厛",
+[
+"hydzd",
+"yitizi"
+]
+],
+[
+"庁",
+[
+"hydzd",
+"twedu",
+"yitizi"
+]
+],
+[
+"庍",
+[
+"hydzd",
+"twedu"
+]
+],
+[
+"廰",
+[
+"twedu",
+"yitizi"
+]
+],
+[
+"聽",
+[
+"hydzd"
+]
+],
+[
+"𠫊",
+[
+"hydzd"
+]
+],
+[
+"𤘖",
+[
+"twedu"
+]
+]
+]
+},
+"恘": {
+"family": {
+"恷": [
+"related|charcomp:rt|0"
+],
+"惆": [
+"variant|charcomp:rt|0",
+"variant|hydzd|1"
+]
+},
+"family_all": [
+"恷",
+"惆"
+],
+"family_d2": [
+"恷",
+"惆"
+],
+"near": [],
+"near_ids": [],
+"pool": {
+"恘": {
+"p": "恘",
+"src": "piv"
+},
+"恷": {
+"p": "恘",
+"src": "rt"
+},
+"惆": {
+"p": "恘",
+"src": "v,rt"
+}
+},
+"regulars_of": [],
+"variants_of": [
+[
+"惆",
+[
+"hydzd"
+]
+]
+]
+},
+"戟": {
+"family": {
+"㦴": [
+"variant|charcomp:rt|0"
+],
+"㦸": [
+"related|charcomp:rt|0",
+"variant|hydzd|1",
+"variant|twedu|1",
+"variant|yitizi|0"
+],
+"屰": [
+"variant|charcomp:rt|0",
+"variant|hydzd|1"
+],
+"撠": [
+"variant|charcomp:rt|0",
+"variant|hydzd|1"
+],
+"𢧢": [
+"related|charcomp:rt|0",
+"variant|hydzd|1",
+"variant|twedu|1",
+"variant|yitizi|0"
+],
+"𫻩": [
+"related|charcomp:rt|0"
+],
+"𫻯": [
+"related|charcomp:rt|0"
+],
+"𫼄": [
+"related|charcomp:rt|0"
+],
+"𬀃": [
+"related|charcomp:rt|0"
+],
+"𬫣": [
+"related|charcomp:rt|0"
+]
+},
+"family_all": [
+"㦴",
+"㦸",
+"屰",
+"撠",
+"𢧢",
+"𫻩",
+"𫻯",
+"𫼄",
+"𬀃",
+"𬫣"
+],
+"family_d2": [
+"㦴",
+"㦸",
+"㪾",
+"屰",
+"撠",
+"格",
+"逆",
+"霸",
+"𢧢",
+"𪮮",
+"𫻩",
+"𫻯",
+"𫼄",
+"𬀃",
+"𬫣",
+"𭁄"
+],
+"near": [],
+"near_ids": [
+[
+"載",
+"atom1",
+0.9091,
+"多一个原子: 一"
+],
+[
+"圉",
+"atom1",
+0.9,
+"多一个原子: ㇂"
+],
+[
+"玳",
+"atom1",
+0.9,
+"多一个原子: 囗"
+]
+],
+"pool": {
+"㦴": {
+"p": "戟",
+"src": "rt"
+},
+"㦸": {
+"p": "戟",
+"src": "v,rt"
+},
+"屰": {
+"p": "戟",
+"src": "v,rt"
+},
+"戟": {
+"p": "戟",
+"src": "piv"
+},
+"撠": {
+"p": "戟",
+"src": "v,rt"
+},
+"𢧢": {
+"p": "戟",
+"src": "v,rt"
+},
+"𫻩": {
+"p": "戟",
+"src": "rt"
+},
+"𫻯": {
+"p": "戟",
+"src": "rt"
+},
+"𫼄": {
+"p": "戟",
+"src": "rt"
+},
+"𬀃": {
+"p": "戟",
+"src": "rt"
+},
+"𬫣": {
+"p": "戟",
+"src": "rt"
+}
+},
+"regulars_of": [],
+"variants_of": [
+[
+"㦸",
+[
+"hydzd",
+"twedu",
+"yitizi"
+]
+],
+[
+"屰",
+[
+"hydzd"
+]
+],
+[
+"撠",
+[
+"hydzd"
+]
+],
+[
+"棘",
+[
+"hydzd-borrowed"
+]
+],
+[
+"𢧢",
+[
+"hydzd",
+"twedu",
+"yitizi"
+]
+]
+]
+},
+"揑": {
+"family": {
+"捏": [
+"related|charcomp:rt|0",
+"variant|dypytz|1",
+"variant|hydzd|1",
+"variant|twedu|1",
+"variant|unihan:kSemanticVariant|0",
+"variant|yitizi|0"
+]
+},
+"family_all": [
+"捏"
+],
+"family_d2": [
+"捏",
+"捻",
+"掜",
+"涅",
+"𢯊",
+"𪵉",
+"𭡦"
+],
+"near": [],
+"near_ids": [
+[
+"湼",
+"slot",
+0.6667,
+"槽位差: 扌/氵"
+],
+[
+"隉",
+"slot",
+0.6667,
+"槽位差: 扌/阝"
+],
+[
+"𣕕",
+"slot",
+0.6667,
+"槽位差: 扌/木"
+]
+],
+"pool": {
+"捏": {
+"p": "揑",
+"src": "v,rt"
+},
+"揑": {
+"p": "揑",
+"src": "piv"
+}
+},
+"regulars_of": [
+[
+"捏",
+[
+"dypytz",
+"hydzd",
+"twedu"
+]
+]
+],
+"variants_of": [
+[
+"捏",
+[
+"cjkvi-simplified",
+"dypytz",
+"hydzd",
+"twedu",
+"unihan:kSemanticVariant",
+"yitizi"
+]
+]
+]
+},
+"撫": {
+"family": {
+"匍": [
+"variant|zi:link|0"
+],
+"嘸": [
+"variant|zi:link|0"
+],
+"幠": [
+"variant|zi:link|0"
+],
+"抚": [
+"related|charcomp:rt|0",
+"variant|hydzd|1",
+"variant|twedu|1",
+"variant|yitizi|0",
+"variant|zi:link|0"
+],
+"拊": [
+"variant|charcomp:rt|0",
+"variant|hydzd|1",
+"variant|yitizi|0",
+"variant|zi:link|0"
+],
+"捬": [
+"related|charcomp:rt|0",
+"variant|hydzd|1",
+"variant|twedu|1",
+"variant|unihan:kSemanticVariant|0",
+"variant|yitizi|0",
+"variant|zi:link|0"
+],
+"摹": [
+"variant|charcomp:rt|0",
+"variant|hydzd|1",
+"variant|zi:link|0"
+],
+"橅": [
+"related|charcomp:rt|0",
+"variant|hydzd|1",
+"variant|zi:link|0"
+],
+"𠴗": [
+"variant|zi:link|0"
+],
+"𢪑": [
+"related|charcomp:rt|0",
+"variant|twedu|1"
+],
+"𢸮": [
+"related|charcomp:rt|0",
+"variant|hydzd|1",
+"variant|twedu|1",
+"variant|zi:link|0"
+],
+"𢺌": [
+"related|charcomp:rt|0",
+"variant|twedu|1",
+"variant|zi:link|0"
+],
+"𢻬": [
+"variant|charcomp:rt|0",
+"variant|hydzd|1",
+"variant|twedu|1",
+"variant|zi:link|0"
+],
+"𢻲": [
+"related|charcomp:rt|0",
+"variant|hydzd|1"
+],
+"𥝕": [
+"variant|zi:link|0"
+],
+"𨑑": [
+"variant|charcomp:rt|0",
+"variant|hydzd|1",
+"variant|twedu|1",
+"variant|zi:link|0"
+],
+"𨑟": [
+"variant|unihan:kSemanticVariant|0"
+],
+"𫞶": [
+"related|charcomp:rt|0",
+"variant|zi:JH|1",
+"variant|zi:link|0"
+],
+"𬆟": [
+"related|charcomp:rt|0"
+],
+"𱟲": [
+"variant|zi:link|0"
+],
+"𱟳": [
+"related|charcomp:rt|0"
+],
+"𲅍": [
+"related|charcomp:rt|0"
+]
+},
+"family_all": [
+"匍",
+"嘸",
+"幠",
+"抚",
+"拊",
+"捬",
+"摹",
+"橅",
+"𠴗",
+"𢪑",
+"𢸮",
+"𢺌",
+"𢻬",
+"𢻲",
+"𥝕",
+"𨑑",
+"𨑟",
+"𫞶",
+"𬆟",
+"𱟲",
+"𱟳",
+"𲅍"
+],
+"family_d2": [
+"㨐",
+"䅒",
+"䵾",
+"亡",
+"俯",
+"匍",
+"吐",
+"呒",
+"呣",
+"唔",
+"喻",
+"嘸",
+"幠",
+"扶",
+"抗",
+"抚",
+"拊",
+"捬",
+"摡",
+"摸",
+"摹",
+"數",
+"杜",
+"柎",
+"模",
+"橅",
+"無",
+"腐",
+"芒",
+"誘",
+"附",
+"魯",
+"𠣾",
+"𠴗",
+"𠶈",
+"𡁹",
+"𢃀",
+"𢅿",
+"𢪑",
+"𢸆",
+"𢸮",
+"𢺌",
+"𢻀",
+"𢻬",
+"𢻲",
+"𤑟",
+"𥝕",
+"𨑑",
+"𨑟",
+"𪢒",
+"𫞶",
+"𬂠",
+"𬆟",
+"𬽵",
+"𭘓",
+"𱟲",
+"𱟳",
+"𲅍"
+],
+"near": [
+[
+"憮",
+"slot",
+0.9661,
+"⿰:L:扌/忄"
+],
+[
+"撿",
+"slot",
+0.9522,
+"⿰:R:無/僉"
+],
+[
+"摭",
+"slot",
+0.9516,
+"⿰:R:無/庶"
+],
+[
+"抛",
+"slot",
+0.951,
+"⿰:R:九力/無"
+],
+[
+"擲",
+"slot",
+0.9502,
+"⿰:R:無/奠阝"
+]
+],
+"near_ids": [
+[
+"嫵",
+"slot",
+0.5,
+"槽位差: 女/扌"
+],
+[
+"幠",
+"slot",
+0.5,
+"槽位差: 巾/扌"
+],
+[
+"憮",
+"slot",
+0.5,
+"槽位差: 忄/扌"
+]
+],
+"pool": {
+"匍": {
+"p": "撫",
+"src": "zi"
+},
+"嘸": {
+"p": "撫",
+"src": "zi"
+},
+"幠": {
+"p": "撫",
+"src": "zi"
+},
+"憮": {
+"p": "撫",
+"src": "near"
+},
+"抚": {
+"p": "撫",
+"src": "v,rt,zi"
+},
+"抛": {
+"p": "撫",
+"src": "near"
+},
+"拊": {
+"p": "撫",
+"src": "v,rt,zi"
+},
+"捬": {
+"p": "撫",
+"src": "v,rt,zi"
+},
+"摭": {
+"p": "撫",
+"src": "near"
+},
+"摹": {
+"p": "撫",
+"src": "v,rt,zi"
+},
+"撫": {
+"p": "撫",
+"src": "piv"
+},
+"撿": {
+"p": "撫",
+"src": "near"
+},
+"擲": {
+"p": "撫",
+"src": "near"
+},
+"橅": {
+"p": "撫",
+"src": "v,rt,zi"
+},
+"𠴗": {
+"p": "撫",
+"src": "zi"
+},
+"𢪑": {
+"p": "撫",
+"src": "v,rt"
+},
+"𢸮": {
+"p": "撫",
+"src": "v,rt,zi"
+},
+"𢺌": {
+"p": "撫",
+"src": "v,rt,zi"
+},
+"𢻬": {
+"p": "撫",
+"src": "v,rt,zi"
+},
+"𢻲": {
+"p": "撫",
+"src": "v,rt"
+},
+"𥝕": {
+"p": "撫",
+"src": "zi"
+},
+"𨑑": {
+"p": "撫",
+"src": "v,rt,zi"
+},
+"𨑟": {
+"p": "撫",
+"src": "v"
+},
+"𫞶": {
+"p": "撫",
+"src": "rt,zi"
+},
+"𬆟": {
+"p": "撫",
+"src": "rt"
+},
+"𱟲": {
+"p": "撫",
+"src": "zi"
+},
+"𱟳": {
+"p": "撫",
+"src": "rt"
+},
+"𲅍": {
+"p": "撫",
+"src": "rt"
+}
+},
+"regulars_of": [
+[
+"摹",
+[
+"hydzd"
+]
+]
+],
+"variants_of": [
+[
+"匍",
+[
+"hydzd-borrowed"
+]
+],
+[
+"幠",
+[
+"hydzd-borrowed"
+]
+],
+[
+"抚",
+[
+"cjkvi-simplified",
+"hydzd",
+"twedu",
+"unihan:kSimplifiedVariant",
+"unihan:kTraditionalVariant",
+"yitizi"
+]
+],
+[
+"拊",
+[
+"hydzd",
+"yitizi"
+]
+],
+[
+"捬",
+[
+"hydzd",
+"twedu",
+"unihan:kSemanticVariant",
+"yitizi"
+]
+],
+[
+"摹",
+[
+"hydzd"
+]
+],
+[
+"橅",
+[
+"hydzd"
+]
+],
+[
+"𢪑",
+[
+"twedu"
+]
+],
+[
+"𢸮",
+[
+"hydzd",
+"twedu"
+]
+],
+[
+"𢺌",
+[
+"twedu"
+]
+],
+[
+"𢻬",
+[
+"hydzd",
+"twedu"
+]
+],
+[
+"𢻲",
+[
+"hydzd"
+]
+],
+[
+"𨑑",
+[
+"hydzd",
+"twedu"
+]
+],
+[
+"𨑟",
+[
+"unihan:kSemanticVariant"
+]
+]
+]
+},
+"斏": {
+"family": {
+"娘": [
+"related|charcomp:rt|0"
+],
+"銀": [
+"variant|zi:ZITOOLS|1",
+"variant|zi:link|0"
+]
+},
+"family_all": [
+"娘",
+"銀"
+],
+"family_d2": [
+"䬶",
+"垠",
+"娘",
+"嬢",
+"孃",
+"硍",
+"艮",
+"銀",
+"银",
+"靳",
+"齗",
+"𨧏",
+"𭑧",
+"𭹙",
+"𱍭"
+],
+"near": [],
+"near_ids": [],
+"pool": {
+"娘": {
+"p": "斏",
+"src": "rt"
+},
+"斏": {
+"p": "斏",
+"src": "piv"
+},
+"銀": {
+"p": "斏",
+"src": "zi"
+}
+},
+"regulars_of": [
+[
+"銀",
+[
+"zi:ZITOOLS"
+]
+]
+],
+"variants_of": []
+},
+"旨": {
+"family": {
+"㫑": [
+"related|charcomp:rt|0",
+"variant|hydzd|1",
+"variant|twedu|1",
+"variant|zi:TVAR|1",
+"variant|zi:link|0"
+],
+"㫖": [
+"related|charcomp:rt|0",
+"variant|local:keben|1",
+"variant|zi:link|0"
+],
+"恉": [
+"variant|zi:link|0"
+],
+"指": [
+"variant|zi:link|0"
+],
+"𠤔": [
+"related|charcomp:rt|0",
+"variant|twedu|1",
+"variant|zi:TVAR|1",
+"variant|zi:link|0"
+],
+"𠩊": [
+"related|charcomp:rt|0",
+"variant|hydzd|1",
+"variant|twedu|1",
+"variant|zi:link|0"
+],
+"𠮛": [
+"related|charcomp:rt|0",
+"variant|hydzd|1",
+"variant|twedu|1",
+"variant|zi:link|0"
+],
+"𡱔": [
+"related|charcomp:rt|0",
+"variant|hydzd|1",
+"variant|twedu|1",
+"variant|zi:link|0"
+],
+"𣅀": [
+"related|charcomp:rt|0",
+"variant|hydzd|1",
+"variant|twedu|1",
+"variant|zi:link|0"
+],
+"𣅌": [
+"related|charcomp:rt|0",
+"variant|hydzd|1",
+"variant|twedu|1",
+"variant|zi:link|0"
+],
+"𣥜": [
+"related|charcomp:rt|0",
+"variant|zi:TVAR|1",
+"variant|zi:link|0"
+],
+"𤮻": [
+"related|charcomp:rt|0",
+"variant|hydzd|1",
+"variant|twedu|1",
+"variant|zi:link|0"
+],
+"𭥍": [
+"related|charcomp:rt|0",
+"variant|zi:TVAR|1",
+"variant|zi:link|0"
+],
+"𭥎": [
+"related|charcomp:rt|0",
+"variant|zi:JMJ|1",
+"variant|zi:link|0"
+]
+},
+"family_all": [
+"㫑",
+"㫖",
+"恉",
+"指",
+"𠤔",
+"𠩊",
+"𠮛",
+"𡱔",
+"𣅀",
+"𣅌",
+"𣥜",
+"𤮻",
+"𭥍",
+"𭥎"
+],
+"family_d2": [
+"㞓",
+"㫑",
+"㫖",
+"䛗",
+"助",
+"哆",
+"恉",
+"扺",
+"指",
+"時",
+"稽",
+"肯",
+"脂",
+"視",
+"黹",
+"𠤔",
+"𠩊",
+"𠮛",
+"𡗶",
+"𡱔",
+"𢫾",
+"𢵗",
+"𣅀",
+"𣅌",
+"𣅱",
+"𣥜",
+"𤮻",
+"𭠪",
+"𭥍",
+"𭥎",
+"𭨪",
+"𮌈",
+"𮪫"
+],
+"near": [
+[
+"㫖",
+"slot",
+0.958,
+"⿱:T:上/匕"
+]
+],
+"near_ids": [
+[
+"奄",
+"atom1",
+0.8,
+"多一个原子: 人"
+],
+[
+"旾",
+"atom1",
+0.8,
+"多一个原子: 凵"
+],
+[
+"昵",
+"atom1",
+0.8,
+"多一个原子: 尸"
+]
+],
+"pool": {
+"㫑": {
+"p": "旨",
+"src": "v,rt,zi"
+},
+"㫖": {
+"p": "旨",
+"src": "v,rt,zi,near"
+},
+"恉": {
+"p": "旨",
+"src": "zi"
+},
+"指": {
+"p": "旨",
+"src": "zi"
+},
+"旨": {
+"p": "旨",
+"src": "piv"
+},
+"𠤔": {
+"p": "旨",
+"src": "v,rt,zi"
+},
+"𠩊": {
+"p": "旨",
+"src": "v,rt,zi"
+},
+"𠮛": {
+"p": "旨",
+"src": "v,rt,zi"
+},
+"𡱔": {
+"p": "旨",
+"src": "v,rt,zi"
+},
+"𣅀": {
+"p": "旨",
+"src": "v,rt,zi"
+},
+"𣅌": {
+"p": "旨",
+"src": "v,rt,zi"
+},
+"𣥜": {
+"p": "旨",
+"src": "rt,zi"
+},
+"𤮻": {
+"p": "旨",
+"src": "v,rt,zi"
+},
+"𭥍": {
+"p": "旨",
+"src": "rt,zi"
+},
+"𭥎": {
+"p": "旨",
+"src": "rt,zi"
+}
+},
+"regulars_of": [],
+"variants_of": [
+[
+"㫑",
+[
+"hydzd",
+"twedu"
+]
+],
+[
+"㫖",
+[
+"local:keben"
+]
+],
+[
+"指",
+[
+"hydzd-borrowed"
+]
+],
+[
+"𠤔",
+[
+"twedu"
+]
+],
+[
+"𠩊",
+[
+"hydzd",
+"twedu"
+]
+],
+[
+"𠮛",
+[
+"hydzd",
+"twedu"
+]
+],
+[
+"𡱔",
+[
+"hydzd",
+"twedu"
+]
+],
+[
+"𣅀",
+[
+"hydzd",
+"twedu"
+]
+],
+[
+"𣅌",
+[
+"hydzd",
+"twedu"
+]
+],
+[
+"𤮻",
+[
+"hydzd",
+"twedu"
+]
+]
+]
+},
+"杰": {
+"family": {
+"傑": [
+"variant|charcomp:rt|0",
+"variant|dypytz|1",
+"variant|hydzd|1",
+"variant|unihan:kSemanticVariant|0",
+"variant|yitizi|0",
+"variant|zi:link|0"
+],
+"𣎶": [
+"related|charcomp:rt|0",
+"variant|zi:link|0"
+],
+"𤆰": [
+"related|charcomp:rt|0"
+],
+"𤇍": [
+"variant|zi:TVAR|1",
+"variant|zi:link|0"
+]
+},
+"family_all": [
+"傑",
+"𣎶",
+"𤆰",
+"𤇍"
+],
+"family_d2": [
+"偈",
+"傑",
+"士",
+"桀",
+"楬",
+"𣎶",
+"𤆰",
+"𤇍",
+"𪝨",
+"𬿼",
+"𭪪",
+"𱏚"
+],
+"near": [
+[
+"𤇍",
+"slot",
+0.984,
+"⿱:T:朮/木"
+],
+[
+"然",
+"slot",
+0.9492,
+"⿱:T:木/𱼀犬"
+],
+[
+"烝",
+"slot",
+0.9482,
+"⿱:T:丞/木"
+],
+[
+"柰",
+"slot",
+0.9469,
+"⿱:B:灬/示"
+]
+],
+"near_ids": [
+[
+"炁",
+"slot",
+0.5,
+"槽位差: 木/旡"
+],
+[
+"炰",
+"slot",
+0.5,
+"槽位差: 木/包"
+],
+[
+"烈",
+"slot",
+0.5,
+"槽位差: 木/列"
+]
+],
+"pool": {
+"傑": {
+"p": "杰",
+"src": "v,rt,zi"
+},
+"杰": {
+"p": "杰",
+"src": "piv"
+},
+"柰": {
+"p": "杰",
+"src": "near"
+},
+"烝": {
+"p": "杰",
+"src": "near"
+},
+"然": {
+"p": "杰",
+"src": "near"
+},
+"𣎶": {
+"p": "杰",
+"src": "rt,zi"
+},
+"𤆰": {
+"p": "杰",
+"src": "rt"
+},
+"𤇍": {
+"p": "杰",
+"src": "zi,near"
+}
+},
+"regulars_of": [
+[
+"傑",
+[
+"cjkvi-simplified",
+"hydzd",
+"unihan:kSimplifiedVariant",
+"unihan:kTraditionalVariant"
+]
+]
+],
+"variants_of": [
+[
+"傑",
+[
+"cjkvi-simplified",
+"dypytz",
+"hydzd",
+"unihan:kSemanticVariant",
+"unihan:kSimplifiedVariant",
+"unihan:kTraditionalVariant",
+"yitizi"
+]
+]
+]
+},
+"楡": {
+"family": {
+"榆": [
+"related|charcomp:rt|0",
+"variant|twedu|1",
+"variant|yitizi|0",
+"variant|zi:link|0"
+]
+},
+"family_all": [
+"榆"
+],
+"family_d2": [
+"揄",
+"摇",
+"榆",
+"𱏡"
+],
+"near": [],
+"near_ids": [],
+"pool": {
+"楡": {
+"p": "楡",
+"src": "piv"
+},
+"榆": {
+"p": "楡",
+"src": "v,rt,zi"
+}
+},
+"regulars_of": [
+[
+"榆",
+[
+"twedu"
+]
+]
+],
+"variants_of": [
+[
+"榆",
+[
+"twedu",
+"yitizi"
+]
+]
+]
+},
+"橅": {
+"family": {
+"摹": [
+"variant|zi:link|0"
+],
+"撫": [
+"related|charcomp:rt|0",
+"variant|hydzd|1",
+"variant|zi:link|0"
+],
+"模": [
+"related|charcomp:rt|0",
+"variant|hydzd|1",
+"variant|twedu|1",
+"variant|zi:link|0"
+],
+"𬂠": [
+"variant|zi:link|0"
+]
+},
+"family_all": [
+"摹",
+"撫",
+"模",
+"𬂠"
+],
+"family_d2": [
+"㷻",
+"匍",
+"嘸",
+"幠",
+"抚",
+"拊",
+"捬",
+"摩",
+"摸",
+"摹",
+"撫",
+"桙",
+"模",
+"母",
+"牟",
+"糢",
+"謨",
+"𠴗",
+"𡆶",
+"𡘲",
+"𢪑",
+"𢸆",
+"𢸮",
+"𢺌",
+"𢻬",
+"𢻲",
+"𣝶",
+"𤏠",
+"𥝕",
+"𨑑",
+"𨑟",
+"𫞶",
+"𬂠",
+"𬆟",
+"𭽝",
+"𰱴",
+"𱟲",
+"𱟳",
+"𱳥",
+"𲅍"
+],
+"near": [],
+"near_ids": [
+[
+"嫵",
+"slot",
+0.5,
+"槽位差: 女/木"
+],
+[
+"幠",
+"slot",
+0.5,
+"槽位差: 巾/木"
+],
+[
+"憮",
+"slot",
+0.5,
+"槽位差: 忄/木"
+]
+],
+"pool": {
+"摹": {
+"p": "橅",
+"src": "zi"
+},
+"撫": {
+"p": "橅",
+"src": "v,rt,zi"
+},
+"模": {
+"p": "橅",
+"src": "v,rt,zi"
+},
+"橅": {
+"p": "橅",
+"src": "piv"
+},
+"𬂠": {
+"p": "橅",
+"src": "v,zi"
+}
+},
+"regulars_of": [
+[
+"撫",
+[
+"hydzd"
+]
+],
+[
+"模",
+[
+"hydzd",
+"twedu"
+]
+]
+],
+"variants_of": [
+[
+"撫",
+[
+"hydzd"
+]
+],
+[
+"模",
+[
+"hydzd",
+"twedu"
+]
+],
+[
+"𬂠",
+[
+"cjkvi-simplified",
+"unihan:kSimplifiedVariant",
+"unihan:kTraditionalVariant"
+]
+]
+]
+},
+"歕": {
+"family": {
+"呠": [
+"variant|unihan:kSemanticVariant|0",
+"variant|yitizi|0"
+],
+"喷": [
+"variant|yitizi|0"
+],
+"噴": [
+"variant|charcomp:rt|0",
+"variant|hydzd|1",
+"variant|twedu|1",
+"variant|unihan:kSemanticVariant|0",
+"variant|yitizi|0",
+"variant|zi:link|0"
+],
+"𬅫": [
+"related|charcomp:rt|0",
+"variant|zi:link|0"
+]
+},
+"family_all": [
+"呠",
+"喷",
+"噴",
+"𬅫"
+],
+"family_d2": [
+"㖹",
+"吩",
+"呠",
+"喯",
+"喷",
+"噴",
+"𠴮",
+"𠽾",
+"𬅫",
+"𭨍",
+"噴",
+"𰿪",
+"𱃯"
+],
+"near": [],
+"near_ids": [],
+"pool": {
+"呠": {
+"p": "歕",
+"src": "v"
+},
+"喷": {
+"p": "歕",
+"src": "v"
+},
+"噴": {
+"p": "歕",
+"src": "v,rt,zi"
+},
+"歕": {
+"p": "歕",
+"src": "piv"
+},
+"𬅫": {
+"p": "歕",
+"src": "v,rt,zi"
+}
+},
+"regulars_of": [
+[
+"噴",
+[
+"hydzd",
+"twedu"
+]
+]
+],
+"variants_of": [
+[
+"呠",
+[
+"unihan:kSemanticVariant",
+"yitizi"
+]
+],
+[
+"喷",
+[
+"yitizi"
+]
+],
+[
+"噴",
+[
+"hydzd",
+"twedu",
+"unihan:kSemanticVariant",
+"yitizi"
+]
+],
+[
+"𬅫",
+[
+"cjkvi-simplified",
+"unihan:kSimplifiedVariant",
+"unihan:kTraditionalVariant"
+]
+]
+]
+},
+"歷": {
+"family": {
+"㦄": [
+"variant|zi:ZITOOLS|1",
+"variant|zi:link|0"
+],
+"儮": [
+"variant|zi:link|0"
+],
+"勒": [
+"variant|zi:link|0"
+],
+"历": [
+"related|charcomp:rt|0",
+"variant|twedu|1",
+"variant|yitizi|0",
+"variant|zi:link|0"
+],
+"厉": [
+"variant|yitizi|0"
+],
+"厤": [
+"variant|charcomp:rt|0",
+"variant|hydzd|1",
+"variant|yitizi|0",
+"variant|zi:link|0"
+],
+"厯": [
+"related|charcomp:rt|0",
+"variant|twedu|1",
+"variant|yitizi|0",
+"variant|zi:link|0"
+],
+"厲": [
+"variant|yitizi|0"
+],
+"壢": [
+"variant|charcomp:rt|0",
+"variant|hydzd|1",
+"variant|zi:link|0"
+],
+"暦": [
+"variant|yitizi|0"
+],
+"曆": [
+"variant|charcomp:rt|0",
+"variant|hydzd|1",
+"variant|unihan:kSemanticVariant|0",
+"variant|yitizi|0",
+"variant|zi:link|0"
+],
+"栗": [
+"variant|zi:link|0"
+],
+"櫪": [
+"variant|charcomp:rt|0",
+"variant|hydzd|1",
+"variant|zi:link|0"
+],
+"歴": [
+"related|charcomp:rt|0",
+"variant|dypytz|1",
+"variant|hydzd|1",
+"variant|twedu|1",
+"variant|unihan:kSemanticVariant|0",
+"variant|yitizi|0",
+"variant|zi:link|0"
+],
+"磿": [
+"variant|zi:link|0"
+],
+"秝": [
+"variant|zi:link|0"
+],
+"藶": [
+"variant|zi:link|0"
+],
+"鬲": [
+"variant|zi:link|0"
+],
+"𠪱": [
+"related|charcomp:rt|0",
+"variant|dypytz|1",
+"variant|zi:link|0"
+],
+"𠪾": [
+"related|charcomp:rt|0"
+],
+"𡻤": [
+"variant|charcomp:rt|0",
+"variant|twedu|1"
+],
+"𡿌": [
+"related|charcomp:rt|0",
+"variant|hydzd|1",
+"variant|twedu|1",
+"variant|zi:link|0"
+],
+"𢊆": [
+"related|charcomp:rt|0",
+"variant|hydzd|1",
+"variant|twedu|1",
+"variant|zi:link|0"
+],
+"𢍷": [
+"related|charcomp:rt|0",
+"variant|hydzd|1",
+"variant|zi:link|0"
+],
+"𢟍": [
+"variant|zi:GHZH|1",
+"variant|zi:link|0"
+],
+"𤻤": [
+"variant|zi:link|0"
+],
+"𭚇": [
+"variant|zi:link|0"
+],
+"𱤽": [
+"related|charcomp:rt|0",
+"variant|zi:VTDCNDG|1",
+"variant|zi:VTDCNDG|1",
+"variant|zi:VTDCNDG|1",
+"variant|zi:ZITOOLS|1",
+"variant|zi:link|0"
+],
+"𲅉": [
+"related|charcomp:rt|0"
+]
+},
+"family_all": [
+"㦄",
+"儮",
+"勒",
+"历",
+"厉",
+"厤",
+"厯",
+"厲",
+"壢",
+"暦",
+"曆",
+"栗",
+"櫪",
+"歴",
+"磿",
+"秝",
+"藶",
+"鬲",
+"𠪱",
+"𠪾",
+"𡻤",
+"𡿌",
+"𢊆",
+"𢍷",
+"𢟍",
+"𤻤",
+"𭚇",
+"𱤽",
+"𲅉"
+],
+"family_d2": [
+"㖇",
+"㦄",
+"㮚",
+"㽁",
+"㿛",
+"䥶",
+"䰛",
+"䰜",
+"傈",
+"儮",
+"凓",
+"列",
+"力",
+"勅",
+"勒",
+"历",
+"厉",
+"厤",
+"厯",
+"厲",
+"嘞",
+"嚦",
+"坜",
+"壢",
+"庴",
+"慄",
+"扐",
+"暦",
+"曆",
+"枥",
+"栗",
+"櫟",
+"櫪",
+"歴",
+"泐",
+"濿",
+"癘",
+"癧",
+"癩",
+"石",
+"磿",
+"礪",
+"礰",
+"秝",
+"粟",
+"肋",
+"膈",
+"苈",
+"萬",
+"藶",
+"裂",
+"軛",
+"迾",
+"鎘",
+"鑠",
+"隔",
+"革",
+"靭",
+"鬲",
+"鬴",
+"麼",
+"𠀷",
+"𠗏",
+"𠩵",
+"𠪄",
+"𠪱",
+"𠪾",
+"𠪿",
+"𡐰",
+"𡨓",
+"𡻤",
+"𡿌",
+"𢊆",
+"𢊶",
+"𢋙",
+"𢋭",
+"𢍷",
+"𢟍",
+"𢳝",
+"𣓨",
+"𣗴",
+"𣙽",
+"𣡷",
+"𣡼",
+"𣼷",
+"𤻤",
+"𥒿",
+"𥖣",
+"𥤀",
+"𧓽",
+"𧙼",
+"𧝦",
+"𨬑",
+"𨯱",
+"𩊏",
+"𩔶",
+"𩩸",
+"𩰲",
+"𩱇",
+"𩱉",
+"𩱔",
+"𪎗",
+"𪠚",
+"𫓀",
+"𫞒",
+"𫼢",
+"𫽘",
+"𬃄",
+"𭃖",
+"𭒹",
+"𭙿",
+"𭚄",
+"𭚇",
+"𭪢",
+"𭬒",
+"𮒃",
+"𮞶",
+"𮣙",
+"𮫙",
+"𰃃",
+"𰟝",
+"𱆎",
+"𱤽",
+"𱦉",
+"𲅉",
+"𲆽"
+],
+"near": [
+[
+"厯",
+"visual",
+0.9679,
+""
+],
+[
+"瀝",
+"visual",
+0.9563,
+""
+],
+[
+"曆",
+"slot",
+0.956,
+"⿸:I:日/止"
+],
+[
+"壓",
+"visual",
+0.9559,
+""
+]
+],
+"near_ids": [
+[
+"曆",
+"slot",
+0.5,
+"槽位差: 日/止"
+]
+],
+"pool": {
+"㦄": {
+"p": "歷",
+"src": "zi"
+},
+"儮": {
+"p": "歷",
+"src": "zi"
+},
+"勒": {
+"p": "歷",
+"src": "zi"
+},
+"历": {
+"p": "歷",
+"src": "v,rt,zi"
+},
+"厉": {
+"p": "歷",
+"src": "v"
+},
+"厤": {
+"p": "歷",
+"src": "v,rt,zi"
+},
+"厯": {
+"p": "歷",
+"src": "v,rt,zi,near"
+},
+"厲": {
+"p": "歷",
+"src": "v"
+},
+"壓": {
+"p": "歷",
+"src": "near"
+},
+"壢": {
+"p": "歷",
+"src": "v,rt,zi"
+},
+"暦": {
+"p": "歷",
+"src": "v"
+},
+"曆": {
+"p": "歷",
+"src": "v,rt,zi,near"
+},
+"栗": {
+"p": "歷",
+"src": "zi"
+},
+"櫪": {
+"p": "歷",
+"src": "v,rt,zi"
+},
+"歴": {
+"p": "歷",
+"src": "v,rt,zi"
+},
+"歷": {
+"p": "歷",
+"src": "piv"
+},
+"瀝": {
+"p": "歷",
+"src": "near"
+},
+"磿": {
+"p": "歷",
+"src": "zi"
+},
+"秝": {
+"p": "歷",
+"src": "zi"
+},
+"藶": {
+"p": "歷",
+"src": "zi"
+},
+"鬲": {
+"p": "歷",
+"src": "zi"
+},
+"𠪱": {
+"p": "歷",
+"src": "v,rt,zi"
+},
+"𠪾": {
+"p": "歷",
+"src": "rt"
+},
+"𡻤": {
+"p": "歷",
+"src": "v,rt"
+},
+"𡿌": {
+"p": "歷",
+"src": "v,rt,zi"
+},
+"𢊆": {
+"p": "歷",
+"src": "v,rt,zi"
+},
+"𢍷": {
+"p": "歷",
+"src": "v,rt,zi"
+},
+"𢟍": {
+"p": "歷",
+"src": "zi"
+},
+"𤻤": {
+"p": "歷",
+"src": "zi"
+},
+"𭚇": {
+"p": "歷",
+"src": "zi"
+},
+"𱤽": {
+"p": "歷",
+"src": "rt,zi"
+},
+"𲅉": {
+"p": "歷",
+"src": "rt"
+}
+},
+"regulars_of": [
+[
+"壢",
+[
+"hydzd"
+]
+],
+[
+"曆",
+[
+"hydzd"
+]
+],
+[
+"櫪",
+[
+"hydzd"
+]
+]
+],
+"variants_of": [
+[
+"历",
+[
+"cjkvi-simplified",
+"hydzd",
+"twedu",
+"unihan:kSimplifiedVariant",
+"unihan:kTraditionalVariant",
+"yitizi"
+]
+],
+[
+"厉",
+[
+"yitizi"
+]
+],
+[
+"厤",
+[
+"hydzd",
+"yitizi"
+]
+],
+[
+"厯",
+[
+"twedu",
+"yitizi"
+]
+],
+[
+"厲",
+[
+"yitizi"
+]
+],
+[
+"壢",
+[
+"hydzd"
+]
+],
+[
+"暦",
+[
+"yitizi"
+]
+],
+[
+"曆",
+[
+"hydzd",
+"unihan:kSemanticVariant",
+"yitizi"
+]
+],
+[
+"栗",
+[
+"hydzd-borrowed"
+]
+],
+[
+"櫪",
+[
+"hydzd"
+]
+],
+[
+"歴",
+[
+"dypytz",
+"hydzd",
+"twedu",
+"unihan:kSemanticVariant",
+"yitizi"
+]
+],
+[
+"磿",
+[
+"hydzd-borrowed"
+]
+],
+[
+"鬲",
+[
+"hydzd-borrowed"
+]
+],
+[
+"𠪱",
+[
+"dypytz"
+]
+],
+[
+"𡻤",
+[
+"twedu"
+]
+],
+[
+"𡿌",
+[
+"hydzd",
+"twedu"
+]
+],
+[
+"𢊆",
+[
+"hydzd",
+"twedu"
+]
+],
+[
+"𢍷",
+[
+"hydzd"
+]
+]
+]
+},
+"注": {
+"family": {
+"㴤": [
+"related|charcomp:rt|0"
+],
+"䣷": [
+"variant|zi:link|0"
+],
+"丶": [
+"variant|charcomp:rt|0",
+"variant|hydzd|1",
+"variant|zi:link|0"
+],
+"主": [
+"variant|zi:link|0"
+],
+"住": [
+"variant|zi:link|0"
+],
+"咮": [
+"variant|zi:link|0"
+],
+"屬": [
+"variant|zi:link|0"
+],
+"澍": [
+"variant|charcomp:rt|0",
+"variant|hydzd|1",
+"variant|zi:link|0"
+],
+"疰": [
+"variant|charcomp:rt|0",
+"variant|hydzd|1",
+"variant|zi:link|0"
+],
+"祝": [
+"variant|zi:link|0"
+],
+"鉒": [
+"variant|zi:link|0"
+],
+"𡊲": [
+"variant|zi:link|0"
+],
+"𬣣": [
+"variant|zi:link|0"
+]
+},
+"family_all": [
+"㴤",
+"䣷",
+"丶",
+"主",
+"住",
+"咮",
+"屬",
+"澍",
+"疰",
+"祝",
+"註",
+"鉒",
+"𡊲",
+"𬣣"
+],
+"family_d2": [
+"㴤",
+"㴻",
+"䏭",
+"䣷",
+"丶",
+"主",
+"任",
+"位",
+"住",
+"叔",
+"呪",
+"咮",
+"啄",
+"喙",
+"噣",
+"嚅",
+"囑",
+"媰",
+"宔",
+"属",
+"屬",
+"往",
+"拀",
+"拄",
+"昼",
+"朱",
+"柱",
+"洙",
+"洛",
+"渥",
+"湘",
+"澍",
+"灟",
+"炷",
+"疰",
+"矚",
+"祖",
+"祝",
+"祩",
+"胄",
+"觸",
+"贖",
+"路",
+"鉒",
+"霔",
+"駐",
+"龶",
+"𠩏",
+"𠰍",
+"𠶕",
+"𡊲",
+"𡓇",
+"𡱆",
+"𡲇",
+"𡺐",
+"𣀻",
+"𤞟",
+"𥅲",
+"𥘱",
+"𥙐",
+"𥞏",
+"𥩣",
+"𨭅",
+"𩆩",
+"𩒊",
+"𩚶",
+"𪐴",
+"𪜾",
+"𪨚",
+"𪷏",
+"𫥙",
+"𫵖",
+"𬣣",
+"𭕚",
+"𭕛",
+"𭕭",
+"𮚜",
+"𮦵",
+"𰍱",
+"𰜍",
+"𰭬",
+"𰽯",
+"𲁩"
+],
+"near": [
+[
+"汪",
+"slot",
+0.9595,
+"⿰:R:主/王"
+],
+[
+"往",
+"slot",
+0.9564,
+"⿰:L:氵/彳"
+],
+[
+"註",
+"slot",
+0.9518,
+"⿰:L:言/氵"
+],
+[
+"法",
+"slot",
+0.9492,
+"⿰:R:去/主"
+],
+[
+"拄",
+"slot",
+0.9492,
+"⿰:L:扌/氵"
+]
+],
+"near_ids": [
+[
+"洋",
+"atom1",
+0.8889,
+"多一个原子: 丿"
+],
+[
+"浦",
+"atom1",
+0.8889,
+"多一个原子: 冂"
+],
+[
+"疰",
+"atom1",
+0.8889,
+"多一个原子: 厂"
+]
+],
+"pool": {
+"㴤": {
+"p": "注",
+"src": "rt"
+},
+"䣷": {
+"p": "注",
+"src": "zi"
+},
+"丶": {
+"p": "注",
+"src": "v,rt,zi"
+},
+"主": {
+"p": "注",
+"src": "zi"
+},
+"住": {
+"p": "注",
+"src": "zi"
+},
+"咮": {
+"p": "注",
+"src": "zi"
+},
+"屬": {
+"p": "注",
+"src": "zi"
+},
+"往": {
+"p": "注",
+"src": "near"
+},
+"拄": {
+"p": "注",
+"src": "near"
+},
+"汪": {
+"p": "注",
+"src": "near"
+},
+"法": {
+"p": "注",
+"src": "near"
+},
+"注": {
+"p": "注",
+"src": "piv"
+},
+"澍": {
+"p": "注",
+"src": "v,rt,zi"
+},
+"疰": {
+"p": "注",
+"src": "v,rt,zi"
+},
+"祝": {
+"p": "注",
+"src": "zi"
+},
+"註": {
+"p": "注",
+"src": "v,rt,zi,near"
+},
+"鉒": {
+"p": "注",
+"src": "zi"
+},
+"𡊲": {
+"p": "注",
+"src": "zi"
+},
+"𬣣": {
+"p": "注",
+"src": "zi"
+}
+},
+"regulars_of": [
+[
+"疰",
+[
+"hydzd"
+]
+],
+[
+"註",
+[
+"cjkvi-simplified",
+"hydzd",
+"unihan:kSimplifiedVariant",
+"unihan:kTraditionalVariant"
+]
+]
+],
+"variants_of": [
+[
+"丶",
+[
+"hydzd"
+]
+],
+[
+"主",
+[
+"hydzd-borrowed"
+]
+],
+[
+"咮",
+[
+"hydzd-borrowed"
+]
+],
+[
+"屬",
+[
+"hydzd-borrowed"
+]
+],
+[
+"澍",
+[
+"hydzd"
+]
+],
+[
+"灟",
+[
+"hydzd-borrowed"
+]
+],
+[
+"疰",
+[
+"hydzd"
+]
+],
+[
+"祝",
+[
+"hydzd-borrowed"
+]
+],
+[
+"註",
+[
+"cjkvi-simplified",
+"dypytz",
+"hydzd",
+"unihan:kSimplifiedVariant",
+"unihan:kTraditionalVariant",
+"yitizi"
+]
+],
+[
+"鉒",
+[
+"hydzd-borrowed"
+]
+]
+]
+},
+"洵": {
+"family": {
+"䜦": [
+"related|charcomp:rt|0"
+],
+"夐": [
+"variant|zi:link|0"
+],
+"汮": [
+"variant|charcomp:rt|0",
+"variant|twedu|1",
+"variant|zi:link|0"
+],
+"泫": [
+"variant|zi:link|0"
+],
+"𭆲": [
+"variant|zi:link|0"
+]
+},
+"family_all": [
+"䜦",
+"夐",
+"汮",
+"泫",
+"𭆲"
+],
+"family_d2": [
+"䜦",
+"均",
+"夐",
+"敻",
+"曼",
+"汮",
+"泫",
+"涓",
+"玄",
+"瓊",
+"眩",
+"矎",
+"詢",
+"𡕱",
+"𡕳",
+"𡕷",
+"𡬳",
+"𢿌",
+"𤔫",
+"𥄃",
+"𩃚",
+"𭆲",
+"𭆶",
+"𭐬",
+"𭯻"
+],
+"near": [
+[
+"徇",
+"slot",
+0.953,
+"⿰:L:彳/氵"
+],
+[
+"海",
+"slot",
+0.9524,
+"⿰:R:每/旬"
+],
+[
+"洞",
+"slot",
+0.9515,
+"⿰:R:同/旬"
+],
+[
+"洧",
+"slot",
+0.9509,
+"⿰:R:旬/有"
+],
+[
+"狥",
+"slot",
+0.9502,
+"⿰:L:犭/氵"
+]
+],
+"near_ids": [
+[
+"昀",
+"atom1",
+0.8571,
+"多一个原子: 丶"
+],
+[
+"泊",
+"atom1",
+0.8571,
+"多一个原子: 𠃌"
+],
+[
+"㧦",
+"slot",
+0.5,
+"槽位差: 扌/氵"
+]
+],
+"pool": {
+"䜦": {
+"p": "洵",
+"src": "rt"
+},
+"夐": {
+"p": "洵",
+"src": "zi"
+},
+"徇": {
+"p": "洵",
+"src": "near"
+},
+"汮": {
+"p": "洵",
+"src": "v,rt,zi"
+},
+"泫": {
+"p": "洵",
+"src": "zi"
+},
+"洞": {
+"p": "洵",
+"src": "near"
+},
+"洧": {
+"p": "洵",
+"src": "near"
+},
+"洵": {
+"p": "洵",
+"src": "piv"
+},
+"海": {
+"p": "洵",
+"src": "near"
+},
+"狥": {
+"p": "洵",
+"src": "near"
+},
+"𭆲": {
+"p": "洵",
+"src": "zi"
+}
+},
+"regulars_of": [],
+"variants_of": [
+[
+"敻",
+[
+"hydzd-borrowed"
+]
+],
+[
+"汮",
+[
+"twedu"
+]
+],
+[
+"泫",
+[
+"hydzd-borrowed"
+]
+]
+]
+},
+"漽": {
+"family": {
+"𣹲": [
+"related|charcomp:rt|0",
+"variant|hydzd|1",
+"variant|twedu|1"
+]
+},
+"family_all": [
+"𣹲"
+],
+"family_d2": [
+"𣖅",
+"𣸒",
+"𣹲"
+],
+"near": [],
+"near_ids": [],
+"pool": {
+"漽": {
+"p": "漽",
+"src": "piv"
+},
+"𣹲": {
+"p": "漽",
+"src": "v,rt"
+}
+},
+"regulars_of": [
+[
+"𣹲",
+[
+"hydzd",
+"twedu"
+]
+]
+],
+"variants_of": [
+[
+"𣹲",
+[
+"hydzd",
+"twedu"
+]
+]
+]
+},
+"煒": {
+"family": {
+"㙔": [
+"related|charcomp:rt|0",
+"variant|hydzd|1"
+],
+"炜": [
+"related|charcomp:rt|0",
+"variant|yitizi|0",
+"variant|zi:link|0"
+],
+"煇": [
+"variant|zi:link|0"
+],
+"輝": [
+"variant|charcomp:rt|0",
+"variant|hydzd|1"
+],
+"韑": [
+"variant|zi:link|0"
+]
+},
+"family_all": [
+"㙔",
+"炜",
+"煇",
+"輝",
+"韑"
+],
+"family_d2": [
+"㙔",
+"揮",
+"晖",
+"暈",
+"暉",
+"灳",
+"炜",
+"煇",
+"翬",
+"輝",
+"辉",
+"韑",
+"韓",
+"韗",
+"𠒽",
+"𠓊",
+"𤐕",
+"𤑱",
+"𩇭",
+"𪏕",
+"𪸩",
+"𰉘",
+"𰫃"
+],
+"near": [
+[
+"焯",
+"slot",
+0.9594,
+"⿰:R:卓/韋"
+],
+[
+"㙔",
+"slot",
+0.9545,
+"⿰:L:火/土"
+],
+[
+"焞",
+"slot",
+0.9538,
+"⿰:R:享/韋"
+],
+[
+"緯",
+"slot",
+0.9521,
+"⿰:L:糸/火"
+],
+[
+"煌",
+"slot",
+0.9509,
+"⿰:R:皇/韋"
+]
+],
+"near_ids": [
+[
+"㙔",
+"slot",
+0.5,
+"槽位差: 土/火"
+],
+[
+"偉",
+"slot",
+0.5,
+"槽位差: 亻/火"
+],
+[
+"幃",
+"slot",
+0.5,
+"槽位差: 巾/火"
+]
+],
+"pool": {
+"㙔": {
+"p": "煒",
+"src": "v,rt,near"
+},
+"炜": {
+"p": "煒",
+"src": "v,rt,zi"
+},
+"焞": {
+"p": "煒",
+"src": "near"
+},
+"焯": {
+"p": "煒",
+"src": "near"
+},
+"煇": {
+"p": "煒",
+"src": "zi"
+},
+"煌": {
+"p": "煒",
+"src": "near"
+},
+"煒": {
+"p": "煒",
+"src": "piv"
+},
+"緯": {
+"p": "煒",
+"src": "near"
+},
+"輝": {
+"p": "煒",
+"src": "v,rt"
+},
+"韑": {
+"p": "煒",
+"src": "zi"
+}
+},
+"regulars_of": [
+[
+"輝",
+[
+"hydzd"
+]
+]
+],
+"variants_of": [
+[
+"㙔",
+[
+"hydzd"
+]
+],
+[
+"炜",
+[
+"cjkvi-simplified",
+"hydzd",
+"unihan:kSimplifiedVariant",
+"unihan:kTraditionalVariant",
+"yitizi"
+]
+],
+[
+"輝",
+[
+"hydzd"
+]
+]
+]
+},
+"獜": {
+"family": {
+"狑": [
+"variant|zi:link|0"
+],
+"粦": [
+"variant|zi:link|0"
+],
+"鏻": [
+"variant|charcomp:rt|0",
+"variant|hydzd|1",
+"variant|twedu|1"
+],
+"鱗": [
+"variant|zi:link|0"
+],
+"麟": [
+"variant|zi:link|0"
+],
+"𤞼": [
+"variant|zi:link|0"
+],
+"𤡩": [
+"related|charcomp:rt|0",
+"variant|hydzd|1",
+"variant|twedu|1"
+],
+"𤢯": [
+"related|charcomp:rt|0",
+"variant|hydzd|1",
+"variant|twedu|1"
+],
+"𭸓": [
+"variant|zi:link|0"
+],
+"𱈮": [
+"variant|zi:link|0"
+]
+},
+"family_all": [
+"狑",
+"粦",
+"鏻",
+"鱗",
+"麟",
+"𤞼",
+"𤡩",
+"𤢯",
+"𭸓",
+"𱈮"
+],
+"family_d2": [
+"㷠",
+"䚬",
+"䰼",
+"令",
+"燐",
+"狑",
+"磷",
+"粦",
+"鏻",
+"驎",
+"魿",
+"鱗",
+"鳞",
+"麐",
+"麟",
+"𤞼",
+"𤡩",
+"𤢯",
+"𤣋",
+"𤣍",
+"𤣤",
+"𥼭",
+"𧤳",
+"𩻜",
+"𩼩",
+"𪊓",
+"𪊭",
+"𪊱",
+"𪊲",
+"𪊺",
+"𪋲",
+"𪋷",
+"𬌴",
+"𬭸",
+"𭸓",
+"𮇾",
+"𮓯",
+"𱈮",
+"𱝏"
+],
+"near": [],
+"near_ids": [],
+"pool": {
+"狑": {
+"p": "獜",
+"src": "zi"
+},
+"獜": {
+"p": "獜",
+"src": "piv"
+},
+"粦": {
+"p": "獜",
+"src": "zi"
+},
+"鏻": {
+"p": "獜",
+"src": "v,rt"
+},
+"鱗": {
+"p": "獜",
+"src": "zi"
+},
+"麟": {
+"p": "獜",
+"src": "zi"
+},
+"𤞼": {
+"p": "獜",
+"src": "zi"
+},
+"𤡩": {
+"p": "獜",
+"src": "v,rt"
+},
+"𤢯": {
+"p": "獜",
+"src": "v,rt"
+},
+"𭸓": {
+"p": "獜",
+"src": "zi"
+},
+"𱈮": {
+"p": "獜",
+"src": "zi"
+}
+},
+"regulars_of": [],
+"variants_of": [
+[
+"鏻",
+[
+"hydzd",
+"twedu"
+]
+],
+[
+"𤡩",
+[
+"hydzd",
+"twedu"
+]
+],
+[
+"𤢯",
+[
+"hydzd",
+"twedu"
+]
+]
+]
+},
+"異": {
+"family": {
+"㭉": [
+"variant|zi:ZITOOLS|1"
+],
+"廙": [
+"variant|zi:link|0"
+],
+"异": [
+"variant|charcomp:rt|0",
+"variant|dypytz|1",
+"variant|hydzd|1",
+"variant|twedu|1",
+"variant|yitizi|0",
+"variant|zi:link|0"
+],
+"機": [
+"variant|zi:link|0"
+],
+"祀": [
+"variant|charcomp:rt|0"
+],
+"翼": [
+"variant|charcomp:rt|0",
+"variant|zi:link|0"
+],
+"𠔱": [
+"related|charcomp:rt|0",
+"variant|hydzd|1",
+"variant|twedu|1",
+"variant|zi:link|0"
+],
+"𢄖": [
+"related|charcomp:rt|0",
+"variant|hydzd|1",
+"variant|twedu|1",
+"variant|zi:link|0"
+],
+"異": [
+"variant|twedu|1"
+],
+"𱰶": [
+"related|charcomp:rt|0",
+"variant|zi:TVAR|1",
+"variant|zi:link|0"
+]
+},
+"family_all": [
+"㭉",
+"廙",
+"异",
+"機",
+"祀",
+"翼",
+"𠔱",
+"𢄖",
+"異",
+"𱰶"
+],
+"family_d2": [
+"㢞",
+"㭉",
+"䋚",
+"䌻",
+"䔬",
+"冀",
+"几",
+"已",
+"幾",
+"廙",
+"异",
+"弋",
+"折",
+"昱",
+"木",
+"机",
+"杋",
+"機",
+"祀",
+"祠",
+"禩",
+"翊",
+"翼",
+"茉",
+"袍",
+"釫",
+"𠔱",
+"𢄖",
+"𢇙",
+"𢍀",
+"𢩫",
+"𣏆",
+"𥃲",
+"𥘰",
+"𥙉",
+"𥛴",
+"𥜥",
+"𦏵",
+"𦐂",
+"𦒖",
+"𧾰",
+"𩙺",
+"𫷩",
+"𬉺",
+"𬓚",
+"𬘁",
+"𬚆",
+"𮊾",
+"異",
+"𰭝",
+"𱰶",
+"𱵲"
+],
+"near": [
+[
+"巽",
+"slot",
+0.9628,
+"⿱:T:巳巳/田"
+],
+[
+"畢",
+"slot",
+0.9616,
+"⿱:B:丨艹二/共"
+],
+[
+"毘",
+"slot",
+0.9542,
+"⿱:B:共/比"
+],
+[
+"畧",
+"slot",
+0.9495,
+"⿱:B:各/共"
+],
+[
+"胃",
+"slot",
+0.9481,
+"⿱:B:共/⺼"
+]
+],
+"near_ids": [
+[
+"借",
+"atom1",
+0.8889,
+"多一个原子: 乀"
+],
+[
+"倬",
+"atom1",
+0.8889,
+"多一个原子: 乀"
+],
+[
+"思",
+"slot",
+0.5,
+"槽位差: 心/共"
+]
+],
+"pool": {
+"㭉": {
+"p": "異",
+"src": "zi"
+},
+"巽": {
+"p": "異",
+"src": "near"
+},
+"廙": {
+"p": "異",
+"src": "zi"
+},
+"异": {
+"p": "異",
+"src": "v,rt,zi"
+},
+"機": {
+"p": "異",
+"src": "zi"
+},
+"毘": {
+"p": "異",
+"src": "near"
+},
+"畢": {
+"p": "異",
+"src": "near"
+},
+"畧": {
+"p": "異",
+"src": "near"
+},
+"異": {
+"p": "異",
+"src": "piv"
+},
+"祀": {
+"p": "異",
+"src": "rt"
+},
+"翼": {
+"p": "異",
+"src": "rt,zi"
+},
+"胃": {
+"p": "異",
+"src": "near"
+},
+"𠔱": {
+"p": "異",
+"src": "v,rt,zi"
+},
+"𢄖": {
+"p": "異",
+"src": "v,rt,zi"
+},
+"𱰶": {
+"p": "異",
+"src": "rt,zi"
+}
+},
+"regulars_of": [
+[
+"异",
+[
+"dypytz"
+]
+]
+],
+"variants_of": [
+[
+"异",
+[
+"cjkvi-simplified",
+"dypytz",
+"hydzd",
+"twedu",
+"unihan:kSimplifiedVariant",
+"unihan:kTraditionalVariant",
+"yitizi"
+]
+],
+[
+"機",
+[
+"hydzd-borrowed"
+]
+],
+[
+"𠔱",
+[
+"hydzd",
+"twedu"
+]
+],
+[
+"𢄖",
+[
+"hydzd",
+"twedu"
+]
+],
+[
+"異",
+[
+"twedu"
+]
+]
+]
+},
+"睇": {
+"family": {
+"眱": [
+"variant|charcomp:rt|0",
+"variant|hydzd|1",
+"variant|twedu|1"
+],
+"睼": [
+"variant|charcomp:rt|0",
+"variant|hydzd|1"
+],
+"𥄿": [
+"related|charcomp:rt|0",
+"variant|hydzd|1"
+],
+"𬀹": [
+"related|charcomp:rt|0"
+]
+},
+"family_all": [
+"眱",
+"睼",
+"𥄿",
+"𬀹"
+],
+"family_d2": [
+"眤",
+"眱",
+"睼",
+"𣉆",
+"𥄿",
+"𥅣",
+"𬀹"
+],
+"near": [],
+"near_ids": [],
+"pool": {
+"眱": {
+"p": "睇",
+"src": "v,rt"
+},
+"睇": {
+"p": "睇",
+"src": "piv"
+},
+"睼": {
+"p": "睇",
+"src": "v,rt"
+},
+"𥄿": {
+"p": "睇",
+"src": "v,rt"
+},
+"𬀹": {
+"p": "睇",
+"src": "rt"
+}
+},
+"regulars_of": [
+[
+"睼",
+[
+"hydzd"
+]
+]
+],
+"variants_of": [
+[
+"眱",
+[
+"hydzd",
+"twedu"
+]
+],
+[
+"睼",
+[
+"hydzd"
+]
+],
+[
+"𥄿",
+[
+"hydzd"
+]
+]
+]
+},
+"祐": {
+"family": {
+"又": [
+"variant|zi:link|0"
+],
+"友": [
+"variant|zi:link|0"
+],
+"右": [
+"variant|charcomp:rt|0",
+"variant|hydzd|1",
+"variant|zi:link|0"
+],
+"宥": [
+"variant|zi:link|0"
+],
+"鿆": [
+"variant|zi:link|0"
+],
+"𥙐": [
+"related|charcomp:rt|0",
+"variant|zi:ZITOOLS|1",
+"variant|zi:link|0"
+],
+"𥛒": [
+"related|charcomp:rt|0",
+"variant|hydzd|1",
+"variant|zi:link|0"
+],
+"𨳾": [
+"related|charcomp:rt|0",
+"variant|hydzd|1",
+"variant|twedu|1",
+"variant|zi:link|0"
+],
+"𨴜": [
+"related|charcomp:rt|0",
+"variant|hydzd|1"
+],
+"𮁩": [
+"related|charcomp:rt|0"
+],
+"𰧼": [
+"related|charcomp:rt|0",
+"variant|zi:link|0"
+],
+"𱵿": [
+"related|charcomp:rt|0"
+]
+},
+"family_all": [
+"佑",
+"又",
+"友",
+"右",
+"宥",
+"鿆",
+"𥙐",
+"𥛒",
+"𨳾",
+"𨴜",
+"𮁩",
+"𰧼",
+"𱵿"
+],
+"family_d2": [
+"㕛",
+"㞢",
+"䆜",
+"丑",
+"乂",
+"义",
+"佦",
+"侑",
+"厷",
+"又",
+"友",
+"发",
+"叒",
+"右",
+"叹",
+"囿",
+"國",
+"宥",
+"惑",
+"有",
+"爻",
+"犮",
+"祓",
+"祝",
+"賄",
+"閣",
+"鬥",
+"鬭",
+"鿆",
+"𠂇",
+"𠘫",
+"𠬺",
+"𠮢",
+"𡧣",
+"𡯅",
+"𡯉",
+"𥙐",
+"𥛒",
+"𦐮",
+"𦐯",
+"𦫹",
+"𦬧",
+"𨒐",
+"𨳾",
+"𨴜",
+"𫳌",
+"𬁡",
+"𭠞",
+"𮁩",
+"𰧼",
+"𱑱",
+"𱵿",
+"𱻚"
+],
+"near": [
+[
+"祏",
+"slot",
+0.9722,
+"⿰:R:右/石"
+],
+[
+"祜",
+"slot",
+0.9642,
+"⿰:R:右/古"
+],
+[
+"𥙐",
+"slot",
+0.9561,
+"⿰:R:右/后"
+],
+[
+"祚",
+"slot",
+0.9492,
+"⿰:R:右/乍"
+],
+[
+"祕",
+"slot",
+0.9484,
+"⿰:R:右/必"
+]
+],
+"near_ids": [
+[
+"䃾",
+"slot",
+0.5,
+"槽位差: 比/右"
+],
+[
+"佑",
+"slot",
+0.5,
+"槽位差: 亻/示"
+],
+[
+"礽",
+"slot",
+0.5,
+"槽位差: 乃/右"
+]
+],
+"pool": {
+"佑": {
+"p": "祐",
+"src": "v"
+},
+"又": {
+"p": "祐",
+"src": "zi"
+},
+"友": {
+"p": "祐",
+"src": "zi"
+},
+"右": {
+"p": "祐",
+"src": "v,rt,zi"
+},
+"宥": {
+"p": "祐",
+"src": "zi"
+},
+"祏": {
+"p": "祐",
+"src": "near"
+},
+"祐": {
+"p": "祐",
+"src": "piv"
+},
+"祕": {
+"p": "祐",
+"src": "near"
+},
+"祚": {
+"p": "祐",
+"src": "near"
+},
+"祜": {
+"p": "祐",
+"src": "near"
+},
+"鿆": {
+"p": "祐",
+"src": "zi"
+},
+"𥙐": {
+"p": "祐",
+"src": "rt,zi,near"
+},
+"𥛒": {
+"p": "祐",
+"src": "v,rt,zi"
+},
+"𨳾": {
+"p": "祐",
+"src": "v,rt,zi"
+},
+"𨴜": {
+"p": "祐",
+"src": "v,rt"
+},
+"𮁩": {
+"p": "祐",
+"src": "rt"
+},
+"𰧼": {
+"p": "祐",
+"src": "rt,zi"
+},
+"𱵿": {
+"p": "祐",
+"src": "rt"
+}
+},
+"regulars_of": [],
+"variants_of": [
+[
+"佑",
+[
+"unihan:kSemanticVariant",
+"yitizi"
+]
+],
+[
+"侑",
+[
+"hydzd-borrowed"
+]
+],
+[
+"又",
+[
+"hydzd-borrowed"
+]
+],
+[
+"右",
+[
+"hydzd"
+]
+],
+[
+"宥",
+[
+"hydzd-borrowed"
+]
+],
+[
+"𥛒",
+[
+"hydzd"
+]
+],
+[
+"𨳾",
+[
+"hydzd",
+"twedu"
+]
+],
+[
+"𨴜",
+[
+"hydzd"
+]
+]
+]
+},
+"笼": {
+"family": {
+"篭": [
+"variant|yitizi|0"
+],
+"籠": [
+"related|charcomp:rt|0",
+"variant|yitizi|0"
+],
+"𬻓": [
+"variant|zi:link|0"
+]
+},
+"family_all": [
+"篭",
+"籠",
+"𬻓"
+],
+"family_d2": [
+"容",
+"搈",
+"泷",
+"篭",
+"籠",
+"陇",
+"隆",
+"𠖥",
+"𦌼",
+"𧺒",
+"𨑜",
+"𪚖",
+"𫅍",
+"𫠯",
+"𬊊",
+"𬖆",
+"𬻓",
+"𮆲",
+"𱍔",
+"𱪥",
+"𱸉",
+"𱸢"
+],
+"near": [],
+"near_ids": [],
+"pool": {
+"笼": {
+"p": "笼",
+"src": "piv"
+},
+"篭": {
+"p": "笼",
+"src": "v"
+},
+"籠": {
+"p": "笼",
+"src": "v,rt"
+},
+"𬻓": {
+"p": "笼",
+"src": "zi"
+}
+},
+"regulars_of": [
+[
+"籠",
+[
+"cjkvi-simplified",
+"hydzd",
+"unihan:kSimplifiedVariant",
+"unihan:kTraditionalVariant"
+]
+]
+],
+"variants_of": [
+[
+"篭",
+[
+"yitizi"
+]
+],
+[
+"籠",
+[
+"cjkvi-simplified",
+"hydzd",
+"unihan:kSimplifiedVariant",
+"unihan:kTraditionalVariant",
+"yitizi"
+]
+]
+]
+},
+"紪": {
+"family": {
+"紫": [
+"related|charcomp:rt|0"
+],
+"緀": [
+"related|charcomp:rt|0",
+"variant|hydzd|1",
+"variant|twedu|1"
+]
+},
+"family_all": [
+"紫",
+"緀"
+],
+"family_d2": [
+"橴",
+"此",
+"紫",
+"細",
+"緀",
+"茈",
+"𫄕",
+"𬗋",
+"𰬢"
+],
+"near": [
+[
+"紕",
+"slot",
+0.9685,
+"⿰:R:此/比"
+],
+[
+"絀",
+"slot",
+0.9501,
+"⿰:R:此/出"
+],
+[
+"纎",
+"slot",
+0.9493,
+"⿰:R:韯/此"
+],
+[
+"縱",
+"slot",
+0.9461,
+"⿰:R:此/從"
+],
+[
+"𫃟",
+"slot",
+0.9461,
+"⿰:R:此/未"
+]
+],
+"near_ids": [
+[
+"紫",
+"sameleaf",
+0.9,
+"同部件不同结构: ⿰/⿱"
+],
+[
+"泚",
+"slot",
+0.5,
+"槽位差: 氵/糸"
+],
+[
+"玼",
+"slot",
+0.5,
+"槽位差: 王/糸"
+]
+],
+"pool": {
+"紕": {
+"p": "紪",
+"src": "near"
+},
+"紪": {
+"p": "紪",
+"src": "piv"
+},
+"紫": {
+"p": "紪",
+"src": "rt"
+},
+"絀": {
+"p": "紪",
+"src": "near"
+},
+"緀": {
+"p": "紪",
+"src": "v,rt"
+},
+"縱": {
+"p": "紪",
+"src": "near"
+},
+"纎": {
+"p": "紪",
+"src": "near"
+},
+"𫃟": {
+"p": "紪",
+"src": "near"
+}
+},
+"regulars_of": [
+[
+"緀",
+[
+"hydzd",
+"twedu"
+]
+]
+],
+"variants_of": [
+[
+"緀",
+[
+"hydzd",
+"twedu"
+]
+]
+]
+},
+"罣": {
+"family": {
+"挂": [
+"variant|dypytz|1",
+"variant|zi:link|0"
+],
+"𦊱": [
+"related|charcomp:rt|0",
+"variant|zi:link|0"
+],
+"𭁹": [
+"related|charcomp:rt|0",
+"variant|zi:link|0"
+]
+},
+"family_all": [
+"挂",
+"𦊱",
+"𭁹"
+],
+"family_d2": [
+"卦",
+"圭",
+"挂",
+"掛",
+"絓",
+"𢮿",
+"𦊱",
+"𫭳",
+"𭁹",
+"𱣧"
+],
+"near": [
+[
+"罟",
+"slot",
+0.9542,
+"⿱:B:圭/古"
+],
+[
+"罵",
+"slot",
+0.9474,
+"⿱:B:圭/馬"
+],
+[
+"罫",
+"slot",
+0.9454,
+"⿱:B:圭/圭卜"
+],
+[
+"罰",
+"slot",
+0.9454,
+"⿱:B:言刂/圭"
+],
+[
+"奎",
+"slot",
+0.9452,
+"⿱:T:罒/大"
+]
+],
+"near_ids": [
+[
+"罡",
+"atom1",
+0.8889,
+"多一个原子: 一"
+],
+[
+"䍦",
+"slot",
+0.5,
+"槽位差: 離/圭"
+],
+[
+"奎",
+"slot",
+0.5,
+"槽位差: 大/罒"
+]
+],
+"pool": {
+"奎": {
+"p": "罣",
+"src": "near"
+},
+"挂": {
+"p": "罣",
+"src": "v,zi"
+},
+"罟": {
+"p": "罣",
+"src": "near"
+},
+"罣": {
+"p": "罣",
+"src": "piv"
+},
+"罫": {
+"p": "罣",
+"src": "near"
+},
+"罰": {
+"p": "罣",
+"src": "near"
+},
+"罵": {
+"p": "罣",
+"src": "near"
+},
+"𦊱": {
+"p": "罣",
+"src": "rt,zi"
+},
+"𭁹": {
+"p": "罣",
+"src": "rt,zi"
+}
+},
+"regulars_of": [
+[
+"挂",
+[
+"dypytz"
+]
+]
+],
+"variants_of": [
+[
+"挂",
+[
+"cjkvi-simplified",
+"dypytz"
+]
+]
+]
+},
+"腋": {
+"family": {
+"亦": [
+"variant|charcomp:rt|0",
+"variant|hydzd|1",
+"variant|zi:link|0"
+],
+"恨": [
+"variant|zi:link|0"
+],
+"溺": [
+"variant|zi:link|0"
+],
+"胣": [
+"variant|zi:link|0"
+],
+"𣈋": [
+"variant|zi:link|0"
+],
+"𦙜": [
+"variant|zi:link|0"
+],
+"𭸕": [
+"variant|zi:link|0"
+],
+"𭿉": [
+"variant|zi:link|0"
+],
+"𱢇": [
+"related|charcomp:rt|0"
+]
+},
+"family_all": [
+"亦",
+"恨",
+"掖",
+"溺",
+"胣",
+"𣈋",
+"𦙜",
+"𭸕",
+"𭿉",
+"𱢇"
+],
+"family_d2": [
+"㘋",
+"㲻",
+"一",
+"亦",
+"以",
+"僅",
+"内",
+"办",
+"吔",
+"哏",
+"垠",
+"夕",
+"夜",
+"奕",
+"如",
+"尿",
+"弱",
+"役",
+"很",
+"恨",
+"悢",
+"拱",
+"日",
+"易",
+"棭",
+"氼",
+"液",
+"溺",
+"約",
+"肔",
+"胣",
+"脲",
+"膈",
+"膉",
+"菫",
+"陣",
+"𠅃",
+"𠻆",
+"𡖋",
+"𡗕",
+"𡗜",
+"𡣄",
+"𡲳",
+"𢂯",
+"𢙃",
+"𢚉",
+"𢚷",
+"𢠣",
+"𢢈",
+"𢣩",
+"𢤞",
+"𣈋",
+"𣱸",
+"𣲙",
+"𤀂",
+"𥩖",
+"𦙜",
+"𦟜",
+"𦡥",
+"𪬡",
+"𫷃",
+"𫺶",
+"𬽄",
+"𭉆",
+"𭑁",
+"𭜩",
+"𭭑",
+"𭸕",
+"𭿉",
+"𰁜",
+"𰅒",
+"𰊨",
+"𰳦",
+"𰻸",
+"𱅭",
+"𱔊",
+"𱞳",
+"𱞴",
+"𱢇",
+"𱪑",
+"𱭺"
+],
+"near": [
+[
+"腕",
+"slot",
+0.9513,
+"⿰:R:宛/夜"
+],
+[
+"掖",
+"slot",
+0.9505,
+"⿰:L:月/扌"
+],
+[
+"胸",
+"slot",
+0.9478,
+"⿰:R:匈/夜"
+],
+[
+"腑",
+"slot",
+0.9473,
+"⿰:R:府/夜"
+],
+[
+"腔",
+"slot",
+0.9468,
+"⿰:R:空/夜"
+]
+],
+"near_ids": [
+[
+"掖",
+"slot",
+0.5,
+"槽位差: 扌/月"
+],
+[
+"液",
+"slot",
+0.5,
+"槽位差: 氵/月"
+],
+[
+"焲",
+"slot",
+0.5,
+"槽位差: 火/月"
+]
+],
+"pool": {
+"亦": {
+"p": "腋",
+"src": "v,rt,zi"
+},
+"恨": {
+"p": "腋",
+"src": "zi"
+},
+"掖": {
+"p": "腋",
+"src": "v,rt,zi,near"
+},
+"溺": {
+"p": "腋",
+"src": "zi"
+},
+"胣": {
+"p": "腋",
+"src": "zi"
+},
+"胸": {
+"p": "腋",
+"src": "near"
+},
+"腋": {
+"p": "腋",
+"src": "piv"
+},
+"腑": {
+"p": "腋",
+"src": "near"
+},
+"腔": {
+"p": "腋",
+"src": "near"
+},
+"腕": {
+"p": "腋",
+"src": "near"
+},
+"𣈋": {
+"p": "腋",
+"src": "zi"
+},
+"𦙜": {
+"p": "腋",
+"src": "zi"
+},
+"𭸕": {
+"p": "腋",
+"src": "zi"
+},
+"𭿉": {
+"p": "腋",
+"src": "zi"
+},
+"𱢇": {
+"p": "腋",
+"src": "rt"
+}
+},
+"regulars_of": [
+[
+"掖",
+[
+"hydzd"
+]
+]
+],
+"variants_of": [
+[
+"亦",
+[
+"hydzd"
+]
+],
+[
+"掖",
+[
+"hydzd"
+]
+]
+]
+},
+"荒": {
+"family": {
+"㐬": [
+"related|charcomp:rt|0",
+"variant|twedu|1"
+],
+"塃": [
+"variant|zi:link|0"
+],
+"巟": [
+"variant|zi:link|0"
+],
+"慌": [
+"variant|charcomp:rt|0",
+"variant|hydzd|1",
+"variant|zi:link|0"
+],
+"肓": [
+"variant|zi:link|0"
+],
+"茫": [
+"variant|zi:link|0"
+],
+"莣": [
+"variant|zi:ZITOOLS|1",
+"variant|zi:link|0"
+],
+"𠃤": [
+"related|charcomp:rt|0",
+"variant|hydzd|1",
+"variant|twedu|1",
+"variant|zi:link|0"
+],
+"𠯚": [
+"related|charcomp:rt|0",
+"variant|hydzd|1",
+"variant|twedu|1",
+"variant|zi:link|0"
+],
+"𠻄": [
+"related|charcomp:rt|0"
+],
+"𥞙": [
+"related|charcomp:rt|0",
+"variant|hydzd|1"
+],
+"𥠸": [
+"related|charcomp:rt|0",
+"variant|hydzd|1",
+"variant|zi:link|0"
+],
+"𥡃": [
+"variant|charcomp:rt|0"
+],
+"𥡍": [
+"related|charcomp:rt|0",
+"variant|hydzd|1"
+],
+"𦮋": [
+"related|charcomp:rt|0",
+"variant|hydzd|1",
+"variant|twedu|1",
+"variant|zi:link|0"
+],
+"𦱐": [
+"related|charcomp:rt|0",
+"variant|hydzd|1"
+],
+"𨻷": [
+"variant|zi:link|0"
+],
+"𫟎": [
+"related|charcomp:rt|0"
+],
+"𭅟": [
+"related|charcomp:rt|0",
+"variant|zi:JMJ|1",
+"variant|zi:link|0"
+],
+"𮎰": [
+"related|charcomp:rt|0",
+"variant|zi:link|0"
+],
+"𮎻": [
+"related|charcomp:rt|0",
+"variant|zi:JMJ|1",
+"variant|zi:link|0"
+],
+"𮏇": [
+"related|charcomp:rt|0",
+"variant|zi:JMJ|1",
+"variant|zi:link|0"
+],
+"𮏞": [
+"related|charcomp:rt|0",
+"variant|zi:JMJ|1",
+"variant|zi:link|0"
+],
+"𰨧": [
+"variant|zi:link|0"
+]
+},
+"family_all": [
+"㐬",
+"塃",
+"巟",
+"慌",
+"肓",
+"茫",
+"莣",
+"𠃤",
+"𠯚",
+"𠻄",
+"𥞙",
+"𥠸",
+"𥡃",
+"𥡍",
+"𦮋",
+"𦱐",
+"𨻷",
+"𫟎",
+"𭅟",
+"𮎰",
+"𮎻",
+"𮏇",
+"𮏞",
+"𰨧"
+],
+"family_d2": [
+"㐬",
+"㠩",
+"㤺",
+"不",
+"塃",
+"巟",
+"怳",
+"恍",
+"恾",
+"慌",
+"旒",
+"汒",
+"汖",
+"漮",
+"盲",
+"肓",
+"芒",
+"茚",
+"茫",
+"莣",
+"𠃤",
+"𠫓",
+"𠫝",
+"𠯚",
+"𠻄",
+"𡿫",
+"𡿬",
+"𡿰",
+"𡿴",
+"𢇟",
+"𣗄",
+"𣴭",
+"𣺬",
+"𥔾",
+"𥞙",
+"𥠸",
+"𥡃",
+"𥡍",
+"𦘻",
+"𦮋",
+"𦯌",
+"𦱐",
+"𨻷",
+"𫟎",
+"𭅟",
+"𮎰",
+"𮎷",
+"𮎻",
+"𮏇",
+"𮏞",
+"慌",
+"慌",
+"𰁝",
+"𰍪",
+"𰏊",
+"𰨧",
+"𰱄",
+"𱦡",
+"𱶊"
+],
+"near": [
+[
+"芹",
+"slot",
+0.9469,
+"⿱:B:斤/亡𫶧"
+],
+[
+"𧃲",
+"slot",
+0.9452,
+"⿱:B:麻米/亡𫶧"
+]
+],
+"near_ids": [
+[
+"𮎰",
+"slot",
+0.6667,
+"槽位差: 亡/亾"
+]
+],
+"pool": {
+"㐬": {
+"p": "荒",
+"src": "v,rt"
+},
+"塃": {
+"p": "荒",
+"src": "zi"
+},
+"巟": {
+"p": "荒",
+"src": "zi"
+},
+"慌": {
+"p": "荒",
+"src": "v,rt,zi"
+},
+"肓": {
+"p": "荒",
+"src": "zi"
+},
+"芹": {
+"p": "荒",
+"src": "near"
+},
+"茫": {
+"p": "荒",
+"src": "zi"
+},
+"荒": {
+"p": "荒",
+"src": "piv"
+},
+"莣": {
+"p": "荒",
+"src": "zi"
+},
+"𠃤": {
+"p": "荒",
+"src": "v,rt,zi"
+},
+"𠯚": {
+"p": "荒",
+"src": "v,rt,zi"
+},
+"𠻄": {
+"p": "荒",
+"src": "rt"
+},
+"𥞙": {
+"p": "荒",
+"src": "v,rt"
+},
+"𥠸": {
+"p": "荒",
+"src": "v,rt,zi"
+},
+"𥡃": {
+"p": "荒",
+"src": "rt"
+},
+"𥡍": {
+"p": "荒",
+"src": "v,rt"
+},
+"𦮋": {
+"p": "荒",
+"src": "v,rt,zi"
+},
+"𦱐": {
+"p": "荒",
+"src": "v,rt"
+},
+"𧃲": {
+"p": "荒",
+"src": "near"
+},
+"𨻷": {
+"p": "荒",
+"src": "zi"
+},
+"𫟎": {
+"p": "荒",
+"src": "rt"
+},
+"𭅟": {
+"p": "荒",
+"src": "rt,zi"
+},
+"𮎰": {
+"p": "荒",
+"src": "rt,zi"
+},
+"𮎻": {
+"p": "荒",
+"src": "rt,zi"
+},
+"𮏇": {
+"p": "荒",
+"src": "rt,zi"
+},
+"𮏞": {
+"p": "荒",
+"src": "rt,zi"
+},
+"𰨧": {
+"p": "荒",
+"src": "zi"
+}
+},
+"regulars_of": [
+[
+"慌",
+[
+"hydzd"
+]
+]
+],
+"variants_of": [
+[
+"㐬",
+[
+"twedu"
+]
+],
+[
+"慌",
+[
+"hydzd"
+]
+],
+[
+"肓",
+[
+"hydzd-borrowed"
+]
+],
+[
+"𠃤",
+[
+"hydzd",
+"twedu"
+]
+],
+[
+"𠯚",
+[
+"hydzd",
+"twedu"
+]
+],
+[
+"𥞙",
+[
+"hydzd"
+]
+],
+[
+"𥠸",
+[
+"hydzd"
+]
+],
+[
+"𥡍",
+[
+"hydzd"
+]
+],
+[
+"𦮋",
+[
+"hydzd",
+"twedu"
+]
+],
+[
+"𦱐",
+[
+"hydzd"
+]
+]
+]
+},
+"蕭": {
+"family": {
+"䔥": [
+"related|charcomp:rt|0",
+"variant|hydzd|1",
+"variant|twedu|1",
+"variant|zi:link|0"
+],
+"肖": [
+"variant|zi:link|0"
+],
+"莦": [
+"variant|zi:link|0"
+],
+"萧": [
+"related|charcomp:rt|0",
+"variant|yitizi|0",
+"variant|zi:link|0"
+],
+"𫉘": [
+"related|charcomp:rt|0"
+],
+"𮏒": [
+"related|charcomp:rt|0",
+"variant|zi:JMJ|1",
+"variant|zi:link|0"
+],
+"𮨳": [
+"variant|zi:link|0"
+]
+},
+"family_all": [
+"䔥",
+"肖",
+"莦",
+"萧",
+"𫉘",
+"𮏒",
+"𮨳"
+],
+"family_d2": [
+"䒕",
+"䒿",
+"䔥",
+"俏",
+"宵",
+"梢",
+"簫",
+"肖",
+"莦",
+"萧",
+"貴",
+"趙",
+"霄",
+"𦷟",
+"𫉘",
+"𮏒",
+"𮨳"
+],
+"near": [
+[
+"簫",
+"slot",
+0.9681,
+"⿱:T:艹/𥫗"
+],
+[
+"藎",
+"slot",
+0.9508,
+"⿱:B:肅/盡"
+],
+[
+"薰",
+"slot",
+0.9466,
+"⿱:B:肅/熏"
+],
+[
+"藉",
+"slot",
+0.9466,
+"⿱:B:耒昔/肅"
+]
+],
+"near_ids": [
+[
+"簫",
+"slot",
+0.5,
+"槽位差: 𥫗/艹"
+]
+],
+"pool": {
+"䔥": {
+"p": "蕭",
+"src": "v,rt,zi"
+},
+"簫": {
+"p": "蕭",
+"src": "near"
+},
+"肖": {
+"p": "蕭",
+"src": "zi"
+},
+"莦": {
+"p": "蕭",
+"src": "zi"
+},
+"萧": {
+"p": "蕭",
+"src": "v,rt,zi"
+},
+"蕭": {
+"p": "蕭",
+"src": "piv"
+},
+"薰": {
+"p": "蕭",
+"src": "near"
+},
+"藉": {
+"p": "蕭",
+"src": "near"
+},
+"藎": {
+"p": "蕭",
+"src": "near"
+},
+"𫉘": {
+"p": "蕭",
+"src": "rt"
+},
+"𮏒": {
+"p": "蕭",
+"src": "rt,zi"
+},
+"𮨳": {
+"p": "蕭",
+"src": "zi"
+}
+},
+"regulars_of": [],
+"variants_of": [
+[
+"䔥",
+[
+"hydzd",
+"twedu"
+]
+],
+[
+"萧",
+[
+"cjkvi-simplified",
+"hydzd",
+"unihan:kSimplifiedVariant",
+"unihan:kTraditionalVariant",
+"yitizi"
+]
+]
+]
+},
+"蝝": {
+"family": {
+"蜎": [
+"variant|charcomp:rt|0",
+"variant|hydzd|1"
+],
+"𧏹": [
+"variant|charcomp:rt|0",
+"variant|twedu|1"
+]
+},
+"family_all": [
+"蜎",
+"𧏹"
+],
+"family_d2": [
+"肙",
+"蜎",
+"蜵",
+"𧏹",
+"蜎"
+],
+"near": [],
+"near_ids": [
+[
+"喙",
+"slot",
+0.5,
+"槽位差: 口/虫"
+],
+[
+"掾",
+"slot",
+0.5,
+"槽位差: 扌/虫"
+],
+[
+"椽",
+"slot",
+0.5,
+"槽位差: 木/虫"
+]
+],
+"pool": {
+"蜎": {
+"p": "蝝",
+"src": "v,rt"
+},
+"蝝": {
+"p": "蝝",
+"src": "piv"
+},
+"𧏹": {
+"p": "蝝",
+"src": "v,rt"
+}
+},
+"regulars_of": [
+[
+"蜎",
+[
+"hydzd"
+]
+]
+],
+"variants_of": [
+[
+"蜎",
+[
+"hydzd"
+]
+],
+[
+"𧏹",
+[
+"twedu"
+]
+]
+]
+},
+"襘": {
+"family": {
+"𢭮": [
+"variant|zi:link|0"
+],
+"𩠴": [
+"related|charcomp:rt|0"
+],
+"𫋻": [
+"related|charcomp:rt|0",
+"variant|yitizi|0"
+]
+},
+"family_all": [
+"𢭮",
+"𩠴",
+"𫋻"
+],
+"family_d2": [
+"㨳",
+"寄",
+"技",
+"折",
+"改",
+"繪",
+"𠁚",
+"𢭮",
+"𢶒",
+"𩠠",
+"𩠴",
+"𫋻",
+"𫏍"
+],
+"near": [],
+"near_ids": [],
+"pool": {
+"襘": {
+"p": "襘",
+"src": "piv"
+},
+"𢭮": {
+"p": "襘",
+"src": "zi"
+},
+"𩠴": {
+"p": "襘",
+"src": "rt"
+},
+"𫋻": {
+"p": "襘",
+"src": "v,rt"
+}
+},
+"regulars_of": [],
+"variants_of": [
+[
+"𫋻",
+[
+"cjkvi-simplified",
+"unihan:kSimplifiedVariant",
+"unihan:kTraditionalVariant",
+"yitizi"
+]
+]
+]
+},
+"註": {
+"family": {
+"䣷": [
+"variant|zi:link|0"
+],
+"住": [
+"variant|zi:link|0"
+],
+"𬣣": [
+"related|charcomp:rt|0",
+"variant|zi:link|0"
+],
+"𲁩": [
+"related|charcomp:rt|0"
+]
+},
+"family_all": [
+"䣷",
+"住",
+"注",
+"𬣣",
+"𲁩"
+],
+"family_d2": [
+"㴤",
+"䣷",
+"丶",
+"主",
+"任",
+"位",
+"住",
+"咮",
+"屬",
+"往",
+"昼",
+"洙",
+"洛",
+"澍",
+"疰",
+"祝",
+"路",
+"鉒",
+"駐",
+"𡊲",
+"𥩣",
+"𪜾",
+"𬣣",
+"𲁩"
+],
+"near": [
+[
+"詮",
+"slot",
+0.9581,
+"⿰:R:主/全"
+],
+[
+"拄",
+"slot",
+0.956,
+"⿰:L:扌/言"
+],
+[
+"詁",
+"slot",
+0.955,
+"⿰:R:主/古"
+],
+[
+"詳",
+"slot",
+0.9532,
+"⿰:R:主/羊"
+],
+[
+"注",
+"slot",
+0.9518,
+"⿰:L:言/氵"
+]
+],
+"near_ids": [
+[
+"試",
+"atom1",
+0.9091,
+"多一个原子: ㇂"
+],
+[
+"詩",
+"atom1",
+0.9091,
+"多一个原子: 亅"
+],
+[
+"詳",
+"atom1",
+0.9091,
+"多一个原子: 丿"
+]
+],
+"pool": {
+"䣷": {
+"p": "註",
+"src": "zi"
+},
+"住": {
+"p": "註",
+"src": "zi"
+},
+"拄": {
+"p": "註",
+"src": "near"
+},
+"注": {
+"p": "註",
+"src": "v,rt,zi,near"
+},
+"註": {
+"p": "註",
+"src": "piv"
+},
+"詁": {
+"p": "註",
+"src": "near"
+},
+"詮": {
+"p": "註",
+"src": "near"
+},
+"詳": {
+"p": "註",
+"src": "near"
+},
+"𬣣": {
+"p": "註",
+"src": "v,rt,zi"
+},
+"𲁩": {
+"p": "註",
+"src": "rt"
+}
+},
+"regulars_of": [
+[
+"注",
+[
+"dypytz",
+"hydzd"
+]
+]
+],
+"variants_of": [
+[
+"注",
+[
+"cjkvi-simplified",
+"dypytz",
+"hydzd",
+"unihan:kSimplifiedVariant",
+"unihan:kTraditionalVariant",
+"yitizi"
+]
+],
+[
+"𬣣",
+[
+"cjkvi-simplified",
+"unihan:kSimplifiedVariant",
+"unihan:kTraditionalVariant"
+]
+]
+]
+},
+"說": {
+"family": {
+"悅": [
+"variant|charcomp:rt|0"
+],
+"説": [
+"related|charcomp:rt|0",
+"variant|twedu|1",
+"variant|yitizi|0",
+"variant|zi:link|0",
+"z|unihan:kZVariant|0"
+],
+"说": [
+"related|charcomp:rt|0",
+"variant|yitizi|0"
+],
+"𧧘": [
+"related|charcomp:rt|0",
+"variant|twedu|1"
+]
+},
+"family_all": [
+"悅",
+"説",
+"说",
+"𧧘"
+],
+"family_d2": [
+"兑",
+"恱",
+"悅",
+"悦",
+"祱",
+"税",
+"脱",
+"説",
+"说",
+"𧧘"
+],
+"near": [
+[
+"銳",
+"slot",
+0.9574,
+"⿰:L:金/言"
+],
+[
+"詭",
+"slot",
+0.9544,
+"⿰:R:危/兑"
+],
+[
+"涗",
+"slot",
+0.9534,
+"⿰:L:氵/言"
+],
+[
+"認",
+"slot",
+0.9529,
+"⿰:R:兑/忍"
+],
+[
+"諒",
+"slot",
+0.9521,
+"⿰:R:京/兑"
+]
+],
+"near_ids": [
+[
+"蝤",
+"atom1",
+0.9091,
+"多一个原子: 丨"
+],
+[
+"醅",
+"atom1",
+0.9091,
+"多一个原子: 一"
+],
+[
+"帨",
+"slot",
+0.5,
+"槽位差: 巾/言"
+]
+],
+"pool": {
+"悅": {
+"p": "說",
+"src": "rt"
+},
+"涗": {
+"p": "說",
+"src": "near"
+},
+"詭": {
+"p": "說",
+"src": "near"
+},
+"認": {
+"p": "說",
+"src": "near"
+},
+"說": {
+"p": "說",
+"src": "piv"
+},
+"説": {
+"p": "說",
+"src": "v,rt,zi"
+},
+"諒": {
+"p": "說",
+"src": "near"
+},
+"说": {
+"p": "說",
+"src": "v,rt"
+},
+"銳": {
+"p": "說",
+"src": "near"
+},
+"𧧘": {
+"p": "說",
+"src": "v,rt"
+}
+},
+"regulars_of": [],
+"variants_of": [
+[
+"説",
+[
+"twedu",
+"unihan:kZVariant",
+"yitizi"
+]
+],
+[
+"说",
+[
+"unihan:kSimplifiedVariant",
+"unihan:kTraditionalVariant",
+"yitizi"
+]
+],
+[
+"𧧘",
+[
+"twedu"
+]
+]
+]
+},
+"謡": {
+"family": {
+"䚺": [
+"variant|hydzd|1"
+],
+"䚻": [
+"variant|hydzd|1"
+],
+"猶": [
+"variant|hydzd|1"
+],
+"謠": [
+"related|charcomp:rt|0",
+"variant|yitizi|0",
+"z|unihan:kZVariant|0"
+],
+"谣": [
+"variant|yitizi|0"
+],
+"𧦗": [
+"variant|hydzd|1"
+],
+"𧨘": [
+"variant|hydzd|1"
+]
+},
+"family_all": [
+"䚺",
+"䚻",
+"猶",
+"謠",
+"谣",
+"𧦗",
+"𧨘"
+],
+"family_d2": [
+"䚺",
+"䚻",
+"䣭",
+"冘",
+"尤",
+"形",
+"摇",
+"欲",
+"犹",
+"猶",
+"猷",
+"獨",
+"由",
+"蕕",
+"訧",
+"誘",
+"謠",
+"谣",
+"𤠁",
+"𤡽",
+"𧥲",
+"𧦇",
+"𧦗",
+"𧨘",
+"𧳫",
+"𨺧",
+"𬌲",
+"𭛼",
+"𮘉",
+"𰡝",
+"𱮓"
+],
+"near": [],
+"near_ids": [
+[
+"徭",
+"slot",
+0.5,
+"槽位差: 彳/言"
+],
+[
+"搖",
+"slot",
+0.5,
+"槽位差: 扌/言"
+],
+[
+"摇",
+"slot",
+0.5,
+"槽位差: 扌/言"
+]
+],
+"pool": {
+"䚺": {
+"p": "謡",
+"src": "v"
+},
+"䚻": {
+"p": "謡",
+"src": "v"
+},
+"猶": {
+"p": "謡",
+"src": "v"
+},
+"謠": {
+"p": "謡",
+"src": "v,rt"
+},
+"謡": {
+"p": "謡",
+"src": "piv"
+},
+"谣": {
+"p": "謡",
+"src": "v"
+},
+"𧦗": {
+"p": "謡",
+"src": "v"
+},
+"𧨘": {
+"p": "謡",
+"src": "v"
+}
+},
+"regulars_of": [],
+"variants_of": [
+[
+"䚺",
+[
+"hydzd"
+]
+],
+[
+"䚻",
+[
+"hydzd"
+]
+],
+[
+"猶",
+[
+"hydzd"
+]
+],
+[
+"繇",
+[
+"hydzd-borrowed"
+]
+],
+[
+"謠",
+[
+"unihan:kZVariant",
+"yitizi"
+]
+],
+[
+"谣",
+[
+"cjkvi-simplified",
+"hydzd",
+"unihan:kSimplifiedVariant",
+"unihan:kTraditionalVariant",
+"yitizi"
+]
+],
+[
+"𧦗",
+[
+"hydzd"
+]
+],
+[
+"𧨘",
+[
+"hydzd"
+]
+]
+]
+},
+"说": {
+"family": {
+"說": [
+"related|charcomp:rt|0",
+"variant|yitizi|0"
+],
+"説": [
+"variant|yitizi|0",
+"variant|zi:link|0"
+]
+},
+"family_all": [
+"說",
+"説"
+],
+"family_d2": [
+"兑",
+"悅",
+"悦",
+"祱",
+"税",
+"脱",
+"說",
+"説",
+"𧧘"
+],
+"near": [],
+"near_ids": [],
+"pool": {
+"說": {
+"p": "说",
+"src": "v,rt"
+},
+"説": {
+"p": "说",
+"src": "v,zi"
+},
+"说": {
+"p": "说",
+"src": "piv"
+}
+},
+"regulars_of": [
+[
+"說",
+[
+"unihan:kSimplifiedVariant",
+"unihan:kTraditionalVariant"
+]
+],
+[
+"説",
+[
+"cjkvi-simplified",
+"hydzd",
+"unihan:kSimplifiedVariant",
+"unihan:kTraditionalVariant"
+]
+]
+],
+"variants_of": [
+[
+"說",
+[
+"unihan:kSimplifiedVariant",
+"unihan:kTraditionalVariant",
+"yitizi"
+]
+],
+[
+"説",
+[
+"cjkvi-simplified",
+"hydzd",
+"unihan:kSimplifiedVariant",
+"unihan:kTraditionalVariant",
+"yitizi"
+]
+]
+]
+},
+"趱": {
+"family": {
+"趲": [
+"related|charcomp:rt|0",
+"variant|yitizi|0"
+]
+},
+"family_all": [
+"趲"
+],
+"family_d2": [
+"䟎",
+"趲"
+],
+"near": [],
+"near_ids": [],
+"pool": {
+"趱": {
+"p": "趱",
+"src": "piv"
+},
+"趲": {
+"p": "趱",
+"src": "v,rt"
+}
+},
+"regulars_of": [
+[
+"趲",
+[
+"cjkvi-simplified",
+"hydzd",
+"unihan:kSimplifiedVariant",
+"unihan:kTraditionalVariant"
+]
+]
+],
+"variants_of": [
+[
+"趲",
+[
+"cjkvi-simplified",
+"hydzd",
+"unihan:kSimplifiedVariant",
+"unihan:kTraditionalVariant",
+"yitizi"
+]
+]
+]
+},
+"辧": {
+"family": {
+"弁": [
+"variant|yitizi|0"
+],
+"辨": [
+"related|charcomp:rt|0",
+"variant|hydzd|1",
+"variant|twedu|1",
+"variant|yitizi|0",
+"variant|zi:link|0"
+],
+"辩": [
+"variant|yitizi|0"
+],
+"辯": [
+"variant|yitizi|0"
+]
+},
+"family_all": [
+"弁",
+"辨",
+"辩",
+"辯"
+],
+"family_d2": [
+"㝸",
+"㸤",
+"䛒",
+"䪻",
+"便",
+"卞",
+"平",
+"弁",
+"忭",
+"抃",
+"拚",
+"班",
+"瓣",
+"盤",
+"胼",
+"般",
+"覍",
+"變",
+"貶",
+"辡",
+"辦",
+"辨",
+"辩",
+"辯",
+"遍",
+"麰",
+"𠤝",
+"𠭛",
+"𠷊",
+"𡁈",
+"𡭪",
+"𢍍",
+"𢍘",
+"𢍙",
+"𢭥",
+"𥿋",
+"𦌽",
+"𧦪",
+"𧦬",
+"𧩵",
+"𧪔",
+"𧭿",
+"𧮀",
+"𨐾",
+"𨧕",
+"𩰍",
+"𬼀",
+"𬼐",
+"𭆚",
+"𭮧",
+"𮗿",
+"𰁏",
+"𰆮",
+"𰆴"
+],
+"near": [],
+"near_ids": [],
+"pool": {
+"弁": {
+"p": "辧",
+"src": "v"
+},
+"辧": {
+"p": "辧",
+"src": "piv"
+},
+"辨": {
+"p": "辧",
+"src": "v,rt,zi"
+},
+"辩": {
+"p": "辧",
+"src": "v"
+},
+"辯": {
+"p": "辧",
+"src": "v"
+}
+},
+"regulars_of": [
+[
+"辨",
+[
+"hydzd",
+"twedu"
+]
+]
+],
+"variants_of": [
+[
+"弁",
+[
+"yitizi"
+]
+],
+[
+"辨",
+[
+"hydzd",
+"twedu",
+"yitizi"
+]
+],
+[
+"辩",
+[
+"yitizi"
+]
+],
+[
+"辯",
+[
+"yitizi"
+]
+]
+]
+},
+"醗": {
+"family": {
+"䤆": [
+"related|charcomp:rt|0"
+],
+"酦": [
+"variant|yitizi|0"
+],
+"醱": [
+"related|charcomp:rt|0",
+"variant|yitizi|0",
+"variant|zi:link|0"
+]
+},
+"family_all": [
+"䤆",
+"酦",
+"醱"
+],
+"family_d2": [
+"䤆",
+"發",
+"酦",
+"醱",
+"𨡩"
+],
+"near": [],
+"near_ids": [],
+"pool": {
+"䤆": {
+"p": "醗",
+"src": "rt"
+},
+"酦": {
+"p": "醗",
+"src": "v"
+},
+"醗": {
+"p": "醗",
+"src": "piv"
+},
+"醱": {
+"p": "醗",
+"src": "v,rt,zi"
+}
+},
+"regulars_of": [],
+"variants_of": [
+[
+"酦",
+[
+"yitizi"
+]
+],
+[
+"醱",
+[
+"yitizi"
+]
+]
+]
+},
+"鍚": {
+"family": {
+"昜": [
+"variant|charcomp:rt|0"
+],
+"錫": [
+"variant|charcomp:rt|0",
+"variant|twedu|1",
+"variant|zi:TVAR|1",
+"variant|zi:link|0"
+],
+"鐊": [
+"variant|charcomp:rt|0",
+"variant|hydzd|1",
+"variant|twedu|1"
+],
+"钖": [
+"related|charcomp:rt|0",
+"variant|yitizi|0"
+],
+"𩋬": [
+"variant|charcomp:rt|0",
+"variant|hydzd|1",
+"variant|twedu|1"
+],
+"𬬍": [
+"related|charcomp:rt|0"
+]
+},
+"family_all": [
+"昜",
+"錫",
+"鐊",
+"钖",
+"𩋬",
+"𬬍"
+],
+"family_d2": [
+"㒪",
+"揚",
+"易",
+"昜",
+"氜",
+"益",
+"賜",
+"錫",
+"鐊",
+"钖",
+"铴",
+"锡",
+"阳",
+"陽",
+"𠃓",
+"𠑳",
+"𣆄",
+"𩋬",
+"𬀑",
+"𬬍",
+"𬬏",
+"𬭏",
+"𱁱"
+],
+"near": [],
+"near_ids": [
+[
+"錫",
+"atom1",
+0.9286,
+"多一个原子: 一"
+],
+[
+"場",
+"slot",
+0.5,
+"槽位差: 土/金"
+],
+[
+"愓",
+"slot",
+0.5,
+"槽位差: 忄/金"
+]
+],
+"pool": {
+"昜": {
+"p": "鍚",
+"src": "rt"
+},
+"錫": {
+"p": "鍚",
+"src": "v,rt,zi"
+},
+"鍚": {
+"p": "鍚",
+"src": "piv"
+},
+"鐊": {
+"p": "鍚",
+"src": "v,rt"
+},
+"钖": {
+"p": "鍚",
+"src": "v,rt"
+},
+"𩋬": {
+"p": "鍚",
+"src": "v,rt"
+},
+"𬬍": {
+"p": "鍚",
+"src": "rt"
+}
+},
+"regulars_of": [
+[
+"錫",
+[
+"twedu",
+"zi:TVAR"
+]
+]
+],
+"variants_of": [
+[
+"錫",
+[
+"twedu"
+]
+],
+[
+"鐊",
+[
+"hydzd",
+"twedu"
+]
+],
+[
+"钖",
+[
+"cjkvi-simplified",
+"hydzd",
+"unihan:kSimplifiedVariant",
+"unihan:kTraditionalVariant",
+"yitizi"
+]
+],
+[
+"𩋬",
+[
+"hydzd",
+"twedu"
+]
+]
+]
+},
+"阷": {
+"family": {
+"𨺟": [
+"variant|charcomp:rt|0",
+"variant|twedu|1"
+]
+},
+"family_all": [
+"𨺟"
+],
+"family_d2": [
+"𨺟"
+],
+"near": [],
+"near_ids": [],
+"pool": {
+"阷": {
+"p": "阷",
+"src": "piv"
+},
+"𨺟": {
+"p": "阷",
+"src": "v,rt"
+}
+},
+"regulars_of": [
+[
+"𨺟",
+[
+"twedu"
+]
+]
+],
+"variants_of": [
+[
+"𨺟",
+[
+"twedu"
+]
+]
+]
+},
+"頜": {
+"family": {
+"領": [
+"variant|charcomp:rt|0",
+"variant|twedu|1",
+"variant|zi:TVAR|1",
+"variant|zi:link|0"
+],
+"頷": [
+"variant|charcomp:rt|0",
+"variant|hydzd|1"
+],
+"顉": [
+"variant|charcomp:rt|0",
+"variant|hydzd|1"
+],
+"颌": [
+"related|charcomp:rt|0",
+"variant|yitizi|0"
+],
+"𠹄": [
+"related|charcomp:rt|0",
+"variant|hydzd|1",
+"variant|twedu|1"
+],
+"𦛜": [
+"related|charcomp:rt|0",
+"variant|hydzd|1",
+"variant|twedu|1"
+]
+},
+"family_all": [
+"領",
+"頷",
+"顉",
+"颌",
+"𠹄",
+"𦛜"
+],
+"family_d2": [
+"嶺",
+"拎",
+"欽",
+"肣",
+"袊",
+"鎮",
+"領",
+"頷",
+"顉",
+"顩",
+"领",
+"颌",
+"颔",
+"𠹄",
+"𣢝",
+"𦛜",
+"𩑟",
+"𩓱",
+"𩩂",
+"𩩊",
+"𬫖",
+"𰽳",
+"𱂚"
+],
+"near": [],
+"near_ids": [
+[
+"頼",
+"atom1",
+0.9091,
+"多一个原子: 丨"
+],
+[
+"䪺",
+"slot",
+0.5,
+"槽位差: 去/合"
+],
+[
+"湏",
+"slot",
+0.5,
+"槽位差: 氵/合"
+]
+],
+"pool": {
+"領": {
+"p": "頜",
+"src": "v,rt,zi"
+},
+"頜": {
+"p": "頜",
+"src": "piv"
+},
+"頷": {
+"p": "頜",
+"src": "v,rt"
+},
+"顉": {
+"p": "頜",
+"src": "v,rt"
+},
+"颌": {
+"p": "頜",
+"src": "v,rt"
+},
+"𠹄": {
+"p": "頜",
+"src": "v,rt"
+},
+"𦛜": {
+"p": "頜",
+"src": "v,rt"
+}
+},
+"regulars_of": [
+[
+"領",
+[
+"twedu",
+"zi:TVAR"
+]
+],
+[
+"頷",
+[
+"hydzd"
+]
+],
+[
+"顉",
+[
+"hydzd"
+]
+]
+],
+"variants_of": [
+[
+"領",
+[
+"twedu"
+]
+],
+[
+"頷",
+[
+"hydzd"
+]
+],
+[
+"顉",
+[
+"hydzd"
+]
+],
+[
+"颌",
+[
+"cjkvi-simplified",
+"hydzd",
+"unihan:kSimplifiedVariant",
+"unihan:kTraditionalVariant",
+"yitizi"
+]
+],
+[
+"𠹄",
+[
+"hydzd",
+"twedu"
+]
+],
+[
+"𦛜",
+[
+"hydzd",
+"twedu"
+]
+]
+]
+},
+"騶": {
+"family": {
+"驺": [
+"related|charcomp:rt|0",
+"variant|yitizi|0"
+],
+"𩣿": [
+"related|charcomp:rt|0",
+"variant|hydzd|1",
+"variant|twedu|1"
+],
+"𩤍": [
+"related|charcomp:rt|0",
+"variant|hydzd|1"
+],
+"𱄜": [
+"related|charcomp:rt|0"
+],
+"𲂣": [
+"related|charcomp:rt|0"
+]
+},
+"family_all": [
+"驺",
+"𩣿",
+"𩤍",
+"𱄜",
+"𲂣"
+],
+"family_d2": [
+"驺",
+"𩣿",
+"𩤍",
+"𱄜",
+"𲂣"
+],
+"near": [
+[
+"駒",
+"slot",
+0.951,
+"⿰:R:芻/句"
+],
+[
+"騄",
+"slot",
+0.9507,
+"⿰:R:芻/录"
+],
+[
+"驪",
+"slot",
+0.9499,
+"⿰:R:芻/麗"
+],
+[
+"駿",
+"slot",
+0.9486,
+"⿰:R:芻/夋"
+],
+[
+"驗",
+"slot",
+0.9481,
+"⿰:R:芻/僉"
+]
+],
+"near_ids": [
+[
+"䭾",
+"slot",
+0.5,
+"槽位差: 犬/芻"
+],
+[
+"䮾",
+"slot",
+0.5,
+"槽位差: 龍/芻"
+],
+[
+"馭",
+"slot",
+0.5,
+"槽位差: 又/芻"
+]
+],
+"pool": {
+"駒": {
+"p": "騶",
+"src": "near"
+},
+"駿": {
+"p": "騶",
+"src": "near"
+},
+"騄": {
+"p": "騶",
+"src": "near"
+},
+"騶": {
+"p": "騶",
+"src": "piv"
+},
+"驗": {
+"p": "騶",
+"src": "near"
+},
+"驪": {
+"p": "騶",
+"src": "near"
+},
+"驺": {
+"p": "騶",
+"src": "v,rt"
+},
+"𩣿": {
+"p": "騶",
+"src": "v,rt"
+},
+"𩤍": {
+"p": "騶",
+"src": "v,rt"
+},
+"𱄜": {
+"p": "騶",
+"src": "rt"
+},
+"𲂣": {
+"p": "騶",
+"src": "rt"
+}
+},
+"regulars_of": [],
+"variants_of": [
+[
+"菆",
+[
+"hydzd-borrowed"
+]
+],
+[
+"趨",
+[
+"hydzd-borrowed"
+]
+],
+[
+"驟",
+[
+"hydzd-borrowed"
+]
+],
+[
+"驺",
+[
+"cjkvi-simplified",
+"hydzd",
+"unihan:kSimplifiedVariant",
+"unihan:kTraditionalVariant",
+"yitizi"
+]
+],
+[
+"𩣿",
+[
+"hydzd",
+"twedu"
+]
+],
+[
+"𩤍",
+[
+"hydzd"
+]
+]
+]
+},
+"鰼": {
+"family": {
+"鳛": [
+"related|charcomp:rt|0",
+"variant|yitizi|0"
+]
+},
+"family_all": [
+"鳛"
+],
+"family_d2": [
+"鳛"
+],
+"near": [],
+"near_ids": [],
+"pool": {
+"鰼": {
+"p": "鰼",
+"src": "piv"
+},
+"鳛": {
+"p": "鰼",
+"src": "v,rt"
+}
+},
+"regulars_of": [],
+"variants_of": [
+[
+"鳛",
+[
+"cjkvi-simplified",
+"hydzd",
+"unihan:kSimplifiedVariant",
+"unihan:kTraditionalVariant",
+"yitizi"
+]
+]
+]
+},
+"麬": {
+"family": {
+"麩": [
+"related|charcomp:rt|0",
+"variant|hydzd|1",
+"variant|twedu|1"
+],
+"𤿲": [
+"variant|yitizi|0"
+]
+},
+"family_all": [
+"麩",
+"𤿲"
+],
+"family_d2": [
+"䴸",
+"粰",
+"麩",
+"麱",
+"麸",
+"𤿲",
+"𨦶",
+"𪌐",
+"𪌻",
+"𮚴",
+"𱋉",
+"𱋖",
+"𱋗",
+"𱋛"
+],
+"near": [],
+"near_ids": [
+[
+"䴿",
+"slot",
+0.5,
+"槽位差: 冡/皮"
+],
+[
+"坡",
+"slot",
+0.5,
+"槽位差: 土/麥"
+],
+[
+"彼",
+"slot",
+0.5,
+"槽位差: 彳/麥"
+]
+],
+"pool": {
+"麩": {
+"p": "麬",
+"src": "v,rt"
+},
+"麬": {
+"p": "麬",
+"src": "piv"
+},
+"𤿲": {
+"p": "麬",
+"src": "v"
+}
+},
+"regulars_of": [
+[
+"麩",
+[
+"hydzd",
+"twedu"
+]
+]
+],
+"variants_of": [
+[
+"麩",
+[
+"hydzd",
+"twedu"
+]
+],
+[
+"𤿲",
+[
+"cjkvi-simplified",
+"unihan:kSimplifiedVariant",
+"unihan:kTraditionalVariant",
+"yitizi"
+]
+]
+]
+},
+"𠏯": {
+"family": {
+"𠐻": [
+"related|charcomp:rt|0",
+"variant|hydzd|1",
+"variant|twedu|1"
+]
+},
+"family_all": [
+"𠐻"
+],
+"family_d2": [
+"𠎾",
+"𠐻",
+"𨼭",
+"𰂹"
+],
+"near": [],
+"near_ids": [],
+"pool": {
+"𠏯": {
+"p": "𠏯",
+"src": "piv"
+},
+"𠐻": {
+"p": "𠏯",
+"src": "v,rt"
+}
+},
+"regulars_of": [
+[
+"𠐻",
+[
+"hydzd",
+"twedu"
+]
+]
+],
+"variants_of": [
+[
+"𠐻",
+[
+"hydzd",
+"twedu"
+]
+]
+]
+},
+"𠫊": {
+"family": {
+"廳": [
+"related|charcomp:rt|0",
+"variant|hydzd|1",
+"variant|zi:link|0"
+]
+},
+"family_all": [
+"廳"
+],
+"family_d2": [
+"㕔",
+"厅",
+"厛",
+"庁",
+"庍",
+"廰",
+"廳",
+"聽",
+"𠫇",
+"𢌖",
+"𤘖",
+"𪪚",
+"𱑠"
+],
+"near": [],
+"near_ids": [
+[
+"聼",
+"atom1",
+0.9444,
+"多一个原子: 厂"
+]
+],
+"pool": {
+"廳": {
+"p": "𠫊",
+"src": "v,rt,zi"
+},
+"𠫊": {
+"p": "𠫊",
+"src": "piv"
+}
+},
+"regulars_of": [
+[
+"廳",
+[
+"hydzd"
+]
+]
+],
+"variants_of": [
+[
+"廳",
+[
+"hydzd"
+]
+]
+]
+},
+"𠯇": {
+"family": {
+"已": [
+"variant|zi:link|0"
+],
+"𱒄": [
+"related|charcomp:rt|0"
+]
+},
+"family_all": [
+"已",
+"𱒄"
+],
+"family_d2": [
+"以",
+"已",
+"巳",
+"汜",
+"矣",
+"祀",
+"與",
+"𣹘",
+"𫩞",
+"𱒄",
+"𱞁"
+],
+"near": [],
+"near_ids": [],
+"pool": {
+"已": {
+"p": "𠯇",
+"src": "zi"
+},
+"𠯇": {
+"p": "𠯇",
+"src": "piv"
+},
+"𱒄": {
+"p": "𠯇",
+"src": "rt"
+}
+},
+"regulars_of": [],
+"variants_of": []
+},
+"𡑵": {
+"family": {
+"𱘗": [
+"related|charcomp:rt|0"
+]
+},
+"family_all": [
+"𱘗"
+],
+"family_d2": [
+"𱘗"
+],
+"near": [],
+"near_ids": [],
+"pool": {
+"𡑵": {
+"p": "𡑵",
+"src": "piv"
+},
+"𱘗": {
+"p": "𡑵",
+"src": "rt"
+}
+},
+"regulars_of": [],
+"variants_of": []
+},
+"𡸊": {
+"family": {
+"巉": [
+"variant|charcomp:rt|0",
+"variant|twedu|1",
+"variant|zi:link|0"
+],
+"𡷭": [
+"related|charcomp:rt|0",
+"variant|twedu|1",
+"variant|zi:link|0"
+]
+},
+"family_all": [
+"巉",
+"𡷭"
+],
+"family_d2": [
+"崭",
+"嶃",
+"嶄",
+"巉",
+"漸",
+"𡷭",
+"𡺎",
+"𡽡",
+"𡿣",
+"𪩖",
+"𭗹",
+"𭭼",
+"𱴻"
+],
+"near": [],
+"near_ids": [],
+"pool": {
+"巉": {
+"p": "𡸊",
+"src": "v,rt,zi"
+},
+"𡷭": {
+"p": "𡸊",
+"src": "v,rt,zi"
+},
+"𡸊": {
+"p": "𡸊",
+"src": "piv"
+}
+},
+"regulars_of": [
+[
+"巉",
+[
+"twedu"
+]
+]
+],
+"variants_of": [
+[
+"巉",
+[
+"twedu"
+]
+],
+[
+"𡷭",
+[
+"twedu"
+]
+]
+]
+},
+"𢛦": {
+"family": {
+"𢜕": [
+"related|charcomp:rt|0"
+],
+"𪯏": [
+"related|charcomp:rt|0"
+]
+},
+"family_all": [
+"𢜕",
+"𪯏"
+],
+"family_d2": [
+"𢜕",
+"𢽨",
+"𪯏"
+],
+"near": [],
+"near_ids": [],
+"pool": {
+"𢛦": {
+"p": "𢛦",
+"src": "piv"
+},
+"𢜕": {
+"p": "𢛦",
+"src": "rt"
+},
+"𪯏": {
+"p": "𢛦",
+"src": "rt"
+}
+},
+"regulars_of": [],
+"variants_of": []
+},
+"𢽢": {
+"family": {
+"𢽵": [
+"related|charcomp:rt|0"
+]
+},
+"family_all": [
+"𢽵"
+],
+"family_d2": [
+"𢽵"
+],
+"near": [],
+"near_ids": [],
+"pool": {
+"𢽢": {
+"p": "𢽢",
+"src": "piv"
+},
+"𢽵": {
+"p": "𢽢",
+"src": "rt"
+}
+},
+"regulars_of": [],
+"variants_of": []
+},
+"𣤌": {
+"family": {
+"嘬": [
+"variant|charcomp:rt|0",
+"variant|hydzd|1"
+],
+"歠": [
+"variant|charcomp:rt|0",
+"variant|hydzd|1",
+"variant|twedu|1"
+],
+"𠭋": [
+"variant|charcomp:rt|0",
+"variant|hydzd|1"
+],
+"𠽶": [
+"variant|charcomp:rt|0",
+"variant|hydzd|1",
+"variant|twedu|1"
+]
+},
+"family_all": [
+"嘬",
+"歠",
+"𠭋",
+"𠽶"
+],
+"family_d2": [
+"吷",
+"哾",
+"啜",
+"嘬",
+"推",
+"撮",
+"欼",
+"歠",
+"諁",
+"隊",
+"𠭋",
+"𠻕",
+"𠽶",
+"𡂜",
+"𣤕",
+"𨅇",
+"𪧾"
+],
+"near": [],
+"near_ids": [],
+"pool": {
+"嘬": {
+"p": "𣤌",
+"src": "v,rt"
+},
+"歠": {
+"p": "𣤌",
+"src": "v,rt"
+},
+"𠭋": {
+"p": "𣤌",
+"src": "v,rt"
+},
+"𠽶": {
+"p": "𣤌",
+"src": "v,rt"
+},
+"𣤌": {
+"p": "𣤌",
+"src": "piv"
+}
+},
+"regulars_of": [
+[
+"嘬",
+[
+"hydzd"
+]
+],
+[
+"歠",
+[
+"hydzd",
+"twedu"
+]
+],
+[
+"𠭋",
+[
+"hydzd"
+]
+]
+],
+"variants_of": [
+[
+"嘬",
+[
+"hydzd"
+]
+],
+[
+"歠",
+[
+"hydzd",
+"twedu"
+]
+],
+[
+"𠭋",
+[
+"hydzd"
+]
+],
+[
+"𠽶",
+[
+"hydzd",
+"twedu"
+]
+]
+]
+},
+"𤌈": {
+"family": {
+"煏": [
+"related|charcomp:rt|0",
+"variant|hydzd|1"
+],
+"𤐧": [
+"related|charcomp:rt|0",
+"variant|twedu|1"
+]
+},
+"family_all": [
+"煏",
+"𤐧"
+],
+"family_d2": [
+"㷶",
+"煏",
+"𤎪",
+"𤏛",
+"𤏹",
+"𤐧",
+"𤐸",
+"𤑏",
+"𤑐",
+"𤓜",
+"𤓞",
+"𥢦",
+"𥣇",
+"𥻅",
+"𭵥"
+],
+"near": [],
+"near_ids": [],
+"pool": {
+"煏": {
+"p": "𤌈",
+"src": "v,rt"
+},
+"𤌈": {
+"p": "𤌈",
+"src": "piv"
+},
+"𤐧": {
+"p": "𤌈",
+"src": "v,rt"
+}
+},
+"regulars_of": [
+[
+"煏",
+[
+"hydzd"
+]
+],
+[
+"𤐧",
+[
+"twedu"
+]
+]
+],
+"variants_of": [
+[
+"煏",
+[
+"hydzd"
+]
+],
+[
+"𤐧",
+[
+"twedu"
+]
+]
+]
+},
+"𤱃": {
+"family": {
+"𤱛": [
+"related|charcomp:rt|0"
+]
+},
+"family_all": [
+"𤱛"
+],
+"family_d2": [
+"𤱛"
+],
+"near": [],
+"near_ids": [],
+"pool": {
+"𤱃": {
+"p": "𤱃",
+"src": "piv"
+},
+"𤱛": {
+"p": "𤱃",
+"src": "rt"
+}
+},
+"regulars_of": [],
+"variants_of": []
+},
+"𥐰": {
+"family": {
+"區": [
+"related|charcomp:rt|0"
+],
+"𥕥": [
+"variant|yitizi|0"
+]
+},
+"family_all": [
+"區",
+"𥕥"
+],
+"family_d2": [
+"丘",
+"区",
+"區",
+"句",
+"叵",
+"坵",
+"塸",
+"拞",
+"泑",
+"瞉",
+"鏂",
+"𣞃",
+"𥕥",
+"𪠈",
+"𭉘",
+"𮞷",
+"𰁳",
+"𰢋"
+],
+"near": [],
+"near_ids": [],
+"pool": {
+"區": {
+"p": "𥐰",
+"src": "rt"
+},
+"𥐰": {
+"p": "𥐰",
+"src": "piv"
+},
+"𥕥": {
+"p": "𥐰",
+"src": "v"
+}
+},
+"regulars_of": [
+[
+"𥕥",
+[
+"cjkvi-simplified",
+"unihan:kSimplifiedVariant",
+"unihan:kTraditionalVariant"
+]
+]
+],
+"variants_of": [
+[
+"𥕥",
+[
+"cjkvi-simplified",
+"unihan:kSimplifiedVariant",
+"unihan:kTraditionalVariant",
+"yitizi"
+]
+]
+]
+},
+"𥹽": {
+"family": {
+"䊀": [
+"related|charcomp:rt|0",
+"variant|twedu|1"
+],
+"糊": [
+"variant|charcomp:rt|0"
+],
+"黏": [
+"variant|charcomp:rt|0",
+"variant|hydzd|1"
+]
+},
+"family_all": [
+"䊀",
+"糊",
+"黏"
+],
+"family_d2": [
+"䉿",
+"䊀",
+"䴴",
+"溓",
+"煳",
+"粘",
+"精",
+"糊",
+"餬",
+"黏",
+"𩰯",
+"𩱍",
+"𪍒",
+"𪏹",
+"𪏻",
+"𪐉",
+"𫗫",
+"𭲲",
+"𰨶"
+],
+"near": [],
+"near_ids": [],
+"pool": {
+"䊀": {
+"p": "𥹽",
+"src": "v,rt"
+},
+"糊": {
+"p": "𥹽",
+"src": "rt"
+},
+"黏": {
+"p": "𥹽",
+"src": "v,rt"
+},
+"𥹽": {
+"p": "𥹽",
+"src": "piv"
+}
+},
+"regulars_of": [
+[
+"黏",
+[
+"hydzd"
+]
+]
+],
+"variants_of": [
+[
+"䊀",
+[
+"twedu"
+]
+],
+[
+"黏",
+[
+"hydzd"
+]
+]
+]
+},
+"𦡱": {
+"family": {
+"䏴": [
+"variant|charcomp:rt|0",
+"variant|hydzd|1",
+"variant|zi:link|0"
+],
+"臞": [
+"variant|charcomp:rt|0"
+],
+"𰯪": [
+"variant|zi:link|0"
+]
+},
+"family_all": [
+"䏴",
+"臞",
+"𰯪"
+],
+"family_d2": [
+"㘗",
+"䏴",
+"宵",
+"燿",
+"爠",
+"癯",
+"臞",
+"𦣒",
+"𰯪"
+],
+"near": [],
+"near_ids": [],
+"pool": {
+"䏴": {
+"p": "𦡱",
+"src": "v,rt,zi"
+},
+"臞": {
+"p": "𦡱",
+"src": "rt"
+},
+"𦡱": {
+"p": "𦡱",
+"src": "piv"
+},
+"𰯪": {
+"p": "𦡱",
+"src": "zi"
+}
+},
+"regulars_of": [
+[
+"䏴",
+[
+"hydzd"
+]
+]
+],
+"variants_of": [
+[
+"䏴",
+[
+"hydzd"
+]
+]
+]
+},
+"𧊶": {
+"family": {
+"𧊱": [
+"related|charcomp:rt|0",
+"variant|twedu|1"
+]
+},
+"family_all": [
+"𧊱"
+],
+"family_d2": [
+"𧊱"
+],
+"near": [],
+"near_ids": [],
+"pool": {
+"𧊱": {
+"p": "𧊶",
+"src": "v,rt"
+},
+"𧊶": {
+"p": "𧊶",
+"src": "piv"
+}
+},
+"regulars_of": [],
+"variants_of": [
+[
+"𧊱",
+[
+"twedu"
+]
+]
+]
+},
+"𧭤": {
+"family": {
+"謈": [
+"variant|charcomp:rt|0",
+"variant|hydzd|1"
+],
+"𡅜": [
+"related|charcomp:rt|0",
+"variant|hydzd|1",
+"variant|twedu|1"
+],
+"𧮔": [
+"related|charcomp:rt|0",
+"variant|hydzd|1",
+"variant|twedu|1"
+]
+},
+"family_all": [
+"謈",
+"𡅜",
+"𧮔"
+],
+"family_d2": [
+"嚗",
+"謈",
+"𡅜",
+"𧬉",
+"𧮔"
+],
+"near": [],
+"near_ids": [],
+"pool": {
+"謈": {
+"p": "𧭤",
+"src": "v,rt"
+},
+"𡅜": {
+"p": "𧭤",
+"src": "v,rt"
+},
+"𧭤": {
+"p": "𧭤",
+"src": "piv"
+},
+"𧮔": {
+"p": "𧭤",
+"src": "v,rt"
+}
+},
+"regulars_of": [
+[
+"謈",
+[
+"hydzd"
+]
+]
+],
+"variants_of": [
+[
+"謈",
+[
+"hydzd"
+]
+],
+[
+"𡅜",
+[
+"hydzd",
+"twedu"
+]
+],
+[
+"𧮔",
+[
+"hydzd",
+"twedu"
+]
+]
+]
+},
+"𨍒": {
+"family": {
+"轞": [
+"variant|charcomp:rt|0",
+"variant|twedu|1"
+],
+"𨏊": [
+"variant|charcomp:rt|0",
+"variant|hydzd|1"
+],
+"𰹾": [
+"related|charcomp:rt|0"
+]
+},
+"family_all": [
+"轞",
+"𨏊",
+"𰹾"
+],
+"family_d2": [
+"㯺",
+"檻",
+"轞",
+"𨏊",
+"𰹾",
+"𰺗"
+],
+"near": [],
+"near_ids": [],
+"pool": {
+"轞": {
+"p": "𨍒",
+"src": "v,rt"
+},
+"𨍒": {
+"p": "𨍒",
+"src": "piv"
+},
+"𨏊": {
+"p": "𨍒",
+"src": "v,rt"
+},
+"𰹾": {
+"p": "𨍒",
+"src": "v,rt"
+}
+},
+"regulars_of": [
+[
+"轞",
+[
+"twedu"
+]
+],
+[
+"𨏊",
+[
+"hydzd"
+]
+]
+],
+"variants_of": [
+[
+"轞",
+[
+"twedu"
+]
+],
+[
+"𨏊",
+[
+"hydzd"
+]
+],
+[
+"𰹾",
+[
+"unihan:kSimplifiedVariant",
+"unihan:kTraditionalVariant"
+]
+]
+]
+},
+"𨱰": {
+"family": {
+"髴": [
+"related|charcomp:rt|0",
+"variant|hydzd|1",
+"variant|zi:link|0"
+],
+"𮤁": [
+"variant|zi:ZITOOLS|1",
+"variant|zi:link|0"
+]
+},
+"family_all": [
+"髴",
+"𮤁"
+],
+"family_d2": [
+"䭮",
+"佛",
+"彿",
+"髴",
+"𠔘",
+"𢒍",
+"𢘍",
+"𩭬",
+"𪒀",
+"𮤁",
+"𮫊"
+],
+"near": [],
+"near_ids": [],
+"pool": {
+"髴": {
+"p": "𨱰",
+"src": "v,rt,zi"
+},
+"𨱰": {
+"p": "𨱰",
+"src": "piv"
+},
+"𮤁": {
+"p": "𨱰",
+"src": "zi"
+}
+},
+"regulars_of": [
+[
+"髴",
+[
+"hydzd"
+]
+]
+],
+"variants_of": [
+[
+"髴",
+[
+"hydzd"
+]
+]
+]
+},
+"𩑥": {
+"family": {
+"䫒": [
+"related|charcomp:rt|0",
+"variant|twedu|1"
+],
+"殟": [
+"related|charcomp:rt|0",
+"variant|hydzd|1"
+],
+"𩔉": [
+"related|charcomp:rt|0",
+"variant|twedu|1"
+]
+},
+"family_all": [
+"䫒",
+"殟",
+"𩔉"
+],
+"family_d2": [
+"䪸",
+"䫒",
+"殙",
+"殟",
+"𩔉",
+"殟"
+],
+"near": [],
+"near_ids": [],
+"pool": {
+"䫒": {
+"p": "𩑥",
+"src": "v,rt"
+},
+"殟": {
+"p": "𩑥",
+"src": "v,rt"
+},
+"𩑥": {
+"p": "𩑥",
+"src": "piv"
+},
+"𩔉": {
+"p": "𩑥",
+"src": "v,rt"
+}
+},
+"regulars_of": [
+[
+"䫒",
+[
+"twedu"
+]
+],
+[
+"殟",
+[
+"hydzd"
+]
+],
+[
+"𩔉",
+[
+"twedu"
+]
+]
+],
+"variants_of": [
+[
+"䫒",
+[
+"twedu"
+]
+],
+[
+"殟",
+[
+"hydzd"
+]
+],
+[
+"𩔉",
+[
+"twedu"
+]
+]
+]
+},
+"𩬼": {
+"family": {
+"𩭤": [
+"related|charcomp:rt|0",
+"variant|hydzd|1"
+],
+"𩮰": [
+"related|charcomp:rt|0",
+"variant|twedu|1",
+"variant|zi:link|0"
+]
+},
+"family_all": [
+"𩭤",
+"𩮰"
+],
+"family_d2": [
+"總",
+"鬉",
+"𨱸",
+"𩭤",
+"𩮀",
+"𩮰"
+],
+"near": [],
+"near_ids": [],
+"pool": {
+"𩬼": {
+"p": "𩬼",
+"src": "piv"
+},
+"𩭤": {
+"p": "𩬼",
+"src": "v,rt"
+},
+"𩮰": {
+"p": "𩬼",
+"src": "v,rt,zi"
+}
+},
+"regulars_of": [
+[
+"𩭤",
+[
+"hydzd"
+]
+],
+[
+"𩮰",
+[
+"twedu"
+]
+]
+],
+"variants_of": [
+[
+"𩭤",
+[
+"hydzd"
+]
+],
+[
+"𩮰",
+[
+"twedu"
+]
+]
+]
+},
+"𪄿": {
+"family": {
+"難": [
+"variant|charcomp:rt|0",
+"variant|hydzd|1",
+"variant|twedu|1",
+"variant|zi:link|0"
+],
+"𩀙": [
+"related|charcomp:rt|0",
+"variant|twedu|1"
+],
+"𩁣": [
+"variant|zi:link|0"
+],
+"𪅀": [
+"related|charcomp:rt|0",
+"variant|twedu|1",
+"variant|zi:link|0"
+],
+"𪇠": [
+"related|charcomp:rt|0",
+"variant|twedu|1",
+"variant|zi:link|0"
+],
+"𪇼": [
+"related|charcomp:rt|0",
+"variant|twedu|1"
+]
+},
+"family_all": [
+"難",
+"𩀙",
+"𩁣",
+"𪅀",
+"𪇠",
+"𪇼"
+],
+"family_d2": [
+"㨢",
+"儺",
+"呵",
+"哪",
+"戁",
+"难",
+"難",
+"𨿻",
+"𩀏",
+"𩀙",
+"𩀡",
+"𩀤",
+"𩁘",
+"𩁚",
+"𩁢",
+"𩁣",
+"𩁤",
+"𩁩",
+"𩁪",
+"𩁬",
+"𩁮",
+"𩁲",
+"𩁳",
+"𪅀",
+"𪇠",
+"𪇼",
+"𬥬",
+"𬥮",
+"𮥷"
+],
+"near": [],
+"near_ids": [],
+"pool": {
+"難": {
+"p": "𪄿",
+"src": "v,rt,zi"
+},
+"𩀙": {
+"p": "𪄿",
+"src": "v,rt"
+},
+"𩁣": {
+"p": "𪄿",
+"src": "zi"
+},
+"𪄿": {
+"p": "𪄿",
+"src": "piv"
+},
+"𪅀": {
+"p": "𪄿",
+"src": "v,rt,zi"
+},
+"𪇠": {
+"p": "𪄿",
+"src": "v,rt,zi"
+},
+"𪇼": {
+"p": "𪄿",
+"src": "v,rt"
+}
+},
+"regulars_of": [
+[
+"難",
+[
+"hydzd",
+"twedu"
+]
+]
+],
+"variants_of": [
+[
+"難",
+[
+"hydzd",
+"twedu"
+]
+],
+[
+"𩀙",
+[
+"twedu"
+]
+],
+[
+"𪅀",
+[
+"twedu"
+]
+],
+[
+"𪇠",
+[
+"twedu"
+]
+],
+[
+"𪇼",
+[
+"twedu"
+]
+]
+]
+},
+"𪤠": {
+"family": {
+"内": [
+"variant|zi:link|0"
+],
+"𫶘": [
+"related|charcomp:rt|0"
+]
+},
+"family_all": [
+"内",
+"𫶘"
+],
+"family_d2": [
+"㐻",
+"㘨",
+"亦",
+"你",
+"侣",
+"內",
+"内",
+"呐",
+"堝",
+"尔",
+"尼",
+"枘",
+"納",
+"肭",
+"芮",
+"訥",
+"𡗠",
+"𢓇",
+"𥄋",
+"𦁀",
+"𧞥",
+"𫴻",
+"𫶘"
+],
+"near": [],
+"near_ids": [],
+"pool": {
+"内": {
+"p": "𪤠",
+"src": "zi"
+},
+"𪤠": {
+"p": "𪤠",
+"src": "piv"
+},
+"𫶘": {
+"p": "𪤠",
+"src": "rt"
+}
+},
+"regulars_of": [],
+"variants_of": []
+},
+"𬫿": {
+"family": {
+"𲈖": [
+"related|charcomp:rt|0"
+]
+},
+"family_all": [
+"𲈖"
+],
+"family_d2": [
+"𲈖"
+],
+"near": [],
+"near_ids": [],
+"pool": {
+"𬫿": {
+"p": "𬫿",
+"src": "piv"
+},
+"𲈖": {
+"p": "𬫿",
+"src": "v,rt"
+}
+},
+"regulars_of": [],
+"variants_of": [
+[
+"𲈖",
+[
+"unihan:kSimplifiedVariant",
+"unihan:kTraditionalVariant"
+]
+]
+]
+},
+"𰋯": {
+"family": {
+"伻": [
+"related|charcomp:rt|0",
+"variant|zi:link|0"
+],
+"傍": [
+"related|charcomp:rt|0",
+"variant|zi:link|0"
+],
+"嗙": [
+"related|charcomp:rt|0",
+"variant|zi:link|0"
+],
+"榜": [
+"related|charcomp:rt|0",
+"variant|zi:link|0"
+],
+"𱍦": [
+"related|charcomp:rt|0",
+"variant|zi:link|0"
+]
+},
+"family_all": [
+"伻",
+"傍",
+"嗙",
+"榜",
+"𱍦"
+],
+"family_d2": [
+"㮄",
+"䧛",
+"並",
+"仿",
+"伻",
+"傍",
+"嗙",
+"塝",
+"往",
+"徬",
+"搒",
+"方",
+"旁",
+"榜",
+"牓",
+"篣",
+"𠉱",
+"𠊓",
+"𣑈",
+"𤇊",
+"𨍩",
+"𫢿",
+"𬂷",
+"𮟊",
+"𰸫",
+"𱍦",
+"𲂱"
+],
+"near": [],
+"near_ids": [],
+"pool": {
+"伻": {
+"p": "𰋯",
+"src": "rt,zi"
+},
+"傍": {
+"p": "𰋯",
+"src": "rt,zi"
+},
+"嗙": {
+"p": "𰋯",
+"src": "rt,zi"
+},
+"榜": {
+"p": "𰋯",
+"src": "rt,zi"
+},
+"𰋯": {
+"p": "𰋯",
+"src": "piv"
+},
+"𱍦": {
+"p": "𰋯",
+"src": "rt,zi"
+}
+},
+"regulars_of": [],
+"variants_of": []
+}
+},
+"export_variants_sha256": "458047cc5a4dbe6f2bf32f683ccf28690a477559d1848db196ff35566eac1e03",
+"version": "hanzi-6793f7864c8f"
+}
