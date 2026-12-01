@@ -12,7 +12,7 @@
 
 | 路径 | 是什么 |
 |---|---|
-| `guji_hanzi/` | 只用标准库的包：读口（`db`、`pack`、`families`）、构建（`build`、`importers`）、两版比较（`diff`）、表结构与来源登记（`schema`） |
+| `guji_hanzi/` | 只用标准库的包：读口（`db`、`pack`、`families`）、构建（`build`、`importers`）、两版比较（`diff`）、未收字登记册（`uchar`）、表结构与来源登记（`schema`） |
 | `config/hanzi/core/` | 核心包的规范表（边、未收形、来源），构建产出，**不手改** |
 | `config/hanzi/manifest.json`、`versions/` | 当前版与历次版本的清单（每个文件的 sha、原始资料的 sha、统计） |
 | `config/hanzi/inputs/<版本>/` | 那一版构建时用的小表快照，重建旧版用 |
@@ -20,6 +20,7 @@
 | `config/variants/never_group.json` | 永不并组的字对（人定的负边） |
 | `config/dicts/variants.pairkind.tsv` | 人定字对表（同字／不同字） |
 | `config/ids/*.tsv` | 两张形近对表 |
+| `config/uchar/uchar.tsv` | 未收字登记册：一行一个私用区码位 |
 | `config/variants/variants.json` | 管线第三步现役的异体表，留作导出核对的对照 |
 | `scripts/build_hanzi_db.py` | 构建、发布、核对可复现、列出待进库的边、上传 |
 | `doc/改动层与版本.md` | 人定小表逐表的格式与出处写法、版本与发布的规矩 |
@@ -74,6 +75,27 @@ python -m guji_hanzi diff current pending --chars 某书字表.tsv   # 只看这
 - 同样的输入，输出逐字节相同；`--check` 核对增减数与两份清单里的统计对得上。
 
 **上传要正式令牌，每次都先得到 Sheldon 明确同意。** 没上传的版本，别的机器取不到它的部件包，所以新版的 PR 在上传之后才合。新版到达管线还要过 open-guji-cv 那边的同步和产物指纹，不会悄悄生效。
+
+## 未收字登记册
+
+Unicode 没收的汉字，每个发一个我们自己的私用区码位，码位就是它的身份。规范在 guji-format `spec/10-guji-uchar.md`，登记册是 `config/uchar/uchar.tsv`（现在是空表，还没发过码）。
+
+- 第 16 平面分两个区：正式区 U+100000–U+10BFFF 给审定过的字，草稿区 U+10C000–U+10FFFD 给还不确定的字。各区顺序发，永不复用。
+- 草稿字审定后另发一个正式码，草稿码留痕；各书文本里的草稿码用 `rewrite` 一次改完。
+- 只收汉字。篆隶等古文字形和符号跟着册走，不进这张表。
+
+```
+python -m guji_hanzi uchar check                 # 登记册自身的规矩
+python -m guji_hanzi uchar find ⿰木孚             # 查重：是不是已有码位、登记册里有没有同形的
+python -m guji_hanzi uchar add --zone draft --ids ⿰木某 --first-seen 书:章:格 --exemplar <刻例图 sha256> --by 某人
+python -m guji_hanzi uchar promote U+10C000 --by 某人 --near 某
+python -m guji_hanzi uchar scan 文本…             # 文本里的私用码逐个归类；有外来码、没登记的码时退出码 1
+python -m guji_hanzi uchar rewrite 文本…          # 把已转正、已取代、已合并的码换成去向
+```
+
+查重先把 IDS 里的部件按折叠表写成代表形（艹 写成 艸、氵 写成 水），再和全部已收字的 IDS 比。命中就不发码；折叠表偏宽，命中了但人看确实不是同一个字的，先留在草稿区并在 `note` 里写明。
+
+登记册现在不在库的清单里，改它不会出新版；等第一批码发出来，和那一次出版一起并进清单。
 
 ## 自动检查
 
