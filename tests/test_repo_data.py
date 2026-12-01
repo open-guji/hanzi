@@ -63,6 +63,20 @@ def test_pending_edges_only_adds():
     assert all(r[4].startswith("local:") for r in d["add"])
 
 
+def test_human_rows_carry_a_reason():
+    """改动层的人定小表，每一行都要写清为什么（谁定的、哪天、依据写在这句话里）。"""
+    v = ROOT / "config" / "variants"
+    edges = json.loads((v / "local_edges.json").read_text(encoding="utf-8"))["edges"]
+    assert all(e.get("why", "").strip() and e.get("tags") for e in edges)
+    never = json.loads((v / "never_group.json").read_text(encoding="utf-8"))
+    ev = never["_evidence"]
+    assert all(len(p) == 2 and ("/".join(p) in ev or "/".join(p[::-1]) in ev) for p in never["pairs"])
+    for line in (ROOT / "config" / "dicts" / "variants.pairkind.tsv").read_text(encoding="utf-8").splitlines():
+        if line and not line.startswith("#"):
+            col = line.split("\t")
+            assert len(col) >= 4 and col[2] in ("V", "C") and col[3].strip(), line
+
+
 def test_families():
     assert set(SOURCE_FAMILY) <= set(S.SOURCES)
     assert families(["unihan:kSemanticVariant", "unihan:kZVariant"]) == ("unihan",)

@@ -12,7 +12,7 @@
 
 | 路径 | 是什么 |
 |---|---|
-| `guji_hanzi/` | 只用标准库的包：读口（`db`、`pack`、`families`）、构建（`build`、`importers`）、表结构与来源登记（`schema`） |
+| `guji_hanzi/` | 只用标准库的包：读口（`db`、`pack`、`families`）、构建（`build`、`importers`）、两版比较（`diff`）、表结构与来源登记（`schema`） |
 | `config/hanzi/core/` | 核心包的规范表（边、未收形、来源），构建产出，**不手改** |
 | `config/hanzi/manifest.json`、`versions/` | 当前版与历次版本的清单（每个文件的 sha、原始资料的 sha、统计） |
 | `config/hanzi/inputs/<版本>/` | 那一版构建时用的小表快照，重建旧版用 |
@@ -22,6 +22,7 @@
 | `config/ids/*.tsv` | 两张形近对表 |
 | `config/variants/variants.json` | 管线第三步现役的异体表，留作导出核对的对照 |
 | `scripts/build_hanzi_db.py` | 构建、发布、核对可复现、列出待进库的边、上传 |
+| `doc/改动层与版本.md` | 人定小表逐表的格式与出处写法、版本与发布的规矩 |
 | `doc/` | 总设计、需求起点、第一期验收 |
 
 ## 用
@@ -51,10 +52,26 @@ HanziDB.open(version="hanzi-f40f1f5dcdf5")   # 打开旧版
 出新版：
 
 ```
-python scripts/build_hanzi_db.py --fetch      # 取上游最新资料，构建，发布到 config/hanzi/（会留小表快照）
+python scripts/build_hanzi_db.py --fetch --release 2026.12.1   # 取上游最新资料，构建，发布到 config/hanzi/（会留小表快照）
+python -m guji_hanzi diff <上一版> current -o 改动报告.md        # 附在 PR 里
 python scripts/build_hanzi_db.py --check      # 导出与现役异体表逐对比较、查询速度
 GUJI_DATA_TOKEN=<正式令牌> python scripts/build_hanzi_db.py --no-build --upload
 ```
+
+版本有两个名字：**版本号**（`hanzi-6793f7864c8f`）是内容指纹，机器只认它；**发布号**（`2026.12.1`，年.月.当月第几版）给人看，和上一版的版本号一起记在清单里（`release`、`prev`）。10-20 的当前版出在发布号之前，清单里没有这两项。
+
+## 两版差在哪、影响哪些字
+
+```
+python -m guji_hanzi diff hanzi-f40f1f5dcdf5 current            # 两版之间：按来源和关系的增减、人定结论的增删、族变了的字
+python -m guji_hanzi diff current pending                       # 小表里还没进库的边，进了库会带来什么
+python -m guji_hanzi diff current pending --chars 某书字表.tsv   # 只看这部书用到的字
+```
+
+- 「族」按读口 `HanziDB.family()` 的缺省口径算，就是管线按图找候选、上下文排序用的那个口径。
+- 给了字表，每条变化都标明对方在不在字表里：都在＝这部书里两形并存，要看；不在＝只是多了或少了一个候选。
+- 字表是纯文本，取每行第一列里的字（各书已放行字的字频表可以直接用）。
+- 同样的输入，输出逐字节相同；`--check` 核对增减数与两份清单里的统计对得上。
 
 **上传要正式令牌，每次都先得到 Sheldon 明确同意。** 没上传的版本，别的机器取不到它的部件包，所以新版的 PR 在上传之后才合。新版到达管线还要过 open-guji-cv 那边的同步和产物指纹，不会悄悄生效。
 

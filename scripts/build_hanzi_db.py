@@ -76,7 +76,8 @@ def verify(src: Path, repo: Path = REPO, fetch=None) -> list[str]:
                 q = cfg.parent / f["path"]
                 q.parent.mkdir(parents=True, exist_ok=True)
                 q.write_bytes(pk._file(key, f).read_bytes().replace(b"\r\n", b"\n"))
-        m = build(only, cfg, out)
+        m = build(only, cfg, out, release=cur.get("release", ""), prev=cur.get("prev", ""),
+                  builder=cur.get("builder", 2))
         if m["version"] != cur["version"]:
             bad.append(f"版本号 {m['version']} ≠ 仓里 {cur['version']}")
         if (out / "manifest.json").read_bytes() != \
@@ -157,6 +158,7 @@ def main() -> None:
     ap.add_argument("--pending", action="store_true", help="列出小表里还没进当前版库的边（不联网、不构建）")
     ap.add_argument("--fetch", action="store_true", help="先从上游下载缺的原始资料（出新版用）")
     ap.add_argument("--zi-dir", type=Path, default=None, help="字统网缓存目录，汇总进原始资料（可选）")
+    ap.add_argument("--release", default="", help="这次构建的发布号（如 2026.12.1）；出新版时必填")
     ap.add_argument("--no-build", action="store_true", help="不构建，用 config/hanzi 里的当前清单")
     ap.add_argument("--upload", action="store_true", help="把当前版的文件与原始资料传进 R2 正式桶")
     ap.add_argument("--check", action="store_true", help="跑 A1 重放、A4 速度")
@@ -191,7 +193,13 @@ def main() -> None:
         print(f"字统网派生族 {zi_jsonl(args.zi_dir, src / ZI_FILE)} 字 → {src / ZI_FILE}")
     if not args.no_build:
         t0 = time.time()
-        m = build(src, REPO / "config", root / "build")
+        if not args.release:
+            raise SystemExit("出新版要给发布号：--release 2026.12.1（年.月.当月第几版）")
+        prev = read_manifest()["version"]
+        m = build(src, REPO / "config", root / "build", release=args.release, prev=prev)
+        if m["version"] == prev:
+            print(f"内容和当前版 {prev} 相同，没有新版可出")
+            return
         publish(root / "build", REPO, root / "blobs")
         print(f"{m['version']}  构建 {time.time() - t0:.1f} 秒，发布到 config/hanzi/")
         for k, f in m["files"].items():

@@ -30,3 +30,7 @@ jobs:
       - run: python scripts/build_hanzi_db.py --verify
         env:
           GUJI_DATA_HOME: ${{ runner.temp }}/guji-data
+      - name: 改动报告的增减数与历次清单对得上
+        run: python -m guji_hanzi diff hanzi-f40f1f5dcdf5 current --check -o /dev/null
+        env:
+          GUJI_DATA_HOME: ${{ runner.temp }}/guji-data

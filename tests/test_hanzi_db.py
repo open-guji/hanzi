@@ -237,6 +237,17 @@ def test_verify_rebuilds_from_pinned_inputs(tmp_path):
     assert "core/edges.tsv 字节不同" in mod.verify(tmp_path / "pinned", repo=repo, fetch=r2)
 
 
+def test_manifest_v3_records_inputs_release_prev_and_v2_layout_still_builds(tmp_path):
+    src, cfg = _make_src(tmp_path), _make_cfg(tmp_path)
+    m3 = build(src, cfg, tmp_path / "o3", release="2026.12.1", prev="hanzi-aaaaaaaaaaaa")
+    assert (m3["builder"], m3["release"], m3["prev"]) == (3, "2026.12.1", "hanzi-aaaaaaaaaaaa")
+    want = hashlib.sha256((cfg / "variants" / "never_group.json").read_bytes()).hexdigest()
+    assert m3["inputs"]["variants/never_group.json"] == {"sha256": want}
+    m2 = build(src, cfg, tmp_path / "o2", builder=2)
+    assert m2["builder"] == 2 and not {"inputs", "release", "prev"} & set(m2)
+    assert m2["version"] == m3["version"]                # 发布号、上一版指针不进内容指纹
+
+
 def test_edges_keep_source_rel_direction(built):
     _, db, _ = built
     e = [x for x in db.edges("歷", "歴") if x.src.startswith("unihan")]
