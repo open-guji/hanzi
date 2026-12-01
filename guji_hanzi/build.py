@@ -27,7 +27,9 @@ from . import importers as I
 from . import schema as S
 from .ids import leaves
 
-BUILDER_VERSION = 2
+#: 清单格式的代号。3（2026-11-30）起清单多三段：`inputs`（构建读的小表各自的 sha）、`release`（发布号）、
+#: `prev`（上一版的版本号）。内容指纹只由 `files` 算，这三段不影响版本号。
+BUILDER_VERSION = 3
 #: 核心包与清单在仓里的位置。
 HANZI_CFG = Path("config") / "hanzi"
 #: 字统网派生族的原始资料文件（由 `zi_jsonl()` 从缓存目录汇总，不是上游下载的）。
@@ -280,8 +282,12 @@ def content_sha(files: dict[str, dict]) -> str:
     return h.hexdigest()[:12]
 
 
-def build(src: Path, cfg: Path, out: Path) -> dict:
+def build(src: Path, cfg: Path, out: Path, *, release: str = "", prev: str = "",
+          builder: int = BUILDER_VERSION) -> dict:
     """构建一个版本到 `out/`（先清空）；返回清单（也写在 `out/manifest.json`）。
+
+    `release`：发布号（`2026.12.1` 这种，人看的；机器认的仍是内容指纹 `version`）；`prev`：上一版的版本号。
+    `builder=2` 按旧清单格式出（没有 `inputs`／`release`／`prev` 三段），只为逐字节重建旧版。
 
     清单 `files` 的键：包内文件是 `core/edges.tsv` 这种相对路径；形近对表的键是来源名（`near:v1`），
     `path` 指向仓里的那张表。每个文件都有 sha256——本机灌库、对外发布都按它认。"""
@@ -311,13 +317,18 @@ def build(src: Path, cfg: Path, out: Path) -> dict:
     manifest = {
         "version": f"hanzi-{sha}",
         "content_sha": sha,
-        "builder": BUILDER_VERSION,
+        "builder": builder,
         "unihan_version": stats.get("unihan_version", ""),
         "files": files,
         "raw": raw,
         "stats": stats,
         "edges_by_src_rel": dict(sorted(Counter(f"{r[4]}|{r[2]}" for r in tables["edges"]).items())),
     }
+    if builder >= 3:
+        manifest["inputs"] = {rel: {"sha256": hashlib.sha256((cfg / rel).read_bytes().replace(b"\r\n", b"\n")).hexdigest()}
+                              for rel in CFG_INPUTS if (cfg / rel).exists()}
+        manifest["release"] = release
+        manifest["prev"] = prev
     (out / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=1, sort_keys=True)
                                        + "\n", encoding="utf-8")
     return manifest
