@@ -1,0 +1,6 @@
+# 清单里记的是 LF 版的 sha：数据表一律按 LF 进出，不让 Windows 检出时换行
+*.tsv text eol=lf
+*.json text eol=lf
+*.jsonl text eol=lf
+*.py text eol=lf
+*.md text eol=lf
