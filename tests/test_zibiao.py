@@ -9,7 +9,7 @@ from guji_hanzi import importers as I
 from guji_hanzi import schema as S
 from guji_hanzi.build import ZIBIAO_FILE, build, pending_edges, publish, zibiao_condense
 from guji_hanzi.diff import diff_versions
-from guji_hanzi.families import SOURCE_FAMILY, confirmed, families
+from guji_hanzi.families import SOURCE_FAMILY, confirmed, families, pair_evidence
 
 from test_hanzi_db import FakeR2, _make_cfg, _make_src
 
@@ -62,11 +62,22 @@ def test_condense_is_deterministic_and_keeps_only_what_the_build_needs(tmp_path)
                    {"ch": PUA1, "u": "U+F1000", "ids": ["⿰糹𤣥"]}]
 
 
-def test_family_is_moe_and_confirmation_counts_by_family():
-    assert SOURCE_FAMILY["local:zibiao"] == "moe" == SOURCE_FAMILY["twedu"]
-    assert not confirmed(families(["twedu", "local:zibiao"]))              # 同一家，不算两家
-    assert confirmed(families(["hydzd", "local:zibiao"]))
+def test_zibiao_is_evidence_only_and_never_counts_toward_confirmation():
+    assert "local:zibiao" not in SOURCE_FAMILY
+    assert families(["hydzd", "local:zibiao"]) == ("hydzd",)
+    assert not confirmed(families(["hydzd", "local:zibiao"]))              # 一家加字表，仍是一家
+    assert not confirmed(families(["yitizi", "local:zibiao"]))
+    assert confirmed(families(["hydzd", "twedu", "local:zibiao"]))         # 原来就两家的不受影响
     assert S.SOURCES["local:zibiao"]["tier"] == "own" and "local:zibiao" in S.LOCAL_DATA
+
+
+def test_pair_evidence_records_zibiao_as_non_family_variant(tmp_path):
+    p = tmp_path / "edges.tsv"
+    p.write_text("歷\t歴\tvariant\t1\tlocal:zibiao\t\t\t\n歷\t歴\tvariant\t1\thydzd\t\t\t\n"
+                 "说\t說\tvariant\t1\tlocal:zibiao\t\t\t\n", encoding="utf-8")
+    ev = pair_evidence([("歷", "歴"), ("说", "說")], p)
+    assert ev[frozenset("歷歴")].fams == ("hydzd",) and "variant?" in ev[frozenset("歷歴")].other
+    assert ev[frozenset("说說")].fams == () and "variant?" in ev[frozenset("说說")].other
 
 
 def _built(tmp_path):

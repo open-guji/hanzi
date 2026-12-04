@@ -143,7 +143,7 @@ SOURCES: dict[str, dict[str, str]] = {
     "local:zibiao": {"name": "本项目字表（项目组自己整理的字头异体与简繁，含未收字 PUA 形）",
                      "url": "config/hanzi/zibiao.jsonl（原始资料 zibiao.jsonl）",
                      "license": "自有", "tier": "own",
-                     "note": "整理的数据，不是人审定：不进 variants.json、不进人定结论清单；家族记 moe（同 twedu 一路）"},
+                     "note": "整理的数据，不是人审定：不进 variants.json、不进人定结论清单；不算字典家族（只当证据，不参与确证数）"},
     "near:v1": {"name": "本项目形近对表 v1（IDS＋字体模板余弦）", "url": "config/ids/confusable_pairs_v1.tsv",
                 "license": "自有", "tier": "own"},
     "near:ids-v1": {"name": "本项目 IDS 形近对表 v1", "url": "config/ids/ids_confusable_pairs_v1.tsv",
