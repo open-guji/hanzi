@@ -34,6 +34,8 @@ BUILDER_VERSION = 3
 HANZI_CFG = Path("config") / "hanzi"
 #: 字统网派生族的原始资料文件（由 `zi_jsonl()` 从缓存目录汇总，不是上游下载的）。
 ZI_FILE = "zi-families.jsonl"
+#: 项目组字表（`local:zibiao`）的原始资料：由 `zibiao_condense()` 从整理团队给的 jsonl 压缩而来。
+ZIBIAO_FILE = "zibiao.jsonl"
 #: 构建读的本仓小表（相对 `config/`）。它们天天有人往里加行，不在清单的 `raw` 里；
 #: 发布时各留一份快照在 `config/hanzi/inputs/<版本>/`，以后才能逐字节重建那一版（见 `frozen_inputs`）。
 CFG_INPUTS = ("variants/local_edges.json", "variants/never_group.json")
@@ -102,6 +104,40 @@ def fetch_raw(manifest: dict, src_dir: Path, fetch=None) -> list[str]:
         tmp.replace(dest)
         got.append(name)
     return got
+
+
+def zibiao_condense(jsonl_dir: Path, dest: Path) -> dict:
+    """整理团队给的字表 jsonl（`dict_*.jsonl`，一字一行）→ 一个压缩过、排好序的 `zibiao.jsonl`。
+
+    只留构建要用的：有异体 `diff`／简体 `simp` 的字头，和全部私用区字（带 IDS，未收字的形靠它认）。
+    每行 `{"ch","u","diff":[字…],"simp":[字…]}`，私用区行另有 `ids`。同一输入逐字节同一输出。"""
+    out: list[dict] = []
+    seen = 0
+    for f in sorted(Path(jsonl_dir).glob("dict_*.jsonl")):
+        for line in f.read_text(encoding="utf-8").splitlines():
+            if not line.strip():
+                continue
+            d = json.loads(line)
+            seen += 1
+            ch = d.get("ch", "")
+            diff = [x["diff_ch"] for x in d.get("diff") or () if x.get("diff_ch")]
+            simp = [x["simp_ch"] for x in d.get("simp") or () if x.get("simp_ch")]
+            pua = len(ch) == 1 and I.is_pua(ch)
+            if not (diff or simp or pua):
+                continue
+            row = {"ch": ch, "u": d.get("unicode", "")}
+            if pua:
+                row["ids"] = d.get("ids") or []
+            if diff:
+                row["diff"] = diff
+            if simp:
+                row["simp"] = simp
+            out.append(row)
+    out.sort(key=lambda r: (r["u"], r["ch"]))
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    dest.write_text("".join(json.dumps(r, ensure_ascii=False, separators=(",", ":")) + "\n" for r in out),
+                    encoding="utf-8", newline="\n")
+    return {"rows_in": seen, "rows_out": len(out)}
 
 
 def zi_jsonl(zi_dir: Path, dest: Path) -> int:
@@ -238,6 +274,13 @@ def collect(src: Path, cfg: Path) -> tuple[dict[str, list[tuple]], dict]:
         tables["forms"] += forms
         used_src.update({"zi"} | {r[4] for r in rows})
 
+    if (src / ZIBIAO_FILE).exists():
+        docs = [json.loads(x) for x in (src / ZIBIAO_FILE).read_text(encoding="utf-8").splitlines() if x]
+        rows, forms, stats["local:zibiao"] = I.zibiao_rows(docs)
+        edges += rows
+        tables["forms"] += forms
+        used_src.add(I.ZIBIAO_TAG)
+
     if (p := cfg / "variants" / "local_edges.json").exists():
         rows, stats["local:keben"] = I.local_edges(json.loads(p.read_text(encoding="utf-8")))
         edges += rows
@@ -312,7 +355,7 @@ def build(src: Path, cfg: Path, out: Path, *, release: str = "", prev: str = "",
             stats[tag] = {"pairs": n}
     sha = content_sha(files)
     raw = {p.name: {"sha256": sha256_file(p), "bytes": p.stat().st_size}
-           for p in sorted(src.iterdir()) if p.name in S.SRC_FILES or p.name == ZI_FILE} \
+           for p in sorted(src.iterdir()) if p.name in S.SRC_FILES or p.name in (ZI_FILE, ZIBIAO_FILE)} \
         if src.exists() else {}
     manifest = {
         "version": f"hanzi-{sha}",
@@ -388,7 +431,7 @@ def pending_edges(repo: Path) -> dict[str, list[tuple]]:
     with open(repo / HANZI_CFG / "core" / "edges.tsv", encoding="utf-8") as f:
         for line in f:
             col = tuple(line.rstrip("\n").split("\t"))
-            if col[4].startswith("local:"):
+            if col[4].startswith("local:") and col[4] not in S.LOCAL_DATA:
                 have_set.add(col)
     key = lambda r: r[:6]                               # noqa: E731
     have_k, want_k = {key(r) for r in have_set}, {key(r) for r in want_set}

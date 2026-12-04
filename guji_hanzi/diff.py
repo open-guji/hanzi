@@ -98,8 +98,8 @@ def diff_versions(old: str, new: str, chars: Iterable[str] | None = None, repo: 
         "forms": {"old": len(A["forms"]), "new": len(B["forms"]),
                   "added": len(B["forms"] - A["forms"]), "removed": len(A["forms"] - B["forms"])},
         # 人定结论（本仓小表出的来源）的增删逐条列出
-        "human": {"added": [list(r) for r in added if r[4].startswith("local:")],
-                  "removed": [list(r) for r in removed if r[4].startswith("local:")]},
+        "human": {"added": [list(r) for r in added if r[4].startswith("local:") and r[4] not in S.LOCAL_DATA],
+                  "removed": [list(r) for r in removed if r[4].startswith("local:") and r[4] not in S.LOCAL_DATA]},
     }
     touched = {c for r in (*added, *removed) for c in r[:2]}
     scope = touched if chars is None else touched & set(chars)

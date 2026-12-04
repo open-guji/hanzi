@@ -31,6 +31,8 @@ SOURCE_FAMILY: dict[str, str] = {
     "unihan:kZVariant": "unihan",
     "local:keben": "keben",                # 本项目刻本实证
 }
+# `local:zibiao`（项目组字表）**不在上表**：只当证据，不参与「几家字典确证」的计数（Sheldon 2026-12-04 定）。
+# 它的异体边读族时照用，在 `PairEvidence` 里记成 `variant?`（非家族来源的异体）。
 #: 刻本实证一家就够（同 `groups.edge_pairs.is_auto_pair` 的口径）。
 SUFFICIENT_ALONE = frozenset({"keben"})
 #: 至少几家才算「字典确证是同一个字」（同 `groups.edge_pairs.MIN_SOURCES`）。
