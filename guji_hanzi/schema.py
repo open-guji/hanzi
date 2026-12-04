@@ -77,6 +77,10 @@ LEGACY_TAGS = frozenset({
     "unihan:kSimplifiedVariant", "unihan:kTraditionalVariant", "unihan:kSpoofingVariant",
     "twedu", "hydzd", "hydzd-borrowed", "dypytz", "cjkvi-simplified", "yitizi",
 })
+#: 带 `local:` 前缀、但是**导入的整理数据**而不是人定结论的来源：不进 `variants.json` 导出、
+#: 不算「小表还没进库」、不算 `diff` 报告的人定增删。
+LOCAL_DATA = frozenset({"local:zibiao"})
+
 #: 现役 `directed` 段收的来源（另加 local:*）。
 LEGACY_DIRECTED_TAGS = frozenset({
     "twedu", "hydzd", "dypytz", "cjkvi-simplified",
@@ -136,6 +140,10 @@ SOURCES: dict[str, dict[str, str]] = {
                     "license": "自有", "tier": "own"},
     "local:never": {"name": "本项目人审定永不并组", "url": "config/variants/never_group.json",
                     "license": "自有", "tier": "own"},
+    "local:zibiao": {"name": "本项目字表（项目组自己整理的字头异体与简繁，含未收字 PUA 形）",
+                     "url": "config/hanzi/zibiao.jsonl（原始资料 zibiao.jsonl）",
+                     "license": "自有", "tier": "own",
+                     "note": "整理的数据，不是人审定：不进 variants.json、不进人定结论清单；家族记 moe（同 twedu 一路）"},
     "near:v1": {"name": "本项目形近对表 v1（IDS＋字体模板余弦）", "url": "config/ids/confusable_pairs_v1.tsv",
                 "license": "自有", "tier": "own"},
     "near:ids-v1": {"name": "本项目 IDS 形近对表 v1", "url": "config/ids/ids_confusable_pairs_v1.tsv",

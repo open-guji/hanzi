@@ -167,6 +167,67 @@ def cjkvi_variants(text: str, tag: str) -> tuple[list[Edge], list[tuple], dict]:
     return rows, forms, dict(st)
 
 
+# ── 项目组字表（local:zibiao） ──────────────────────────────
+
+ZIBIAO_TAG = "local:zibiao"
+
+
+def is_pua(c: str) -> bool:
+    cp = ord(c)
+    return 0xE000 <= cp <= 0xF8FF or 0xF0000 <= cp <= 0xFFFFD or 0x100000 <= cp <= 0x10FFFD
+
+
+def _ids_key(ids) -> str:
+    """字表里一个 PUA 字的 IDS（列表，每项可含多写法）→ 第一种写法；没有返回空。"""
+    for raw in ids or ():
+        alts = split_alternatives(raw)
+        if alts:
+            return alts[0][0]
+    return ""
+
+
+def zibiao_rows(docs: list[dict]) -> tuple[list[Edge], list[tuple], dict]:
+    """字表 jsonl 行（见 `build.zibiao_condense`）→ (边, 未编码形, stats)。
+
+    - `diff`：字头的异体，记 (字头, 异体, variant, 有向, local:zibiao)；
+    - `simp`：字头的简体，记 (字头, 简体, simp, 有向, local:zibiao)；
+    - 任一端是私用区（未收字）的对**不进边表**：进 `forms`，key＝私用区那个字的 IDS，regular＝另一端编码字，
+      ref＝私用区码位。两端都是私用区的暂不收（stats `both_pua`）。
+    只收单个编码汉字之间的边（同 `schema.is_legacy_cjk` 口径）。"""
+    ids = {d["ch"]: _ids_key(d.get("ids")) for d in docs if d.get("ch") and is_pua(d["ch"])}
+    rows: list[Edge] = []
+    forms: list[tuple] = []
+    st: Counter = Counter()
+    for d in docs:
+        a = d.get("ch", "")
+        if len(a) != 1:
+            continue
+        for field, rel in (("diff", S.VARIANT), ("simp", S.SIMP)):
+            for b in d.get(field) or ():
+                if len(b) != 1 or a == b:
+                    st[f"{field}_skip"] += 1
+                    continue
+                pa, pb = is_pua(a), is_pua(b)
+                if pa and pb:
+                    st[f"{field}_both_pua"] += 1
+                elif pa or pb:
+                    pua, reg = (a, b) if pa else (b, a)
+                    key = ids.get(pua, "")
+                    if not key or not S.is_legacy_cjk(reg):
+                        st[f"{field}_pua_unusable"] += 1
+                        continue
+                    forms.append((key, reg, ZIBIAO_TAG, f"U+{ord(pua):04X}"))
+                    st[f"{field}_forms"] += 1
+                elif S.is_legacy_cjk(a) and S.is_legacy_cjk(b):
+                    rows.append((a, b, rel, 1, ZIBIAO_TAG, "", "", ""))
+                    st[f"{field}_edges"] += 1
+                else:
+                    st[f"{field}_not_cjk"] += 1
+    st["edges"] = len(rows)
+    st["forms"] = len(forms)
+    return rows, forms, dict(st)
+
+
 # ── yitizi ───────────────────────────────────────────────
 
 _YITIZI_RE = re.compile(r"yitiziData\s*:\s*(\{.*?\n\})", re.DOTALL)

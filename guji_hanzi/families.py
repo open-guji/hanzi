@@ -29,6 +29,7 @@ SOURCE_FAMILY: dict[str, str] = {
     "yitizi": "yitizi",                    # nk2028/yitizi（单独出现偏弱，见 variants.WEAK_ALONE_SOURCES）
     "unihan:kSemanticVariant": "unihan",
     "unihan:kZVariant": "unihan",
+    "local:zibiao": "moe",                 # 项目组整理的字表，字头异体与 twedu 同一路（H1，2026-12-04），不算独立一家
     "local:keben": "keben",                # 本项目刻本实证
 }
 #: 刻本实证一家就够（同 `groups.edge_pairs.is_auto_pair` 的口径）。

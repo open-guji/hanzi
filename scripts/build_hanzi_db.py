@@ -35,6 +35,7 @@ from guji_hanzi.build import (  # noqa: E402
     CFG_INPUTS,
     HANZI_CFG,
     ZI_FILE,
+    ZIBIAO_FILE,
     build,
     data_root,
     fetch_raw,
@@ -44,6 +45,7 @@ from guji_hanzi.build import (  # noqa: E402
     publish,
     sha256_file,
     zi_jsonl,
+    zibiao_condense,
 )
 from guji_hanzi.pack import Pack, read_manifest  # noqa: E402
 
@@ -158,6 +160,8 @@ def main() -> None:
     ap.add_argument("--pending", action="store_true", help="列出小表里还没进当前版库的边（不联网、不构建）")
     ap.add_argument("--fetch", action="store_true", help="先从上游下载缺的原始资料（出新版用）")
     ap.add_argument("--zi-dir", type=Path, default=None, help="字统网缓存目录，汇总进原始资料（可选）")
+    ap.add_argument("--zibiao-dir", type=Path, default=None,
+                    help="项目组字表 jsonl 目录（dict_*.jsonl），压缩成原始资料 zibiao.jsonl（可选）")
     ap.add_argument("--release", default="", help="这次构建的发布号（如 2026.12.1）；出新版时必填")
     ap.add_argument("--no-build", action="store_true", help="不构建，用 config/hanzi 里的当前清单")
     ap.add_argument("--upload", action="store_true", help="把当前版的文件与原始资料传进 R2 正式桶")
@@ -191,6 +195,8 @@ def main() -> None:
         print(f"下载 {len(got)} 个：{got}")
     if args.zi_dir:
         print(f"字统网派生族 {zi_jsonl(args.zi_dir, src / ZI_FILE)} 字 → {src / ZI_FILE}")
+    if args.zibiao_dir:
+        print(f"项目组字表 {zibiao_condense(args.zibiao_dir, src / ZIBIAO_FILE)} → {src / ZIBIAO_FILE}")
     if not args.no_build:
         t0 = time.time()
         if not args.release:
