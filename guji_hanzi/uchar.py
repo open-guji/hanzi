@@ -51,6 +51,9 @@ NEED_TARGET = frozenset({"promoted", "superseded", "merged"})
 GLYPHS = ("auto", "hand", "none")
 
 REGISTRY = Path("config") / "uchar" / "uchar.tsv"
+RESERVED = Path("config") / "uchar" / "reserved.tsv"
+#: 发码前扫语料时认的文本后缀。
+CORPUS_EXTS = (".md", ".json", ".jsonl", ".txt", ".tsv", ".csv", ".yaml", ".yml")
 
 _CODE = re.compile(r"^U\+[0-9A-F]{4,6}$")
 _SHA = re.compile(r"^[0-9a-f]{64}$")
@@ -178,6 +181,96 @@ def unicode_index(db, fold: dict[str, str] | None = None) -> dict[str, list[str]
     return {k: sorted(v) for k, v in out.items()}
 
 
+# ── 保留码位（避让表）与语料护栏 ─────────────────
+# Sheldon 12-05 经总管定：不改段。已知被外来码占用的码位登记成「保留」，发码器遇到就跳过；
+# 发码前再扫一遍语料，新码已出现在任何文本里就拒发（见 `scan_corpus`、`UsedInCorpus`）。
+
+@dataclass(frozen=True)
+class Reserved:
+    """避让表的一行：闭区间 [start, end] 都不发。"""
+    start: int
+    end: int
+    source: str              # 谁占着，如 daizhige、quanzike（全字库）、wiki
+    note: str = ""
+
+    def __contains__(self, cp: int) -> bool:
+        return self.start <= cp <= self.end
+
+
+def load_reserved(path: str | Path | None = None) -> list[Reserved]:
+    """读 `config/uchar/reserved.tsv`（列：start end source note，码位写 U+XXXX，end 空＝只一个码）。"""
+    p = Path(path) if path else hanzi_root() / RESERVED
+    if not p.exists():
+        return []
+    out = []
+    for n, line in enumerate(p.read_text(encoding="utf-8").splitlines(), 1):
+        if n == 1 or not line.strip() or line.startswith("#"):
+            continue
+        col = (line.split("\t") + ["", "", "", ""])[:4]
+        if not _CODE.match(col[0]) or (col[1] and not _CODE.match(col[1])):
+            raise ValueError(f"{p} 第 {n} 行码位写法不对：{line!r}")
+        lo = int(col[0][2:], 16)
+        hi = int(col[1][2:], 16) if col[1] else lo
+        if hi < lo or not col[2]:
+            raise ValueError(f"{p} 第 {n} 行：区间反了或没写 source")
+        out.append(Reserved(lo, hi, col[2], col[3]))
+    return out
+
+
+def is_reserved(cp: int, reserved: Iterable[Reserved]) -> Reserved | None:
+    return next((r for r in reserved if cp in r), None)
+
+
+def reserve(code_from: str, code_to: str = "", *, source: str, note: str = "",
+            path: str | Path | None = None) -> Reserved:
+    """往避让表追加一行（只增不删）。要是已有行覆盖了就不重复加。"""
+    if not _CODE.match(code_from) or (code_to and not _CODE.match(code_to)):
+        raise ValueError("码位要写成 U+XXXX")
+    lo = int(code_from[2:], 16)
+    hi = int(code_to[2:], 16) if code_to else lo
+    if hi < lo or not source:
+        raise ValueError("区间反了或没写 source")
+    p = Path(path) if path else hanzi_root() / RESERVED
+    cur = load_reserved(p)
+    if any(r.start <= lo and hi <= r.end for r in cur):
+        return next(r for r in cur if r.start <= lo and hi <= r.end)
+    new = Reserved(lo, hi, source, note)
+    if not p.exists():
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text("start\tend\tsource\tnote\n", encoding="utf-8", newline="\n")
+    with open(p, "a", encoding="utf-8", newline="\n") as f:
+        f.write(f"{code(lo)}\t{code(hi) if hi != lo else ''}\t{source}\t{note}\n")
+    return new
+
+
+def scan_corpus(paths: Iterable[str | Path], exts: tuple[str, ...] = CORPUS_EXTS) -> dict[str, int]:
+    """扫语料（文件或目录，目录递归）里落在本标准两个区内的码位：`{U+XXXXXX: 出现次数}`。
+
+    发码护栏用：这些码位在文本里已经有人用了，就是别家的码，不能再发。只读。"""
+    out: dict[str, int] = {}
+    for root in paths:
+        root = Path(root)
+        files = [root] if root.is_file() else sorted(f for f in root.rglob("*") if f.is_file() and f.suffix in exts)
+        for f in files:
+            try:
+                t = f.read_text(encoding="utf-8")
+            except (UnicodeDecodeError, OSError):
+                continue
+            for c in t:
+                if ord(c) >= 0x100000 and is_ours(c):
+                    k = code(ord(c))
+                    out[k] = out.get(k, 0) + 1
+    return dict(sorted(out.items()))
+
+
+class UsedInCorpus(ValueError):
+    """下一个码已经出现在语料里：别家在用，拒发。要先 `reserve` 登记，发码器才会跳过它。"""
+
+    def __init__(self, pua: str, n: int):
+        super().__init__(f"{pua} 在语料里已出现 {n} 次，是别家的码，拒发；先 `uchar reserve` 登记再重发")
+        self.pua, self.n = pua, n
+
+
 # ── 读写 ─────────────────────────────────────────
 
 def load(path: str | Path | None = None) -> list[Row]:
@@ -230,9 +323,12 @@ def _target_problem(r: Row, by_pua: dict[str, Row]) -> str:
     return ""
 
 
-def validate(rows: list[Row], fold: dict[str, str] | None = None) -> list[str]:
+def validate(rows: list[Row], fold: dict[str, str] | None = None,
+             reserved: list[Reserved] | None = None) -> list[str]:
     """登记册自身的规矩（规范第十一节）。返回问题清单，空＝没问题。"""
     bad: list[str] = []
+    if reserved is None:
+        reserved = load_reserved()
     by_pua: dict[str, Row] = {}
     for r in rows:
         if not _CODE.match(r.pua):
@@ -244,10 +340,18 @@ def validate(rows: list[Row], fold: dict[str, str] | None = None) -> list[str]:
     good = [r for r in rows if _CODE.match(r.pua)]
     for zone, (lo, _hi) in ZONES.items():
         have = sorted(r.cp for r in good if r.zone == zone)
-        want = list(range(lo, lo + len(have)))
-        if have != want:
+        for cp in have:
+            if (hit := is_reserved(cp, reserved)):
+                bad.append(f"{code(cp)}：落在保留码位里（{hit.source}），不该发")
+        ok = [c for c in have if not is_reserved(c, reserved)]
+        want, cp = [], lo
+        while len(want) < len(ok):
+            if not is_reserved(cp, reserved):
+                want.append(cp)
+            cp += 1
+        if ok != want:
             miss = sorted(set(want) - set(have))[:3]
-            bad.append(f"{zone} 区的码位不连续（应从 {code(lo)} 起顺序发，不留空）"
+            bad.append(f"{zone} 区的码位不连续（应从 {code(lo)} 起顺序发，保留码位除外，不留空）"
                        + (f"：缺 {'、'.join(code(c) for c in miss)}" if miss else ""))
     for r in good:
         tag = r.pua
@@ -324,12 +428,23 @@ def today() -> str:
     return _dt.datetime.now(ZoneInfo("America/Los_Angeles")).strftime("%Y-%m-%d")
 
 
-def next_code(rows: list[Row], zone: str) -> str:
+def next_code(rows: list[Row], zone: str, reserved: list[Reserved] | None = None) -> str:
+    """区里下一个能发的码：已发的最大码之后第一个不在避让表里的。"""
+    if reserved is None:
+        reserved = load_reserved()
     lo, hi = ZONES[zone]
-    n = sum(1 for r in rows if r.zone == zone)
-    if lo + n > hi:
+    cp = max((r.cp for r in rows if r.zone == zone), default=lo - 1) + 1
+    while (r := is_reserved(cp, reserved)):
+        cp = r.end + 1
+    if cp > hi:
         raise ValueError(f"{zone} 区发完了")
-    return code(lo + n)
+    return code(cp)
+
+
+def check_corpus(pua: str, used: dict[str, int] | None) -> None:
+    """护栏：要发的码已在语料里出现就拒发。`used` 是 `scan_corpus` 的结果；None＝没扫，不查（只给测试用）。"""
+    if used and used.get(pua):
+        raise UsedInCorpus(pua, used[pua])
 
 
 class Duplicate(ValueError):
@@ -342,7 +457,8 @@ class Duplicate(ValueError):
 
 def add(rows: list[Row], zone: str, *, ids: str, first_seen: str, exemplar: str, by: str, near: str = "",
         xref: str = "", glyph: str = "none", note: str = "", at: str = "",
-        index: dict[str, list[str]] | None = None, fold: dict[str, str] | None = None) -> Row:
+        index: dict[str, list[str]] | None = None, fold: dict[str, str] | None = None,
+        reserved: list[Reserved] | None = None, used: dict[str, int] | None = None) -> Row:
     """发一个码并把新行加进 `rows`（不写盘，调用方 `dump`）。查重命中抛 `Duplicate`。
 
     正式区必须给 `index`（查已收字）；草稿区可以不给，但登记册里同形的一定查。"""
@@ -357,9 +473,13 @@ def add(rows: list[Row], zone: str, *, ids: str, first_seen: str, exemplar: str,
             raise Duplicate(f"{ids} 已有码位：{'、'.join(hit['unicode'])}，不发新码", hit)
         if hit["registry"]:
             raise Duplicate(f"{ids} 登记册里已有：{'、'.join(r.pua for r in hit['registry'])}，用已有的码", hit)
-    row = Row(pua=next_code(rows, zone), ids=ids, near=near, status="assigned" if zone == "formal" else "draft",
+    if reserved is None:
+        reserved = load_reserved()
+    pua = next_code(rows, zone, reserved)
+    check_corpus(pua, used)
+    row = Row(pua=pua, ids=ids, near=near, status="assigned" if zone == "formal" else "draft",
               first_seen=first_seen, exemplar=exemplar, xref=xref, glyph=glyph, by=by, at=at or today(), note=note)
-    problems = validate([*rows, row], fold)
+    problems = validate([*rows, row], fold, reserved)
     mine = [p for p in problems if p.startswith(row.pua)]
     if mine:
         raise ValueError("；".join(mine))
@@ -369,7 +489,8 @@ def add(rows: list[Row], zone: str, *, ids: str, first_seen: str, exemplar: str,
 
 def promote(rows: list[Row], pua: str, *, by: str, index: dict[str, list[str]], at: str = "",
             ids: str = "", near: str = "", glyph: str = "", note: str = "",
-            fold: dict[str, str] | None = None) -> Row:
+            fold: dict[str, str] | None = None,
+            reserved: list[Reserved] | None = None, used: dict[str, int] | None = None) -> Row:
     """草稿转正：另发一个正式码（沿用草稿行的出处、刻例图、别家编号），草稿码标「已转正」并指过去。
 
     `ids`／`near`／`glyph` 给了就用新的（转正时常要把 `?` 补成正式的 IDS）。查重命中已收字抛 `Duplicate`，
@@ -390,11 +511,15 @@ def promote(rows: list[Row], pua: str, *, by: str, index: dict[str, list[str]], 
     formal_hit = [r for r in hit["registry"] if r.zone == "formal"]
     if formal_hit:
         raise Duplicate(f"{final_ids} 已有正式码 {formal_hit[0].pua}。应把 {pua} 标成已合并", hit)
-    new = Row(pua=next_code(rows, "formal"), ids=final_ids, near=near or d.near, status="assigned",
+    if reserved is None:
+        reserved = load_reserved()
+    new_pua = next_code(rows, "formal", reserved)
+    check_corpus(new_pua, used)
+    new = Row(pua=new_pua, ids=final_ids, near=near or d.near, status="assigned",
               first_seen=d.first_seen, exemplar=d.exemplar, xref=d.xref, glyph=glyph or d.glyph,
               by=by, at=at or today(), note=note or f"由草稿码 {pua} 转正")
     trial = [*others, replace(d, status="promoted", replaced_by=new.pua), new]
-    mine = [p for p in validate(trial, fold) if p.startswith((new.pua, pua))]
+    mine = [p for p in validate(trial, fold, reserved) if p.startswith((new.pua, pua))]
     if mine:
         raise ValueError("；".join(mine))
     rows[i] = replace(d, status="promoted", replaced_by=new.pua)

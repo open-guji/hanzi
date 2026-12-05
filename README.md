@@ -21,6 +21,7 @@
 | `config/dicts/variants.pairkind.tsv` | 人定字对表（同字／不同字） |
 | `config/ids/*.tsv` | 两张形近对表 |
 | `config/uchar/uchar.tsv` | 未收字登记册：一行一个私用区码位 |
+| `config/uchar/reserved.tsv` | 保留避让表：别家占着的码位，发码器跳过（`uchar reserve` 追加）；发码还要 `--corpus` 扫语料，新码已在文本里出现就拒发 |
 | `config/variants/variants.json` | 管线第三步现役的异体表，留作导出核对的对照 |
 | `scripts/build_hanzi_db.py` | 构建、发布、核对可复现、列出待进库的边、上传 |
 | `doc/改动层与版本.md` | 人定小表逐表的格式与出处写法、版本与发布的规矩 |

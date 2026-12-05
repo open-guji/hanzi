@@ -178,3 +178,54 @@ def test_cli_check_scan_rewrite(tmp_path, capsys):
     assert main(["uchar", "--registry", str(reg), "scan", str(t)]) == 1           # 外来私用码：退出码 1
     reg.write_text(reg.read_text(encoding="utf-8").replace("U+10C000", "U+10C005"), encoding="utf-8")
     assert main(["uchar", "--registry", str(reg), "check"]) == 1
+
+
+# ── 保留避让表与语料护栏（2026-12-05） ─────────────
+
+def test_committed_reserved_table_has_known_foreign_codes():
+    res = U.load_reserved()
+    for c in ("1007CA", "102FC6", "10ADA1", "10ADB6", "10F9FE", "10FDE4", "10FEAC", "10FFEE", "10FFFD"):
+        assert U.is_reserved(int(c, 16), res), c
+
+
+def test_next_code_skips_reserved_and_validate_accepts_gap():
+    res = [U.Reserved(0x100001, 0x100002, "x"), U.Reserved(0x10C002, 0x10C002, "x")]
+    rows: list[U.Row] = []
+    got = [_add(rows, "formal", ids=i, index=INDEX, reserved=res).pua
+           for i in ("⿰氵⿱艹木", "⿰木孚", "⿰木甲")]
+    assert got == ["U+100000", "U+100003", "U+100004"]
+    d = [_add(rows, ids=i, reserved=res).pua for i in ("⿰木乙", "⿰木丙", "⿰木丁")]
+    assert d == ["U+10C000", "U+10C001", "U+10C003"]
+    assert U.validate(rows, FOLD, res) == []
+    # 一旦保留的码已经发出去，或者多留了空，都要报
+    assert any("保留码位" in p for p in U.validate(rows, FOLD, [U.Reserved(0x100003, 0x100003, "x")]))
+    rows2 = [r for r in rows if r.pua != "U+100003"]
+    assert any("不连续" in p for p in U.validate(rows2, FOLD, res))
+
+
+def test_corpus_guard_refuses_code_already_in_texts(tmp_path):
+    (tmp_path / "a.md").write_text("甲" + chr(0x10C000) * 3 + "乙" + chr(0xE001), encoding="utf-8")
+    (tmp_path / "b.bin").write_bytes(b"\xff\xfe")
+    used = U.scan_corpus([tmp_path])
+    assert used == {"U+10C000": 3}
+    rows: list[U.Row] = []
+    with pytest.raises(U.UsedInCorpus):
+        _add(rows, reserved=[], used=used)
+    assert rows == []
+    U.reserve("U+10C000", source="wiki", path=tmp_path / "r.tsv")
+    res = U.load_reserved(tmp_path / "r.tsv")
+    assert _add(rows, reserved=res, used=used).pua == "U+10C001"
+
+
+def test_cli_add_requires_corpus_and_reserve_scan(tmp_path, capsys):
+    reg = tmp_path / "u.tsv"
+    reg.write_text("\t".join(U.COLS) + "\n", encoding="utf-8")
+    args = ["uchar", "--registry", str(reg), "add", "--zone", "draft", "--ids", "?", "--note", "x",
+            "--first-seen", "sk:j1:1", "--exemplar", SHA, "--by", "t", "--at", "2026-12-05"]
+    assert main(args) == 2                                   # 没给 --corpus 不发
+    corpus = tmp_path / "c"
+    corpus.mkdir()
+    (corpus / "t.txt").write_text(chr(0x10C000), encoding="utf-8")
+    assert main(args + ["--corpus", str(corpus)]) == 3       # 语料里已有，拒发
+    assert U.load(reg) == []
+    assert main(["uchar", "scan-corpus", str(corpus)]) == 1  # 没登记保留的，列出
