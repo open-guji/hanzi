@@ -229,3 +229,16 @@ def test_cli_add_requires_corpus_and_reserve_scan(tmp_path, capsys):
     assert main(args + ["--corpus", str(corpus)]) == 3       # 语料里已有，拒发
     assert U.load(reg) == []
     assert main(["uchar", "scan-corpus", str(corpus)]) == 1  # 没登记保留的，列出
+
+
+def test_cli_scan_corpus_reserve(tmp_path, monkeypatch):
+    reg = tmp_path / "u.tsv"
+    reg.write_text("\t".join(U.COLS) + "\n", encoding="utf-8")
+    res = tmp_path / "reserved.tsv"
+    monkeypatch.setattr(U, "load_reserved", lambda p=None, _o=U.load_reserved: _o(res))
+    monkeypatch.setattr(U, "reserve", lambda *a, _o=U.reserve, **k: _o(*a, path=res, **k))
+    corpus = tmp_path / "c"
+    corpus.mkdir()
+    (corpus / "t.txt").write_text(chr(0x100005) + chr(0x10C000) * 2, encoding="utf-8")
+    assert main(["uchar", "--registry", str(reg), "scan-corpus", str(corpus), "--reserve", "quanzike"]) == 0
+    assert [(r.start, r.source) for r in U.load_reserved(res)] == [(0x100005, "quanzike"), (0x10C000, "quanzike")]
