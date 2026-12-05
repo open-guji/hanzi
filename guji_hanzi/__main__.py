@@ -6,6 +6,8 @@
     python -m guji_hanzi uchar find <IDS>                 # 查重：已收字、登记册里同形的
     python -m guji_hanzi uchar add --zone draft --ids ⿰木孚 --first-seen 书:章:格 --exemplar <sha256> --by 某人
     python -m guji_hanzi uchar promote U+10C000 --by 某人  # 草稿转正
+    python -m guji_hanzi uchar reserve U+1007CA --source daizhige   # 登记保留码位（避让表 config/uchar/reserved.tsv）
+    python -m guji_hanzi uchar scan-corpus <目录>…        # 语料里两区内的码，没登记保留的列出来
     python -m guji_hanzi uchar scan <文本文件>…            # 文本里的私用码逐个归类
     python -m guji_hanzi uchar rewrite <文本文件>…         # 把已转正、已取代、已合并的码换成去向（原地改）
 
@@ -60,9 +62,25 @@ def _uchar(args) -> int:
                     f.write_text(new, encoding="utf-8", newline="")
                 print(json.dumps({"file": str(f), "rewritten": n}, ensure_ascii=False))
         return int(rc)
+    if act == "reserve":
+        r = U.reserve(args.code_from, args.code_to, source=args.source, note=args.note)
+        print(f"保留 {U.code(r.start)}–{U.code(r.end)}\t{r.source}")
+        return 0
+    if act == "scan-corpus":
+        used = U.scan_corpus(args.paths)
+        res = U.load_reserved()
+        new = {k: n for k, n in used.items() if not U.is_reserved(int(k[2:], 16), res)}
+        print(json.dumps({"in_zones": used, "not_reserved": new}, ensure_ascii=False))
+        return int(bool(new))
     # 下面三个要查已收字：要部件包（第一次用时按 sha 取）和部件折叠表
     from .db import HanziDB
     fold = U.load_fold()
+    used = None
+    if act in ("add", "promote"):
+        if not args.corpus:
+            print("发码前必须扫语料：用 --corpus <目录或文件> 指到各书文本和各整理本（可多个）", file=sys.stderr)
+            return 2
+        used = U.scan_corpus(args.corpus)
     need_index = act != "add" or args.zone == "formal" or args.check_unicode
     index = U.unicode_index(HanziDB.open(parts=True), fold) if need_index else None
     try:
@@ -74,10 +92,13 @@ def _uchar(args) -> int:
         if act == "add":
             row = U.add(rows, args.zone, ids=args.ids, first_seen=args.first_seen, exemplar=args.exemplar,
                         by=args.by, near=args.near, xref=args.xref, glyph=args.glyph, note=args.note,
-                        at=args.at, index=index, fold=fold)
+                        at=args.at, index=index, fold=fold, used=used)
         else:
             row = U.promote(rows, args.pua, by=args.by, index=index, at=args.at, ids=args.ids, near=args.near,
-                            glyph=args.glyph, note=args.note, fold=fold)
+                            glyph=args.glyph, note=args.note, fold=fold, used=used)
+    except U.UsedInCorpus as e:
+        print(f"护栏拒发：{e}", file=sys.stderr)
+        return 3
     except U.Duplicate as e:
         print(f"查重命中，没有发码：{e}", file=sys.stderr)
         return 2
@@ -112,6 +133,8 @@ def main(argv: list[str] | None = None) -> int:
     pm = us.add_parser("promote")
     pm.add_argument("pua", help="要转正的草稿码，U+10Cxxx")
     for x in (a, pm):
+        x.add_argument("--corpus", type=Path, action="append", default=[],
+                       help="发码护栏：要扫的语料（书文本、各整理本的目录或文件，可多次给）；新码已在其中出现就拒发")
         x.add_argument("--by", required=True, help="登记人")
         x.add_argument("--near", default="", help="最近字")
         x.add_argument("--glyph", default="", choices=["", "auto", "hand", "none"])
@@ -119,6 +142,13 @@ def main(argv: list[str] | None = None) -> int:
         x.add_argument("--at", default="", help="登记日期（缺省洛杉矶时间今天）")
     a.add_argument("--xref", default="", help="别家的编号 来源:编号，多个用分号隔开")
     pm.add_argument("--ids", default="", help="转正时改用的 IDS（草稿行写 ? 的必须给）")
+    rv = us.add_parser("reserve", help="登记保留码位（外来码占着的），发码器会跳过")
+    rv.add_argument("code_from", help="U+XXXX")
+    rv.add_argument("code_to", nargs="?", default="", help="区间终点 U+XXXX（缺省只一个码）")
+    rv.add_argument("--source", required=True, help="谁占着：daizhige、quanzike、wiki …")
+    rv.add_argument("--note", default="")
+    sc = us.add_parser("scan-corpus", help="扫语料里落在两区内的码；有没登记保留的就退出码 1")
+    sc.add_argument("paths", nargs="+", type=Path)
     for name in ("scan", "rewrite"):
         us.add_parser(name).add_argument("files", nargs="+", type=Path)
     args = ap.parse_args(argv)
