@@ -70,6 +70,15 @@ def _uchar(args) -> int:
         used = U.scan_corpus(args.paths)
         res = U.load_reserved()
         new = {k: n for k, n in used.items() if not U.is_reserved(int(k[2:], 16), res)}
+        if args.reserve:
+            # 登记册还没发码时，语料里两区内的码一定都是外来码；已发码的不能这样登
+            issued = {r.pua for r in U.load(args.registry)}
+            for k in new:
+                if k in issued:
+                    print(f"{k} 是我们发过的码，不登记保留", file=sys.stderr)
+                    continue
+                U.reserve(k, source=args.reserve, note=f"语料里已出现 {new[k]} 次（scan-corpus --reserve {U.today()}）")
+            new = {k: n for k, n in new.items() if k in issued}
         print(json.dumps({"in_zones": used, "not_reserved": new}, ensure_ascii=False))
         return int(bool(new))
     # 下面三个要查已收字：要部件包（第一次用时按 sha 取）和部件折叠表
@@ -149,6 +158,8 @@ def main(argv: list[str] | None = None) -> int:
     rv.add_argument("--note", default="")
     sc = us.add_parser("scan-corpus", help="扫语料里落在两区内的码；有没登记保留的就退出码 1")
     sc.add_argument("paths", nargs="+", type=Path)
+    sc.add_argument("--reserve", default="", metavar="SOURCE",
+                    help="把没登记的码全部登记为保留，source 写这个（如 quanzike、corpus）；发过的码除外")
     for name in ("scan", "rewrite"):
         us.add_parser(name).add_argument("files", nargs="+", type=Path)
     args = ap.parse_args(argv)
