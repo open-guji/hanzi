@@ -106,11 +106,17 @@ def fetch_raw(manifest: dict, src_dir: Path, fetch=None) -> list[str]:
     return got
 
 
+def _zi_chars(items, old_key: str) -> list[str]:
+    """字表一栏（diff／simp／tongjia）→ 字列表。2026-12-06 版条目是 `{unicode, ch}`，
+    11-29 版是 `{diff_id, diff_ch}`／`{simp_id, simp_ch}`；两种都认，同一栏里以新键为先。"""
+    return [x.get("ch") or x.get(old_key) for x in items or () if x.get("ch") or x.get(old_key)]
+
+
 def zibiao_condense(jsonl_dir: Path, dest: Path) -> dict:
     """整理团队给的字表 jsonl（`dict_*.jsonl`，一字一行）→ 一个压缩过、排好序的 `zibiao.jsonl`。
 
-    只留构建要用的：有异体 `diff`／简体 `simp` 的字头，和全部私用区字（带 IDS，未收字的形靠它认）。
-    每行 `{"ch","u","diff":[字…],"simp":[字…]}`，私用区行另有 `ids`。同一输入逐字节同一输出。"""
+    只留构建要用的：有异体 `diff`／简体 `simp`／通假 `tong` 的字头，和全部私用区字（带 IDS，未收字的形靠它认）。
+    每行 `{"ch","u","diff":[字…],"simp":[字…],"tong":[字…]}`，私用区行另有 `ids`。同一输入逐字节同一输出。"""
     out: list[dict] = []
     seen = 0
     for f in sorted(Path(jsonl_dir).glob("dict_*.jsonl")):
@@ -120,10 +126,11 @@ def zibiao_condense(jsonl_dir: Path, dest: Path) -> dict:
             d = json.loads(line)
             seen += 1
             ch = d.get("ch", "")
-            diff = [x["diff_ch"] for x in d.get("diff") or () if x.get("diff_ch")]
-            simp = [x["simp_ch"] for x in d.get("simp") or () if x.get("simp_ch")]
+            diff = _zi_chars(d.get("diff"), "diff_ch")
+            simp = _zi_chars(d.get("simp"), "simp_ch")
+            tong = _zi_chars(d.get("tongjia"), "tongjia_ch")
             pua = len(ch) == 1 and I.is_pua(ch)
-            if not (diff or simp or pua):
+            if not (diff or simp or tong or pua):
                 continue
             row = {"ch": ch, "u": d.get("unicode", "")}
             if pua:
@@ -132,6 +139,8 @@ def zibiao_condense(jsonl_dir: Path, dest: Path) -> dict:
                 row["diff"] = diff
             if simp:
                 row["simp"] = simp
+            if tong:
+                row["tong"] = tong
             out.append(row)
     out.sort(key=lambda r: (r["u"], r["ch"]))
     dest.parent.mkdir(parents=True, exist_ok=True)

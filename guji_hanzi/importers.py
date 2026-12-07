@@ -191,6 +191,8 @@ def zibiao_rows(docs: list[dict]) -> tuple[list[Edge], list[tuple], dict]:
 
     - `diff`：字头的异体，记 (字头, 异体, variant, 有向, local:zibiao)；
     - `simp`：字头的简体，记 (字头, 简体, simp, 有向, local:zibiao)；
+    - `tong`：字头的通假字，记 (字头, 通假字, borrow, 无向, local:zibiao)。字表没说谁本字谁借字，所以不分方向；
+      `borrow` 不在族读取缺省走的关系里，永不当异体；
     - 任一端是私用区（未收字）的对**不进边表**：进 `forms`，key＝私用区那个字的 IDS，regular＝另一端编码字，
       ref＝私用区码位。两端都是私用区的暂不收（stats `both_pua`）。
     只收单个编码汉字之间的边（同 `schema.is_legacy_cjk` 口径）。"""
@@ -202,13 +204,15 @@ def zibiao_rows(docs: list[dict]) -> tuple[list[Edge], list[tuple], dict]:
         a = d.get("ch", "")
         if len(a) != 1:
             continue
-        for field, rel in (("diff", S.VARIANT), ("simp", S.SIMP)):
+        for field, rel in (("diff", S.VARIANT), ("simp", S.SIMP), ("tong", S.BORROW)):
             for b in d.get(field) or ():
                 if len(b) != 1 or a == b:
                     st[f"{field}_skip"] += 1
                     continue
                 pa, pb = is_pua(a), is_pua(b)
-                if pa and pb:
+                if (pa or pb) and rel == S.BORROW:
+                    st[f"{field}_pua_skip"] += 1      # 通假是词的关系，不是字形：未收字的形不靠它认
+                elif pa and pb:
                     st[f"{field}_both_pua"] += 1
                 elif pa or pb:
                     pua, reg = (a, b) if pa else (b, a)
@@ -219,7 +223,7 @@ def zibiao_rows(docs: list[dict]) -> tuple[list[Edge], list[tuple], dict]:
                     forms.append((key, reg, ZIBIAO_TAG, f"U+{ord(pua):04X}"))
                     st[f"{field}_forms"] += 1
                 elif S.is_legacy_cjk(a) and S.is_legacy_cjk(b):
-                    rows.append((a, b, rel, 1, ZIBIAO_TAG, "", "", ""))
+                    rows.append((a, b, rel, 0 if rel == S.BORROW else 1, ZIBIAO_TAG, "", "", ""))
                     st[f"{field}_edges"] += 1
                 else:
                     st[f"{field}_not_cjk"] += 1
