@@ -122,3 +122,43 @@ def test_diff_does_not_count_zibiao_as_human(tmp_path):
     d = diff_versions(m1["version"], m2["version"], repo=repo, fetch=FakeR2(tmp_path / "r2"))
     assert d["human"] == {"added": [], "removed": []}
     assert d["edges"]["by_src_rel"]["local:zibiao|variant"]["added"] == 1
+
+
+def test_condense_reads_both_key_styles_and_tongjia(tmp_path):
+    """2026-12-06 版字表：条目是 {unicode, ch}，另有 tongjia；11-29 版是 {diff_id, diff_ch}。两种都认。"""
+    d = tmp_path / "j"
+    d.mkdir()
+    rows = [{"unicode": "U+6BBA", "ch": "殺", "diff": [{"unicode": "U+715E", "ch": "煞"}],
+             "simp": [{"unicode": "U+6740", "ch": "杀"}], "tongjia": [{"unicode": "U+7594", "ch": "疔"}]},
+            {"unicode": "U+4E01", "ch": "丁", "diff": [{"diff_id": "U+201A4", "diff_ch": "𠆤"}]},
+            {"unicode": "U+3D000", "ch": "\U0003d000", "class": ["Small Seal"]}]       # 小篆：无异体无简体，丢
+    (d / "dict_0001.jsonl").write_text("\n".join(json.dumps(r, ensure_ascii=False) for r in rows) + "\n",
+                                       encoding="utf-8")
+    zibiao_condense(d, tmp_path / "a.jsonl")
+    out = [json.loads(x) for x in (tmp_path / "a.jsonl").read_text(encoding="utf-8").splitlines()]
+    assert out == [{"ch": "丁", "u": "U+4E01", "diff": ["𠆤"]},
+                   {"ch": "殺", "u": "U+6BBA", "diff": ["煞"], "simp": ["杀"], "tong": ["疔"]}]
+
+
+def test_tongjia_becomes_undirected_borrow_edges_never_a_family_link():
+    edges, forms, st = I.zibiao_rows([
+        {"ch": "上", "tong": ["尚", "常", PUA1]}, {"ch": "尚", "tong": ["上"]},
+        {"ch": PUA1, "ids": ["⿰糹𤣥"], "tong": ["上"]}])
+    assert sorted(edges) == sorted([("上", "尚", "borrow", 0, "local:zibiao", "", "", ""),
+                                    ("上", "常", "borrow", 0, "local:zibiao", "", "", ""),
+                                    ("尚", "上", "borrow", 0, "local:zibiao", "", "", "")])
+    assert not forms and st["tong_pua_skip"] == 2
+    assert S.BORROW not in S.FAMILY_RELS
+
+
+def test_tongjia_goes_through_build_and_stays_out_of_family(tmp_path):
+    src, cfg = _make_src(tmp_path), _make_cfg(tmp_path)
+    (src / ZIBIAO_FILE).write_text(json.dumps({"ch": "说", "u": "U+8BF4", "diff": ["說"], "tong": ["悦"]},
+                                              ensure_ascii=False) + "\n", encoding="utf-8")
+    m = build(src, cfg, tmp_path / "out")
+    assert m["edges_by_src_rel"]["local:zibiao|borrow"] == 1
+    publish(tmp_path / "out", cfg.parent, blob_dir=FakeR2(tmp_path / "r2").root)
+    db = HanziDB.open(repo=cfg.parent, root=tmp_path / "data", fetch=FakeR2(tmp_path / "r2"))
+    fam = db.family("说")
+    assert "說" in fam and "悦" not in fam
+    assert any(e.rel == "borrow" for e in db.edges("说", "悦"))
