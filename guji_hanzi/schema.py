@@ -19,6 +19,9 @@ TABLES: dict[str, tuple[str, ...]] = {
     "ids": ("ch", "src", "seq", "regions"),
     "comps": ("ch", "part", "depth", "folded"),
     "near": ("a", "b", "src", "kind", "score", "detail", "ln"),
+    # 字的编号与编码（清单格式 4 起）：一个字一个值一行。kind＝`irg:G`…`irg:UK`（IRG 各地源编号，
+    # val 如 `GKX-0142.38`）、`wubi`、`cangjie`（val 是码）；src 是出处（`unihan:irg`、`local:zibiao`）。
+    "charsrc": ("ch", "kind", "val", "src"),
 }
 
 #: 整数列（tsv 里是十进制文本，sqlite 里是 INTEGER）。
@@ -29,8 +32,10 @@ REAL_COLS = {"score"}
 #: 包 → 表。两个包各灌一个 sqlite（`core.sqlite`、`parts.sqlite`），查询时把部件库 ATTACH 上。
 PACKS: dict[str, tuple[str, ...]] = {
     "core": ("sources", "edges", "forms", "near"),
-    "parts": ("chars", "ids", "comps"),
+    "parts": ("chars", "ids", "comps", "charsrc"),
 }
+#: 清单格式 4 起才有的表；按旧格式重建旧版时不出（见 `build.build(builder=…)`）。
+SINCE_BUILDER = {"charsrc": 4}
 
 INDEXES: dict[str, tuple[str, ...]] = {
     "edges": ("CREATE INDEX edges_a ON edges(a)", "CREATE INDEX edges_b ON edges(b)"),
@@ -39,6 +44,7 @@ INDEXES: dict[str, tuple[str, ...]] = {
     "chars": ("CREATE UNIQUE INDEX chars_ch ON chars(ch)",),
     "ids": ("CREATE INDEX ids_ch ON ids(ch)", "CREATE INDEX ids_seq ON ids(seq)"),
     "comps": ("CREATE INDEX comps_part ON comps(part, ch)", "CREATE INDEX comps_ch ON comps(ch)"),
+    "charsrc": ("CREATE INDEX charsrc_ch ON charsrc(ch)", "CREATE INDEX charsrc_val ON charsrc(kind, val)"),
 }
 
 #: 形近对不进包：本机灌库时直接读这两张已在 git 里的表（清单里记 sha，对不上就去 R2 取那一版）。
@@ -114,6 +120,8 @@ SOURCES: dict[str, dict[str, str]] = {
                                 "license": "Unicode License v3", "tier": "open"},
     "unihan": {"name": "Unihan 码位属性", "url": UNIHAN_URL,
                "license": "Unicode License v3", "tier": "open"},
+    "unihan:irg": {"name": "Unihan kIRG_*Source（IRG 各地源编号）", "url": UNIHAN_URL,
+                   "license": "Unicode License v3", "tier": "open"},
     "twedu": {"name": "cjkvi-variants twedu（台湾教育部異體字字典）",
               "url": CJKVI_BASE + "twedu-variants.txt", "license": "无 LICENSE（版权声明）",
               "tier": "unclear"},

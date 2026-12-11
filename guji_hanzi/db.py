@@ -287,7 +287,32 @@ class HanziDB:
         d["ids"] = self.ids(c)
         d["forms"] = [dict(zip(S.TABLES["forms"], r))
                       for r in self.con.execute("SELECT * FROM forms WHERE regular=?", (c,))]
+        d["codes"] = self.codes(c)
         return d
+
+    def codes(self, c: str) -> dict[str, list[str]]:
+        """IRG 各地源编号与输入码：`{"irg:G": ["GKX-0142.38", …], "wubi": [...], "cangjie": [...]}`。
+        清单格式 4 以前的版本没有这张表，返回空。"""
+        self._parts()
+        try:
+            rows = self.con.execute("SELECT kind, val FROM parts.charsrc WHERE ch=? ORDER BY kind, val",
+                                    (c,)).fetchall()
+        except sqlite3.OperationalError:
+            return {}
+        out: dict[str, list[str]] = {}
+        for k, v in rows:
+            out.setdefault(k, []).append(v)
+        return out
+
+    def by_code(self, kind: str, prefix: str, limit: int = 200) -> list[str]:
+        """按输入码前缀找字（`by_code("wubi", "agm")`）。"""
+        self._parts()
+        try:
+            rows = self.con.execute("SELECT DISTINCT ch FROM parts.charsrc WHERE kind=? AND val>=? AND val<? "
+                                    "ORDER BY val, ch LIMIT ?", (kind, prefix, prefix + "\uffff", limit))
+        except sqlite3.OperationalError:
+            return []
+        return [r[0] for r in rows]
 
     # ── 合成候选池 ───────────────────────────────────
 

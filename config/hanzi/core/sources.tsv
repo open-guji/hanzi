@@ -11,6 +11,7 @@ near:ids-v1	本项目 IDS 形近对表 v1	config/ids/ids_confusable_pairs_v1.tsv
 near:v1	本项目形近对表 v1（IDS＋字体模板余弦）	config/ids/confusable_pairs_v1.tsv	自有	own	
 twedu	cjkvi-variants twedu（台湾教育部異體字字典）	https://raw.githubusercontent.com/cjkvi/cjkvi-variants/master/twedu-variants.txt	无 LICENSE（版权声明）	unclear	
 unihan	Unihan 码位属性	https://www.unicode.org/Public/UCD/latest/ucd/Unihan.zip	Unicode License v3	open	
+unihan:irg	Unihan kIRG_*Source（IRG 各地源编号）	https://www.unicode.org/Public/UCD/latest/ucd/Unihan.zip	Unicode License v3	open	
 unihan:kSemanticVariant	Unihan kSemanticVariant	https://www.unicode.org/Public/UCD/latest/ucd/Unihan.zip	Unicode License v3	open	
 unihan:kSimplifiedVariant	Unihan kSimplifiedVariant	https://www.unicode.org/Public/UCD/latest/ucd/Unihan.zip	Unicode License v3	open	
 unihan:kSpecializedSemanticVariant	Unihan kSpecializedSemanticVariant	https://www.unicode.org/Public/UCD/latest/ucd/Unihan.zip	Unicode License v3	open	

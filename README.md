@@ -2,11 +2,11 @@
 
 字与字之间的关系（异体、简繁、通假、形近、人审定「不是同一个字」）、IDS 与部件、Unicode 未收的字形，离线可查、按版本钉住。古籍识别管线（open-guji-cv）、整理工具（guji-manager）、网站都读它。
 
-2026-11-30 从 open-guji-cv 拆出（Sheldon 定：关系库单独成仓）。**先私有**：库里有几家来源的许可不清楚（见 `config/hanzi/core/sources.tsv` 的 `tier` 列），等对外打包的来源过滤做好再定公开哪一部分。
+2026-11-30 从 open-guji-cv 拆出（Sheldon 定：关系库单独成仓）。**先私有**：库里有几家来源的许可不清楚（见 `config/hanzi/core/sources.tsv` 的 `tier` 列），等对外打包的来源过滤做好再定公开哪一部分。字典网站上线时库里的关系全部公开、逐条标出处（Sheldon 2026-12-11 定）；仓本身仍私有。
 
 ## 现在是哪一版
 
-当前版 `hanzi-6793f7864c8f`（清单 `config/hanzi/manifest.json`）：关系边 186,978 条、未收形 37,826 条、来源 21 个；部件包（字属性、IDS、直接部件）按 sha 放在对象存储，第一次用到部件检索时才取。
+当前版 `hanzi-a4c161410e24`（2026.12.3，清单 `config/hanzi/manifest.json`）：关系边 228,776 条、未收形 37,960 条、来源 23 个；部件包（字属性、IDS、直接部件、各地源编号与输入码 charsrc）按 sha 放在对象存储，第一次用到部件检索时才取。
 
 ## 目录
 
@@ -23,6 +23,7 @@
 | `config/uchar/uchar.tsv` | 未收字登记册：一行一个私用区码位 |
 | `config/uchar/reserved.tsv` | 保留避让表：别家占着的码位，发码器跳过（`uchar reserve` 追加）；发码还要 `--corpus` 扫语料，新码已在文本里出现就拒发 |
 | `config/variants/variants.json` | 管线第三步现役的异体表，留作导出核对的对照 |
+| `guji_hanzi/site.py` | 字典网站的静态分片导出（按内容命名，`python -m guji_hanzi site <目录>`），见 `doc/字典网站-数据存放-2026-12-11.md` |
 | `scripts/build_hanzi_db.py` | 构建、发布、核对可复现、列出待进库的边、上传 |
 | `doc/改动层与版本.md` | 人定小表逐表的格式与出处写法、版本与发布的规矩 |
 | `doc/` | 总设计、需求起点、第一期验收 |
@@ -35,6 +36,7 @@ db = HanziDB.open()          # 按清单把核心包灌成本机 sqlite（同版
 db.family("歷")              # {成员: [边…]}，以查询字为中心的星形，剔掉人审定的负边
 db.near("己")                # 形近字
 db.components("歷")          # 部件（第一次用时按 sha 取部件包）
+db.codes("歷")               # IRG 各地源编号、五笔、仓颉（清单格式 4 起的版本才有）
 HanziDB.open(version="hanzi-f40f1f5dcdf5")   # 打开旧版
 ```
 

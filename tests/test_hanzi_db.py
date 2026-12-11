@@ -14,7 +14,7 @@ import pytest
 
 from guji_hanzi import HanziDB
 from guji_hanzi import schema as S
-from guji_hanzi.build import build, fetch_raw, frozen_inputs, pending_edges, publish
+from guji_hanzi.build import BUILDER_VERSION, build, fetch_raw, frozen_inputs, pending_edges, publish
 from guji_hanzi.ids import leaves, split_alternatives
 
 
@@ -239,8 +239,9 @@ def test_verify_rebuilds_from_pinned_inputs(tmp_path):
 
 def test_manifest_v3_records_inputs_release_prev_and_v2_layout_still_builds(tmp_path):
     src, cfg = _make_src(tmp_path), _make_cfg(tmp_path)
-    m3 = build(src, cfg, tmp_path / "o3", release="2026.12.1", prev="hanzi-aaaaaaaaaaaa")
+    m3 = build(src, cfg, tmp_path / "o3", release="2026.12.1", prev="hanzi-aaaaaaaaaaaa", builder=3)
     assert (m3["builder"], m3["release"], m3["prev"]) == (3, "2026.12.1", "hanzi-aaaaaaaaaaaa")
+    assert BUILDER_VERSION >= 3
     want = hashlib.sha256((cfg / "variants" / "never_group.json").read_bytes()).hexdigest()
     assert m3["inputs"]["variants/never_group.json"] == {"sha256": want}
     m2 = build(src, cfg, tmp_path / "o2", builder=2)

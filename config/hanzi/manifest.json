@@ -1,6 +1,6 @@
 {
- "builder": 3,
- "content_sha": "161714aa0175",
+ "builder": 4,
+ "content_sha": "a4c161410e24",
  "edges_by_src_rel": {
   "charcomp:rt|related": 46211,
   "charcomp:rt|variant": 12179,
@@ -82,10 +82,10 @@
    "table": "forms"
   },
   "core/sources.tsv": {
-   "bytes": 3313,
+   "bytes": 3451,
    "pack": "core",
-   "rows": 22,
-   "sha256": "f64fae449b296534c1e4cbcb592b6756c9e28b75ae28f48ba26dd39a65f2928a",
+   "rows": 23,
+   "sha256": "3638d26f0bea31f80d945266ad56735a9e412de26b4fc08b4561cf0c1ae40b38",
    "table": "sources"
   },
   "near:ids-v1": {
@@ -111,6 +111,13 @@
    "sha256": "99e85e62d81d4c4cd04ec7e6670e707847506bc37017164fe5473d516a973174",
    "table": "chars"
   },
+  "parts/charsrc.tsv": {
+   "bytes": 14973229,
+   "pack": "parts",
+   "rows": 495320,
+   "sha256": "0250e40e75801635c654fbe94cd1c552d445b7eacdc1f3629b3012b28729d900",
+   "table": "charsrc"
+  },
   "parts/comps.tsv": {
    "bytes": 3686035,
    "pack": "parts",
@@ -134,7 +141,7 @@
    "sha256": "75e0610faff791c8ef20022c6232d3d8f35da71a6f4fb2cefe3365cd9b384fd2"
   }
  },
- "prev": "hanzi-80b2bd4ff00f",
+ "prev": "hanzi-161714aa0175",
  "raw": {
   "charcomp-dt.jsonl": {
    "bytes": 3223919,
@@ -200,12 +207,16 @@
    "bytes": 11012520,
    "sha256": "1b57843cd331f4473ed31585244605c97d99d8db60387dfa82cfb38c63ef17af"
   },
+  "zibiao-codes.tsv": {
+   "bytes": 3724534,
+   "sha256": "4cfda5a160db441e8ddf0e1556a0e44bfc3ee1e9b19dbbfab4b7907e87a5f276"
+  },
   "zibiao.jsonl": {
    "bytes": 856747,
    "sha256": "a4fbf10aedd26ba8b66be4652a0f375717fa1c60ef3cd6da182742290a380958"
   }
  },
- "release": "2026.12.2",
+ "release": "2026.12.3",
  "stats": {
   "charcomp:rt": {
    "edges": 58887,
@@ -270,6 +281,20 @@
    "line_meta": 4,
    "self_loop": 4
   },
+  "unihan:irg": {
+   "G": 70262,
+   "H": 17655,
+   "J": 52560,
+   "K": 21359,
+   "KP": 23976,
+   "M": 344,
+   "S": 3715,
+   "T": 59734,
+   "U": 1164,
+   "UK": 3409,
+   "V": 14276,
+   "rows": 268454
+  },
   "unihan_chars": {
    "by_block": {
     "A": 6592,
@@ -307,8 +332,13 @@
    "forms": 77728,
    "links": 107028,
    "queried": 1870
+  },
+  "zibiao-codes": {
+   "cangjie": 120369,
+   "rows": 226866,
+   "wubi": 106497
   }
  },
  "unihan_version": "18.0.0",
- "version": "hanzi-161714aa0175"
+ "version": "hanzi-a4c161410e24"
 }
