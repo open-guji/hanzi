@@ -10,6 +10,7 @@
     python -m guji_hanzi uchar scan-corpus <目录>…        # 语料里两区内的码，没登记保留的列出来
     python -m guji_hanzi uchar scan <文本文件>…            # 文本里的私用码逐个归类
     python -m guji_hanzi uchar rewrite <文本文件>…         # 把已转正、已取代、已合并的码换成去向（原地改）
+    python -m guji_hanzi site <输出目录> [--version V] [--old 上次导出目录]   # 字典网站静态分片
 
 
 版本写清单里的版本号（`hanzi-6793f7864c8f`），`current` 指当前版，`pending` 指「当前版＋仓里小表现在的样子」。
@@ -162,7 +163,24 @@ def main(argv: list[str] | None = None) -> int:
                     help="把没登记的码全部登记为保留，source 写这个（如 quanzike、corpus）；发过的码除外")
     for name in ("scan", "rewrite"):
         us.add_parser(name).add_argument("files", nargs="+", type=Path)
+    st = sub.add_parser("site", help="导出字典网站的静态分片（按内容命名，见 guji_hanzi/site.py）")
+    st.add_argument("out", type=Path)
+    st.add_argument("--version", default="", help="库版本，缺省当前版")
+    st.add_argument("--old", type=Path, default=None, help="上次导出的目录：列出这次要上传的文件")
     args = ap.parse_args(argv)
+    if args.cmd == "site":
+        from . import site
+        from .db import HanziDB
+        db = HanziDB.open(version=args.version or None, parts=True)
+        m = read_manifest(args.version or None)
+        res = site.export(db, args.out, release=m.get("release", ""))
+        print(f"{res['version']}：{res['chars']} 字、{res['files_n']} 个文件、{res['bytes']:,} 字节 → {args.out}"
+              f"（入口 {res['index']}）", file=sys.stderr)
+        if args.old:
+            ch = site.changed_files(args.old, args.out)
+            print("\n".join(ch))
+            print(f"要上传 {len(ch)} 个文件", file=sys.stderr)
+        return 0
     if args.cmd == "uchar":
         if args.action == "add" and not args.glyph:
             args.glyph = "none"

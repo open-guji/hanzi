@@ -29,13 +29,16 @@ from .ids import leaves
 
 #: 清单格式的代号。3（2026-11-30）起清单多三段：`inputs`（构建读的小表各自的 sha）、`release`（发布号）、
 #: `prev`（上一版的版本号）。内容指纹只由 `files` 算，这三段不影响版本号。
-BUILDER_VERSION = 3
+#: 4（2026-12-11）起部件包多一张 `charsrc`（IRG 各地源编号、五笔、仓颉），给字典网站用。
+BUILDER_VERSION = 4
 #: 核心包与清单在仓里的位置。
 HANZI_CFG = Path("config") / "hanzi"
 #: 字统网派生族的原始资料文件（由 `zi_jsonl()` 从缓存目录汇总，不是上游下载的）。
 ZI_FILE = "zi-families.jsonl"
 #: 项目组字表（`local:zibiao`）的原始资料：由 `zibiao_condense()` 从整理团队给的 jsonl 压缩而来。
 ZIBIAO_FILE = "zibiao.jsonl"
+#: 项目组字表的输入码（五笔、仓颉）：由 `zibiao_codes()` 从同一份 jsonl 抽出，清单格式 4 起进 `charsrc`。
+ZIBIAO_CODES_FILE = "zibiao-codes.tsv"
 #: 构建读的本仓小表（相对 `config/`）。它们天天有人往里加行，不在清单的 `raw` 里；
 #: 发布时各留一份快照在 `config/hanzi/inputs/<版本>/`，以后才能逐字节重建那一版（见 `frozen_inputs`）。
 CFG_INPUTS = ("variants/local_edges.json", "variants/never_group.json")
@@ -149,6 +152,27 @@ def zibiao_condense(jsonl_dir: Path, dest: Path) -> dict:
     return {"rows_in": seen, "rows_out": len(out)}
 
 
+def zibiao_codes(jsonl_dir: Path, dest: Path) -> dict:
+    """字表 jsonl（`dict_*.jsonl`）→ `zibiao-codes.tsv`：每行 `字\t码表\t码`，码表是 wubi／cangjie，
+    按字、码表、码排序去重。同一输入逐字节同一输出。"""
+    rows: set[tuple[str, str, str]] = set()
+    for f in sorted(Path(jsonl_dir).glob("dict_*.jsonl")):
+        for line in f.read_text(encoding="utf-8").splitlines():
+            if not line.strip():
+                continue
+            d = json.loads(line)
+            ch = d.get("ch", "")
+            if len(ch) != 1:
+                continue
+            for kind in I.CODE_KINDS:
+                for code in (d.get("input_code") or {}).get(kind) or ():
+                    if isinstance(code, str) and code.strip() and "\t" not in code:
+                        rows.add((ch, kind, code.strip().lower()))
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    dest.write_text("".join(f"{a}\t{b}\t{c}\n" for a, b, c in sorted(rows)), encoding="utf-8")
+    return {"rows": len(rows), "chars": len({r[0] for r in rows})}
+
+
 def zi_jsonl(zi_dir: Path, dest: Path) -> int:
     """字统网缓存目录（`U+XXXX.json`）→ 一个排好序的 jsonl：q、一跳族、逐节点判断与连线（不留取的时间）。
 
@@ -222,8 +246,10 @@ def _comps(ids_rows: list[tuple], vt: dict[str, str]) -> list[tuple]:
     return out
 
 
-def collect(src: Path, cfg: Path) -> tuple[dict[str, list[tuple]], dict]:
-    """读原始资料与本仓表 → `{表: 行}`（形近对不在内，见 `schema.NEAR_FILES`）、统计。"""
+def collect(src: Path, cfg: Path, builder: int = BUILDER_VERSION) -> tuple[dict[str, list[tuple]], dict]:
+    """读原始资料与本仓表 → `{表: 行}`（形近对不在内，见 `schema.NEAR_FILES`）、统计。
+
+    `builder` 小于某表的 `schema.SINCE_BUILDER` 时不读那张表的资料、不记它的统计，旧版才能逐字节重建。"""
     tables: dict[str, list[tuple]] = {t: [] for t in S.TABLES if t != "near"}
     stats: dict = {}
     missing: list[str] = []
@@ -243,12 +269,22 @@ def collect(src: Path, cfg: Path) -> tuple[dict[str, list[tuple]], dict]:
         edges += rows
         stats["unihan_version"] = next((h.split("Version")[-1].strip() for h in t.splitlines()[:5]
                                         if "Unicode Version" in h), "")
-        used_src.update(k for k in S.SOURCES if k.startswith("unihan:"))
+        used_src.update(k for k in S.SOURCES if k.startswith("unihan:") and k != I.IRG_TAG)
     texts = [t for n in S.UNIHAN_PARTS[1:] if (t := text(f"unihan-{n}")) is not None]
     if texts:
         rows, stats["unihan_chars"] = I.unihan_chars(texts)
         tables["chars"] += rows
         used_src.add("unihan")
+    want_charsrc = builder >= S.SINCE_BUILDER["charsrc"]
+    if want_charsrc and (src / "unihan-Unihan_IRGSources.txt").exists():
+        rows, stats["unihan:irg"] = I.unihan_irg(
+            (src / "unihan-Unihan_IRGSources.txt").read_text(encoding="utf-8-sig"))
+        tables["charsrc"] += rows
+        used_src.add(I.IRG_TAG)
+    if want_charsrc and (src / ZIBIAO_CODES_FILE).exists():
+        rows, stats["zibiao-codes"] = I.zibiao_codes((src / ZIBIAO_CODES_FILE).read_text(encoding="utf-8"))
+        tables["charsrc"] += rows
+        used_src.add(I.ZIBIAO_TAG)
 
     for fname, tag in (("cjkvi-twedu-variants.txt", "twedu"), ("cjkvi-hydzd-variants.txt", "hydzd"),
                        ("cjkvi-hydzd-borrowed.txt", "hydzd-borrowed"),
@@ -307,6 +343,7 @@ def collect(src: Path, cfg: Path) -> tuple[dict[str, list[tuple]], dict]:
     tables["comps"] = _comps(tables["ids"], vt)
     tables["edges"] = _dedupe_edges(edges)
     tables["forms"] = _dedupe_forms(tables["forms"])
+    tables["charsrc"] = sorted(set(tables["charsrc"]))
     tables["sources"] = [(k, v["name"], v["url"], v["license"], v["tier"], v.get("note", ""))
                          for k, v in S.SOURCES.items() if k in used_src]
     stats["missing"] = missing
@@ -344,13 +381,13 @@ def build(src: Path, cfg: Path, out: Path, *, release: str = "", prev: str = "",
     清单 `files` 的键：包内文件是 `core/edges.tsv` 这种相对路径；形近对表的键是来源名（`near:v1`），
     `path` 指向仓里的那张表。每个文件都有 sha256——本机灌库、对外发布都按它认。"""
     src, cfg, out = Path(src), Path(cfg), Path(out)
-    tables, stats = collect(src, cfg)
+    tables, stats = collect(src, cfg, builder)
     if out.exists():
         shutil.rmtree(out)
     files: dict[str, dict] = {}
     for pack, names in S.PACKS.items():
         for t in names:
-            if t == "near":
+            if t == "near" or builder < S.SINCE_BUILDER.get(t, 0):
                 continue
             rel = f"{pack}/{t}.tsv"
             files[rel] = {"pack": pack, "table": t, **write_tsv(tables[t], S.TABLES[t], out / rel)}
@@ -364,7 +401,8 @@ def build(src: Path, cfg: Path, out: Path, *, release: str = "", prev: str = "",
             stats[tag] = {"pairs": n}
     sha = content_sha(files)
     raw = {p.name: {"sha256": sha256_file(p), "bytes": p.stat().st_size}
-           for p in sorted(src.iterdir()) if p.name in S.SRC_FILES or p.name in (ZI_FILE, ZIBIAO_FILE)} \
+           for p in sorted(src.iterdir()) if p.name in S.SRC_FILES or p.name in (ZI_FILE, ZIBIAO_FILE)
+           or (builder >= S.SINCE_BUILDER["charsrc"] and p.name == ZIBIAO_CODES_FILE)} \
         if src.exists() else {}
     manifest = {
         "version": f"hanzi-{sha}",

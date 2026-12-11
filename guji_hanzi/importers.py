@@ -113,6 +113,57 @@ def unihan_chars(texts: list[str]) -> tuple[list[tuple], dict]:
     return rows, {"chars": len(rows), "by_block": dict(Counter(r[2] for r in rows))}
 
 
+#: `kIRG_KPSource` → `KP`、`kIRG_UKSource` → `UK`：字段名里 `kIRG_` 与 `Source` 之间就是地区。
+IRG_TAG = "unihan:irg"
+
+
+def unihan_irg(text: str) -> tuple[list[tuple], dict]:
+    """`Unihan_IRGSources.txt` → charsrc 行 `(字, irg:<地区>, 源编号, unihan:irg)`。
+
+    只收统一汉字（同 `unihan_chars`，兼容区折掉）。源编号原样留（`GKX-0142.38`、`T6-466D`），
+    前缀（`GKX`、`T6`）是哪部字书、哪个字面，给人看时按前缀查名字。"""
+    rows: list[tuple] = []
+    st = Counter()
+    for line in text.splitlines():
+        if not line or line.startswith("#"):
+            continue
+        parts = line.split("\t", 2)
+        if len(parts) < 3 or not parts[0].startswith("U+"):
+            continue
+        f = parts[1]
+        if not (f.startswith("kIRG_") and f.endswith("Source")):
+            continue
+        ch = chr(int(parts[0][2:], 16))
+        if unicodedata.normalize("NFC", ch) != ch:
+            continue
+        region = f[len("kIRG_"):-len("Source")]
+        for v in parts[2].split():
+            rows.append((ch, f"irg:{region}", v, IRG_TAG))
+            st[region] += 1
+    st_out = dict(sorted(st.items()))
+    st_out["rows"] = len(rows)
+    return rows, st_out
+
+
+#: 字表输入码（`zibiao-codes.tsv`，由 `build.zibiao_codes` 从字表 jsonl 抽出）：`字\t码表\t码`，码表只认这两种。
+CODE_KINDS = ("wubi", "cangjie")
+
+
+def zibiao_codes(text: str) -> tuple[list[tuple], dict]:
+    """`zibiao-codes.tsv` → charsrc 行 `(字, wubi|cangjie, 码, local:zibiao)`。码统一小写，空码、别的码表丢。"""
+    rows: list[tuple] = []
+    st = Counter()
+    for line in text.splitlines():
+        p = line.split("\t")
+        if len(p) != 3 or p[1] not in CODE_KINDS or not p[2].strip() or len(p[0]) != 1:
+            st["bad"] += 1
+            continue
+        rows.append((p[0], p[1], p[2].strip().lower(), ZIBIAO_TAG))
+        st[p[1]] += 1
+    st["rows"] = len(rows)
+    return rows, dict(sorted(st.items()))
+
+
 # ── cjkvi-variants ───────────────────────────────────────
 
 #: cjkvi 关系标签 → (rel, directed)。没列的按 variant 有向。

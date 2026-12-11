@@ -35,6 +35,7 @@ from guji_hanzi.build import (  # noqa: E402
     CFG_INPUTS,
     HANZI_CFG,
     ZI_FILE,
+    ZIBIAO_CODES_FILE,
     ZIBIAO_FILE,
     build,
     data_root,
@@ -45,6 +46,7 @@ from guji_hanzi.build import (  # noqa: E402
     publish,
     sha256_file,
     zi_jsonl,
+    zibiao_codes,
     zibiao_condense,
 )
 from guji_hanzi.pack import Pack, read_manifest  # noqa: E402
@@ -197,6 +199,7 @@ def main() -> None:
         print(f"字统网派生族 {zi_jsonl(args.zi_dir, src / ZI_FILE)} 字 → {src / ZI_FILE}")
     if args.zibiao_dir:
         print(f"项目组字表 {zibiao_condense(args.zibiao_dir, src / ZIBIAO_FILE)} → {src / ZIBIAO_FILE}")
+        print(f"字表输入码 {zibiao_codes(args.zibiao_dir, src / ZIBIAO_CODES_FILE)} → {src / ZIBIAO_CODES_FILE}")
     if not args.no_build:
         t0 = time.time()
         if not args.release:

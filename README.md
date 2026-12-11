@@ -23,6 +23,7 @@
 | `config/uchar/uchar.tsv` | 未收字登记册：一行一个私用区码位 |
 | `config/uchar/reserved.tsv` | 保留避让表：别家占着的码位，发码器跳过（`uchar reserve` 追加）；发码还要 `--corpus` 扫语料，新码已在文本里出现就拒发 |
 | `config/variants/variants.json` | 管线第三步现役的异体表，留作导出核对的对照 |
+| `guji_hanzi/site.py` | 字典网站的静态分片导出（按内容命名，`python -m guji_hanzi site <目录>`），见 `doc/字典网站-数据存放-2026-12-11.md` |
 | `scripts/build_hanzi_db.py` | 构建、发布、核对可复现、列出待进库的边、上传 |
 | `doc/改动层与版本.md` | 人定小表逐表的格式与出处写法、版本与发布的规矩 |
 | `doc/` | 总设计、需求起点、第一期验收 |
@@ -35,6 +36,7 @@ db = HanziDB.open()          # 按清单把核心包灌成本机 sqlite（同版
 db.family("歷")              # {成员: [边…]}，以查询字为中心的星形，剔掉人审定的负边
 db.near("己")                # 形近字
 db.components("歷")          # 部件（第一次用时按 sha 取部件包）
+db.codes("歷")               # IRG 各地源编号、五笔、仓颉（清单格式 4 起的版本才有）
 HanziDB.open(version="hanzi-f40f1f5dcdf5")   # 打开旧版
 ```
 
