@@ -173,7 +173,10 @@ def main(argv: list[str] | None = None) -> int:
         from .db import HanziDB
         db = HanziDB.open(version=args.version or None, parts=True)
         m = read_manifest(args.version or None)
-        res = site.export(db, args.out, release=m.get("release", ""))
+        from .uchar import REGISTRY, hanzi_root
+        root = hanzi_root()
+        res = site.export(db, args.out, release=m.get("release", ""), registry=root / REGISTRY,
+                          exemplars=root / REGISTRY.parent / "exemplar")
         print(f"{res['version']}：{res['chars']} 字、{res['files_n']} 个文件、{res['bytes']:,} 字节 → {args.out}"
               f"（入口 {res['index']}）", file=sys.stderr)
         if args.old:

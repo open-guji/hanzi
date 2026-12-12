@@ -61,3 +61,42 @@ def test_changed_files_only_touched_shards(tmp_path):
     assert any(c.startswith("c/200.") for c in ch)               # 改了的片
     assert not any(c.startswith("c/6b.") for c in ch)            # 没改的片不传
     assert "pointer.json" in ch and any(c.startswith("index.") for c in ch)
+
+
+def test_private_use(tmp_path):
+    """本标准私用码当字头（u）、最近字挂 un；外来私用码只进别名表 x/pua；刻例图拷到 e/。"""
+    from guji_hanzi import HanziDB
+    foreign = chr(0xF102E)
+    core = {"edges": [("歷", "歴", "variant", 0, "unihan:kSemanticVariant", "", "", "")],
+            "forms": [("⿰⿱上示欠", "款", "local:zibiao", "U+F102E")],
+            "sources": [("hydzd", "漢語大字典", "u", "x", "unclear", "")], "near": []}
+    parts = {"chars": [("款", ord("款"), "URO", "76.8", 12, "", "")], "ids": [], "comps": [],
+             "charsrc": [(foreign, "wubi", "fsqw", "local:zibiao"), (chr(0xF0001), "wubi", "aaaa", "local:zibiao")]}
+    root = tmp_path / "db"
+    root.mkdir()
+    db = HanziDB.from_tables(root, core, parts)
+    sha = "a" * 64
+    reg = tmp_path / "uchar.tsv"
+    cols = "pua ids near status replaced_by first_seen exemplar xref glyph by at note".split()
+    reg.write_text("\t".join(cols) + "\n" + "\t".join(
+        ["U+10C000", "⿰玉旦", "款", "draft", "", "b:007:u1", sha, "", "none", "CV3", "2026-12-06", ""]) + "\n",
+        encoding="utf-8")
+    ex = tmp_path / "ex"
+    ex.mkdir()
+    (ex / f"{sha}.png").write_bytes(b"png")
+    idx = site.export(db, tmp_path / "o", registry=reg, exemplars=ex)
+    out = tmp_path / "o"
+    ours = chr(0x10C000)
+    shard = json.loads((out / idx["files"]["c:10c0"]).read_text(encoding="utf-8"))
+    assert shard[ours]["u"] == {"z": "draft", "st": "draft", "ids": "⿰玉旦", "near": "款", "fs": "b:007:u1",
+                                "ex": sha, "g": "none", "by": "CV3", "at": "2026-12-06"}
+    k = json.loads((out / idx["files"]["c:6b"]).read_text(encoding="utf-8"))["款"]
+    assert k["un"] == [ours] and k["f"] == [["⿰⿱上示欠", "local:zibiao", "U+F102E"]]
+    assert not any(key.startswith("c:f") for key in idx["files"])           # 外来码不当字头
+    assert "k:wb-f" not in idx["files"] and "k:wb-a" not in idx["files"]   # 也不进输入码倒排
+    al = json.loads((out / idx["files"]["x:pua"]).read_text(encoding="utf-8"))
+    assert al == {chr(0xF0001): [["local:zibiao", "", ""]], foreign: [["local:zibiao", "⿰⿱上示欠", "款"]]}
+    assert json.loads((out / idx["files"]["u:list"]).read_text(encoding="utf-8")) == [[ours, "draft", "draft", "⿰玉旦", "款"]]
+    assert idx["uchar"] == {"draft:draft": 1} and idx["exemplars"] == {sha: f"e/{sha}.png"}
+    assert (out / f"e/{sha}.png").read_bytes() == b"png"
+    assert f"e/{sha}.png" in site.changed_files(tmp_path / "none", out)
