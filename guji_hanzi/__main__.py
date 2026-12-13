@@ -230,10 +230,9 @@ def main(argv: list[str] | None = None) -> int:
         from .db import HanziDB
         db = HanziDB.open(version=args.version or None, parts=True)
         m = read_manifest(args.version or None)
-        from .uchar import REGISTRY, hanzi_root
-        root = hanzi_root()
-        res = site.export(db, args.out, release=m.get("release", ""), registry=root / REGISTRY,
-                          exemplars=root / REGISTRY.parent / "exemplar")
+        from . import hanzi_root
+        from .zid import DIR as ZID_DIR
+        res = site.export(db, args.out, release=m.get("release", ""), zid_root=hanzi_root() / ZID_DIR)
         print(f"{res['version']}：{res['chars']} 字、{res['files_n']} 个文件、{res['bytes']:,} 字节 → {args.out}"
               f"（入口 {res['index']}）", file=sys.stderr)
         if args.old:
