@@ -60,7 +60,7 @@ def _src_with_charsrc(tmp_path):
 def test_builder4_has_charsrc_and_builder3_rebuild_is_unchanged(tmp_path):
     src = _src_with_charsrc(tmp_path)
     cfg = _make_cfg(tmp_path)
-    m4 = build(src, cfg, tmp_path / "o4")
+    m4 = build(src, cfg, tmp_path / "o4", builder=4)
     assert m4["builder"] == 4 and "parts/charsrc.tsv" in m4["files"]
     assert m4["files"]["parts/charsrc.tsv"]["rows"] == 6
     assert ZIBIAO_CODES_FILE in m4["raw"] and "unihan:irg" in m4["stats"]

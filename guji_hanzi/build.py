@@ -30,14 +30,21 @@ from .ids import leaves
 #: 清单格式的代号。3（2026-11-30）起清单多三段：`inputs`（构建读的小表各自的 sha）、`release`（发布号）、
 #: `prev`（上一版的版本号）。内容指纹只由 `files` 算，这三段不影响版本号。
 #: 4（2026-12-11）起部件包多一张 `charsrc`（IRG 各地源编号、五笔、仓颉），给字典网站用。
-BUILDER_VERSION = 4
+#: 5（2026-12-13）起字表的私用区字（外来私用码）带的 IDS 进 `ids`（src `local:zibiao`）；
+#: 字表的 IRG 工作集流水号、国标区位随 `zibiao-codes.tsv` 进 `charsrc`（新资料才有，旧资料重建不变）。
+BUILDER_VERSION = 5
+#: 字表私用字的 IDS 从这一版清单格式起进 `ids`。
+ZIBIAO_IDS_SINCE = 5
+#: 字表 jsonl 的文件名：12-06 版 `dict_*.jsonl`，12-12 版 `han/han_*.jsonl`。
+ZIBIAO_GLOBS = ("dict_*.jsonl", "han_*.jsonl")
 #: 核心包与清单在仓里的位置。
 HANZI_CFG = Path("config") / "hanzi"
 #: 字统网派生族的原始资料文件（由 `zi_jsonl()` 从缓存目录汇总，不是上游下载的）。
 ZI_FILE = "zi-families.jsonl"
 #: 项目组字表（`local:zibiao`）的原始资料：由 `zibiao_condense()` 从整理团队给的 jsonl 压缩而来。
 ZIBIAO_FILE = "zibiao.jsonl"
-#: 项目组字表的输入码（五笔、仓颉）：由 `zibiao_codes()` 从同一份 jsonl 抽出，清单格式 4 起进 `charsrc`。
+#: 项目组字表的输入码（五笔、仓颉）与编号（IRG 工作集流水号 `irgws`、国标区位 `gb`）：由 `zibiao_codes()`
+#: 从同一份 jsonl 抽出，清单格式 4 起进 `charsrc`。
 ZIBIAO_CODES_FILE = "zibiao-codes.tsv"
 #: 构建读的本仓小表（相对 `config/`）。它们天天有人往里加行，不在清单的 `raw` 里；
 #: 发布时各留一份快照在 `config/hanzi/inputs/<版本>/`，以后才能逐字节重建那一版（见 `frozen_inputs`）。
@@ -115,14 +122,19 @@ def _zi_chars(items, old_key: str) -> list[str]:
     return [x.get("ch") or x.get(old_key) for x in items or () if x.get("ch") or x.get(old_key)]
 
 
+def _zibiao_files(jsonl_dir: Path) -> list[Path]:
+    d = Path(jsonl_dir)
+    return sorted({f for g in ZIBIAO_GLOBS for f in d.glob(g)}, key=lambda f: f.name)
+
+
 def zibiao_condense(jsonl_dir: Path, dest: Path) -> dict:
-    """整理团队给的字表 jsonl（`dict_*.jsonl`，一字一行）→ 一个压缩过、排好序的 `zibiao.jsonl`。
+    """整理团队给的字表 jsonl（`dict_*.jsonl`／`han_*.jsonl`，一字一行）→ 一个压缩过、排好序的 `zibiao.jsonl`。
 
     只留构建要用的：有异体 `diff`／简体 `simp`／通假 `tong` 的字头，和全部私用区字（带 IDS，未收字的形靠它认）。
     每行 `{"ch","u","diff":[字…],"simp":[字…],"tong":[字…]}`，私用区行另有 `ids`。同一输入逐字节同一输出。"""
     out: list[dict] = []
     seen = 0
-    for f in sorted(Path(jsonl_dir).glob("dict_*.jsonl")):
+    for f in _zibiao_files(jsonl_dir):
         for line in f.read_text(encoding="utf-8").splitlines():
             if not line.strip():
                 continue
@@ -153,10 +165,15 @@ def zibiao_condense(jsonl_dir: Path, dest: Path) -> dict:
 
 
 def zibiao_codes(jsonl_dir: Path, dest: Path) -> dict:
-    """字表 jsonl（`dict_*.jsonl`）→ `zibiao-codes.tsv`：每行 `字\t码表\t码`，码表是 wubi／cangjie，
-    按字、码表、码排序去重。同一输入逐字节同一输出。"""
+    """字表 jsonl（`dict_*.jsonl`／`han_*.jsonl`）→ `zibiao-codes.tsv`：每行 `字\t码表\t码`，按字、码表、码排序去重。
+    同一输入逐字节同一输出。码表：
+
+    - `wubi`、`cangjie`：`input_code` 里的输入码，一律小写；
+    - `irgws`：`IRG_code` 的 IRG 工作集流水号，写成 `WS2024-02701`（键是轮次，值是字符串或数组，两种都认）；
+    - `gb`：`book_source.ch.proposal` 的国标区位，写成 `G0-5027`（name 是 G 源字面，se_num 是四位区位；
+      num 是由区位算出的序号，不收）。"""
     rows: set[tuple[str, str, str]] = set()
-    for f in sorted(Path(jsonl_dir).glob("dict_*.jsonl")):
+    for f in _zibiao_files(jsonl_dir):
         for line in f.read_text(encoding="utf-8").splitlines():
             if not line.strip():
                 continue
@@ -168,6 +185,15 @@ def zibiao_codes(jsonl_dir: Path, dest: Path) -> dict:
                 for code in (d.get("input_code") or {}).get(kind) or ():
                     if isinstance(code, str) and code.strip() and "\t" not in code:
                         rows.add((ch, kind, code.strip().lower()))
+            for rnd, vals in sorted((d.get("IRG_code") or {}).items()):
+                for v in ([vals] if isinstance(vals, str) else vals or ()):
+                    code = f"{rnd}-{str(v).strip()}"
+                    if I.NUM_RE["irgws"].fullmatch(code):
+                        rows.add((ch, "irgws", code))
+            for p in ((d.get("book_source") or {}).get("ch") or {}).get("proposal") or ():
+                code = f"{p.get('name', '')}-{p.get('se_num', '')}"
+                if isinstance(p, dict) and I.NUM_RE["gb"].fullmatch(code):
+                    rows.add((ch, "gb", code))
     dest.parent.mkdir(parents=True, exist_ok=True)
     dest.write_text("".join(f"{a}\t{b}\t{c}\n" for a, b, c in sorted(rows)), encoding="utf-8")
     return {"rows": len(rows), "chars": len({r[0] for r in rows})}
@@ -263,6 +289,7 @@ def collect(src: Path, cfg: Path, builder: int = BUILDER_VERSION) -> tuple[dict[
         return None
 
     edges = tables["edges"]
+    zibiao_ids: list[tuple] = []
 
     if (t := text("unihan-Unihan_Variants.txt")) is not None:
         rows, stats["unihan_variants"] = I.unihan_variants(t)
@@ -325,6 +352,8 @@ def collect(src: Path, cfg: Path, builder: int = BUILDER_VERSION) -> tuple[dict[
         edges += rows
         tables["forms"] += forms
         used_src.add(I.ZIBIAO_TAG)
+        if builder >= ZIBIAO_IDS_SINCE:
+            zibiao_ids, stats["local:zibiao"]["ids"] = I.zibiao_ids(docs)
 
     if (p := cfg / "variants" / "local_edges.json").exists():
         rows, stats["local:keben"] = I.local_edges(json.loads(p.read_text(encoding="utf-8")))
@@ -339,6 +368,7 @@ def collect(src: Path, cfg: Path, builder: int = BUILDER_VERSION) -> tuple[dict[
     if (t := text("yibai-ids_lv1.txt")) is not None:
         tables["ids"] = sorted(set(I.ids_yibai(t, "yibai:lv1")))
         used_src.add("yibai:lv1")
+    tables["ids"] = sorted(set(tables["ids"]) | set(zibiao_ids))
 
     tables["comps"] = _comps(tables["ids"], vt)
     tables["edges"] = _dedupe_edges(edges)

@@ -20,7 +20,8 @@ TABLES: dict[str, tuple[str, ...]] = {
     "comps": ("ch", "part", "depth", "folded"),
     "near": ("a", "b", "src", "kind", "score", "detail", "ln"),
     # 字的编号与编码（清单格式 4 起）：一个字一个值一行。kind＝`irg:G`…`irg:UK`（IRG 各地源编号，
-    # val 如 `GKX-0142.38`）、`wubi`、`cangjie`（val 是码）；src 是出处（`unihan:irg`、`local:zibiao`）。
+    # val 如 `GKX-0142.38`）、`wubi`、`cangjie`（val 是码）、`irgws`（IRG 工作集流水号，val 如 `WS2024-02701`）、
+    # `gb`（国标区位，val 如 `G0-5027`）；src 是出处（`unihan:irg`、`local:zibiao`）。
     "charsrc": ("ch", "kind", "val", "src"),
 }
 

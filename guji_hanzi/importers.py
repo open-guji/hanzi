@@ -145,20 +145,25 @@ def unihan_irg(text: str) -> tuple[list[tuple], dict]:
     return rows, st_out
 
 
-#: 字表输入码（`zibiao-codes.tsv`，由 `build.zibiao_codes` 从字表 jsonl 抽出）：`字\t码表\t码`，码表只认这两种。
+#: 字表输入码（`zibiao-codes.tsv`，由 `build.zibiao_codes` 从字表 jsonl 抽出）：`字\t码表\t码`。
 CODE_KINDS = ("wubi", "cangjie")
+#: 同一张表里的编号（2026-12-12 版字表起）：IRG 工作集流水号、国标 G0–G9 区位。原样存，不改大小写。
+NUM_RE = {"irgws": re.compile(r"WS\d{4}-\d{5}"), "gb": re.compile(r"G\d-\d{4}")}
 
 
 def zibiao_codes(text: str) -> tuple[list[tuple], dict]:
-    """`zibiao-codes.tsv` → charsrc 行 `(字, wubi|cangjie, 码, local:zibiao)`。码统一小写，空码、别的码表丢。"""
+    """`zibiao-codes.tsv` → charsrc 行 `(字, 码表, 码, local:zibiao)`。码表 `wubi`／`cangjie` 的码统一小写；
+    `irgws`／`gb` 的编号要合 `NUM_RE` 的格式；空码、格式不对的、别的码表丢（记 `bad`）。"""
     rows: list[tuple] = []
     st = Counter()
     for line in text.splitlines():
         p = line.split("\t")
-        if len(p) != 3 or p[1] not in CODE_KINDS or not p[2].strip() or len(p[0]) != 1:
+        ok = len(p) == 3 and len(p[0]) == 1 and p[2].strip() and (
+            p[1] in CODE_KINDS or (p[1] in NUM_RE and NUM_RE[p[1]].fullmatch(p[2])))
+        if not ok:
             st["bad"] += 1
             continue
-        rows.append((p[0], p[1], p[2].strip().lower(), ZIBIAO_TAG))
+        rows.append((p[0], p[1], p[2].strip().lower() if p[1] in CODE_KINDS else p[2], ZIBIAO_TAG))
         st[p[1]] += 1
     st["rows"] = len(rows)
     return rows, dict(sorted(st.items()))
@@ -235,6 +240,21 @@ def _ids_key(ids) -> str:
         if alts:
             return alts[0][0]
     return ""
+
+
+def zibiao_ids(docs: list[dict]) -> tuple[list[tuple], dict]:
+    """字表私用区字（外来私用码）的 IDS → ids 行 `(字, local:zibiao, 写法, 地区)`，一字多写法各一行。
+    编码字的 IDS 不收（主套是 yi-bai）。"""
+    out: set[tuple] = set()
+    for d in docs:
+        ch = d.get("ch", "")
+        if len(ch) != 1 or not is_pua(ch):
+            continue
+        for raw in d.get("ids") or ():
+            for seq, regs in split_alternatives(raw):
+                if seq:
+                    out.add((ch, ZIBIAO_TAG, seq, ",".join(sorted(regs))))
+    return sorted(out), {"rows": len(out), "chars": len({r[0] for r in out})}
 
 
 def zibiao_rows(docs: list[dict]) -> tuple[list[Edge], list[tuple], dict]:

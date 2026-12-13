@@ -163,7 +163,7 @@ def main() -> None:
     ap.add_argument("--fetch", action="store_true", help="先从上游下载缺的原始资料（出新版用）")
     ap.add_argument("--zi-dir", type=Path, default=None, help="字统网缓存目录，汇总进原始资料（可选）")
     ap.add_argument("--zibiao-dir", type=Path, default=None,
-                    help="项目组字表 jsonl 目录（dict_*.jsonl），压缩成原始资料 zibiao.jsonl（可选）")
+                    help="项目组字表 jsonl 目录（dict_*.jsonl／han_*.jsonl），压缩成原始资料 zibiao.jsonl、zibiao-codes.tsv（可选）")
     ap.add_argument("--release", default="", help="这次构建的发布号（如 2026.12.1）；出新版时必填")
     ap.add_argument("--no-build", action="store_true", help="不构建，用 config/hanzi 里的当前清单")
     ap.add_argument("--upload", action="store_true", help="把当前版的文件与原始资料传进 R2 正式桶")
