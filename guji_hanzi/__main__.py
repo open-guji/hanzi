@@ -10,6 +10,10 @@
     python -m guji_hanzi uchar scan-corpus <目录>…        # 语料里两区内的码，没登记保留的列出来
     python -m guji_hanzi uchar scan <文本文件>…            # 文本里的私用码逐个归类
     python -m guji_hanzi uchar rewrite <文本文件>…         # 把已转正、已取代、已合并的码换成去向（原地改）
+    python -m guji_hanzi zid check                        # zid 登记册（config/zid/）自身的规矩
+    python -m guji_hanzi zid import-zibiao <han 目录> --by 某人   # 项目组字表的私用区字发 draft zid（可重跑）
+    python -m guji_hanzi zid add --ids ⿰木孚 --by 某人      # 手工发一个 draft zid
+    python -m guji_hanzi zid status 12 superseded --to U+31350    # 改状态（merged 用 --to Z7）
     python -m guji_hanzi site <输出目录> [--version V] [--old 上次导出目录]   # 字典网站静态分片
 
 
@@ -117,6 +121,40 @@ def _uchar(args) -> int:
     return 0
 
 
+def _zid(args) -> int:
+    from . import zid as Z
+    from .uchar import today
+    reg = Z.load(args.root)
+    at = getattr(args, "at", "") or today()
+    if args.action == "check":
+        bad = Z.validate(reg)
+        if bad:
+            print("zid 登记册有问题：\n  " + "\n  ".join(bad), file=sys.stderr)
+            return 1
+        n = {s: sum(1 for r in reg.rows if r.status == s) for s in Z.STATUSES}
+        print(f"zid 登记册没问题：{len(reg.rows)} 个（" + "，".join(f"{k} {v}" for k, v in n.items() if v) + "）")
+        return 0
+    if args.action == "import-zibiao":
+        st = Z.import_zibiao(reg, Z.read_zibiao(args.dir), src=args.src, by=args.by, at=at)
+        if args.report:
+            args.report.write_text("han_id\tunicode\tids\tencoded_as\n" + "".join(
+                "\t".join(x) + "\n" for x in st["encoded"]), encoding="utf-8")
+        print(f"新发 {st['new']}，已有跳过 {st['skipped']}，已有 Unicode 码不发 {len(st['encoded'])}，"
+              f"与已有 zid 同形 {len(st['same_as'])}")
+    elif args.action == "add":
+        row = Z.add(reg, ids=args.ids, by=args.by, at=at, near=args.near, note=args.note)
+        print(f"{Z.zname(row.zid)}\t{row.ids}")
+    else:
+        row = Z.set_status(reg, args.zid, args.status, args.to)
+        print(f"{Z.zname(row.zid)}\t{row.status}\t{row.replaced_by}")
+    bad = Z.validate(reg)
+    if bad:
+        print("改完不合规矩，没有写回：\n  " + "\n  ".join(bad), file=sys.stderr)
+        return 1
+    Z.dump(reg, args.root)
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(prog="python -m guji_hanzi", description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -163,6 +201,25 @@ def main(argv: list[str] | None = None) -> int:
                     help="把没登记的码全部登记为保留，source 写这个（如 quanzike、corpus）；发过的码除外")
     for name in ("scan", "rewrite"):
         us.add_parser(name).add_argument("files", nargs="+", type=Path)
+    z = sub.add_parser("zid", help="zid（open-hanzi-id）未收字登记册：校验、从字表发号、手工发号、改状态")
+    z.add_argument("--root", type=Path, default=None, help="登记册目录（缺省 config/zid/）")
+    zs = z.add_subparsers(dest="action", required=True)
+    zs.add_parser("check")
+    zi = zs.add_parser("import-zibiao")
+    zi.add_argument("dir", type=Path, help="字表 jsonl 目录（han_*.jsonl／dict_*.jsonl）")
+    zi.add_argument("--src", default="zibiao:20261212", help="xref 的来源标签")
+    zi.add_argument("--report", type=Path, default=None, help="已有 Unicode 码、没发号的字列到这个 tsv")
+    za = zs.add_parser("add")
+    za.add_argument("--ids", required=True)
+    za.add_argument("--near", default="")
+    za.add_argument("--note", default="")
+    for x in (zi, za):
+        x.add_argument("--by", required=True)
+        x.add_argument("--at", default="", help="登记日期（缺省洛杉矶时间今天）")
+    zt = zs.add_parser("status")
+    zt.add_argument("zid", type=int)
+    zt.add_argument("status")
+    zt.add_argument("--to", default="", help="去向：superseded 写 U+XXXX，merged 写 Z<n>")
     st = sub.add_parser("site", help="导出字典网站的静态分片（按内容命名，见 guji_hanzi/site.py）")
     st.add_argument("out", type=Path)
     st.add_argument("--version", default="", help="库版本，缺省当前版")
@@ -184,6 +241,8 @@ def main(argv: list[str] | None = None) -> int:
             print("\n".join(ch))
             print(f"要上传 {len(ch)} 个文件", file=sys.stderr)
         return 0
+    if args.cmd == "zid":
+        return _zid(args)
     if args.cmd == "uchar":
         if args.action == "add" and not args.glyph:
             args.glyph = "none"
