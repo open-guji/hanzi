@@ -68,7 +68,7 @@ def records(db, registry=None) -> dict[str, dict]:
     """全库 → `{字: 记录}`。记录字段（短名，省流量）：
 
     `b` 区、`rs` 部首部外（kRSUnicode）、`s` 总笔画、`kx` 康熙位置、`ids` `[[IDS, 地区], …]`、
-    `src` `{地区: [源编号…]}`、`wb`／`cj` 五笔／仓颉、
+    `src` `{地区: [源编号…]}`、`wb`／`cj` 五笔／仓颉、`ws` IRG 工作集流水号（`WS2024-02701`）、`gb` 国标区位（`G0-5027`）、
     `r` `{对方: [[关系, 方向, [来源…]], …]}`（方向 `>`＝本字是正字、`<`＝对方是正字、空＝无向）、
     `f` `[[IDS 键, 来源, 出处], …]`（归到本字名下的未编码形）、`n` `[[对方, 来源, 类, 分], …]`（形近）、
     `u` 本标准私用码的登记（`{z 区, st 状态, to 去向, ids, near, fs 首见, ex 刻例图, xr 别家编号, g 字形, by, at, note}`，
@@ -94,6 +94,8 @@ def records(db, registry=None) -> dict[str, dict]:
             rec[ch].setdefault("src", {}).setdefault(kind[4:], []).append(val)
         elif kind in ("wubi", "cangjie"):
             rec[ch].setdefault("wb" if kind == "wubi" else "cj", []).append(val)
+        elif kind in ("irgws", "gb"):
+            rec[ch].setdefault("ws" if kind == "irgws" else "gb", []).append(val)
     rel: dict[str, dict[str, dict[tuple[str, str], set[str]]]] = defaultdict(lambda: defaultdict(lambda: defaultdict(set)))
     for a, b, r, directed, src, *_ in con.execute("SELECT a, b, rel, directed, src FROM edges"):
         if a == b:
@@ -119,7 +121,8 @@ def records(db, registry=None) -> dict[str, dict]:
 
 
 def aliases(db) -> dict[str, list]:
-    """外来私用码 → `[[来源, IDS, 正字], …]`；只在输入码表里出现、库里没有字形信息的码给 `[[来源, "", ""]]`。"""
+    """外来私用码 → `[[来源, IDS, 正字], …]`。字形来自未收字形（`forms`，有正字）和字表私用字自带的 IDS
+    （`ids` 里这个码的行，正字给空串）；两样都没有、只在 `charsrc` 里出现的码给 `[[来源, "", ""]]`。"""
     db._parts()
     out: dict[str, list] = defaultdict(list)
     for key, regular, src, ref in db.con.execute("SELECT key, regular, src, ref FROM forms ORDER BY key, regular, src"):
@@ -131,6 +134,9 @@ def aliases(db) -> dict[str, list]:
                     continue
                 if _foreign(ch):
                     out[ch].append([src, key, regular])
+    for ch, src, seq, _regions in _rows(db.con, "SELECT * FROM parts.ids ORDER BY ch, seq"):
+        if len(ch) == 1 and _foreign(ch) and not any(x[0] == src and x[1] == seq for x in out[ch]):
+            out[ch].append([src, seq, ""])         # 已作未收字形挂在正字下的同一写法不再重复
     for ch, _kind, _val, src in _rows(db.con, "SELECT * FROM parts.charsrc ORDER BY ch, kind, val"):
         if len(ch) == 1 and _foreign(ch) and ch not in out:
             out[ch].append([src, "", ""])

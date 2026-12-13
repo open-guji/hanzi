@@ -1,6 +1,6 @@
 {
- "builder": 4,
- "content_sha": "a4c161410e24",
+ "builder": 5,
+ "content_sha": "123291dc8f0e",
  "edges_by_src_rel": {
   "charcomp:rt|related": 46211,
   "charcomp:rt|variant": 12179,
@@ -112,10 +112,10 @@
    "table": "chars"
   },
   "parts/charsrc.tsv": {
-   "bytes": 14973229,
+   "bytes": 16900163,
    "pack": "parts",
-   "rows": 495320,
-   "sha256": "0250e40e75801635c654fbe94cd1c552d445b7eacdc1f3629b3012b28729d900",
+   "rows": 557422,
+   "sha256": "ca89982ac03de42a948bbd69ac03636c46c9f88d1b9ab2bfbbb4c2538fa63d1f",
    "table": "charsrc"
   },
   "parts/comps.tsv": {
@@ -126,10 +126,10 @@
    "table": "comps"
   },
   "parts/ids.tsv": {
-   "bytes": 3322593,
+   "bytes": 3549320,
    "pack": "parts",
-   "rows": 117041,
-   "sha256": "10448d33ca5756c4889fbd31c132ab8b9f6ce2e22b1644e9dfbee9f1bb4bcce1",
+   "rows": 124547,
+   "sha256": "000f53ade70fd2497e8065bf58327ccb74e84e244e5220256af9f0beb40127b1",
    "table": "ids"
   }
  },
@@ -141,7 +141,7 @@
    "sha256": "75e0610faff791c8ef20022c6232d3d8f35da71a6f4fb2cefe3365cd9b384fd2"
   }
  },
- "prev": "hanzi-161714aa0175",
+ "prev": "hanzi-a4c161410e24",
  "raw": {
   "charcomp-dt.jsonl": {
    "bytes": 3223919,
@@ -208,15 +208,15 @@
    "sha256": "1b57843cd331f4473ed31585244605c97d99d8db60387dfa82cfb38c63ef17af"
   },
   "zibiao-codes.tsv": {
-   "bytes": 3724534,
-   "sha256": "4cfda5a160db441e8ddf0e1556a0e44bfc3ee1e9b19dbbfab4b7907e87a5f276"
+   "bytes": 4844142,
+   "sha256": "ad673a992a0f30a9e6b026e3850029f3588a8d2bbfcfe45fee03c9ed16098252"
   },
   "zibiao.jsonl": {
-   "bytes": 856747,
-   "sha256": "a4fbf10aedd26ba8b66be4652a0f375717fa1c60ef3cd6da182742290a380958"
+   "bytes": 1215525,
+   "sha256": "eb78a38207c33e6d8f272dc373f2de5b348bf25c19c8fa2e51b309485644b3e1"
   }
  },
- "release": "2026.12.3",
+ "release": "2026.12.4",
  "stats": {
   "charcomp:rt": {
    "edges": 58887,
@@ -266,6 +266,10 @@
    "diff_pua_unusable": 4,
    "edges": 42026,
    "forms": 134,
+   "ids": {
+    "chars": 7506,
+    "rows": 7506
+   },
    "simp_edges": 4200,
    "tong_edges": 4117
   },
@@ -335,10 +339,12 @@
   },
   "zibiao-codes": {
    "cangjie": 120369,
-   "rows": 226866,
+   "gb": 42181,
+   "irgws": 19921,
+   "rows": 288968,
    "wubi": 106497
   }
  },
  "unihan_version": "18.0.0",
- "version": "hanzi-a4c161410e24"
+ "version": "hanzi-123291dc8f0e"
 }

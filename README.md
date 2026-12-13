@@ -12,7 +12,7 @@
 
 | 路径 | 是什么 |
 |---|---|
-| `guji_hanzi/` | 只用标准库的包：读口（`db`、`pack`、`families`）、构建（`build`、`importers`）、两版比较（`diff`）、未收字登记册（`uchar`）、表结构与来源登记（`schema`） |
+| `guji_hanzi/` | 只用标准库的包：读口（`db`、`pack`、`families`）、构建（`build`、`importers`）、两版比较（`diff`）、未收字登记册（`zid`；旧的 `uchar` 已作废）、表结构与来源登记（`schema`） |
 | `config/hanzi/core/` | 核心包的规范表（边、未收形、来源），构建产出，**不手改** |
 | `config/hanzi/manifest.json`、`versions/` | 当前版与历次版本的清单（每个文件的 sha、原始资料的 sha、统计） |
 | `config/hanzi/inputs/<版本>/` | 那一版构建时用的小表快照，重建旧版用 |
@@ -20,8 +20,7 @@
 | `config/variants/never_group.json` | 永不并组的字对（人定的负边） |
 | `config/dicts/variants.pairkind.tsv` | 人定字对表（同字／不同字） |
 | `config/ids/*.tsv` | 两张形近对表 |
-| `config/uchar/uchar.tsv` | 未收字登记册：一行一个私用区码位 |
-| `config/uchar/reserved.tsv` | 保留避让表：别家占着的码位，发码器跳过（`uchar reserve` 追加）；发码还要 `--corpus` 扫语料，新码已在文本里出现就拒发 |
+| `config/zid/` | 未收字登记册（zid），见下文 |
 | `config/variants/variants.json` | 管线第三步现役的异体表，留作导出核对的对照 |
 | `guji_hanzi/site.py` | 字典网站的静态分片导出（按内容命名，`python -m guji_hanzi site <目录>`），见 `doc/字典网站-数据存放-2026-12-11.md` |
 | `scripts/build_hanzi_db.py` | 构建、发布、核对可复现、列出待进库的边、上传 |
@@ -80,24 +79,20 @@ python -m guji_hanzi diff current pending --chars 某书字表.tsv   # 只看这
 
 **上传要正式令牌，每次都先得到 Sheldon 明确同意。** 没上传的版本，别的机器取不到它的部件包，所以新版的 PR 在上传之后才合。新版到达管线还要过 open-guji-cv 那边的同步和产物指纹，不会悄悄生效。
 
-## 未收字登记册
+## 未收字登记册（zid）
 
-Unicode 没收的汉字，每个发一个我们自己的私用区码位，码位就是它的身份。规范在 guji-format `spec/10-guji-uchar.md`，登记册是 `config/uchar/uchar.tsv`（现在是空表，还没发过码）。
+Unicode 没收的汉字，每个发一个 **zid**（open-hanzi-id）：从 1 起的整数，只增不回收，人看写 `Z1`。私用区码位只是字体的输出编码，按字体各记一张表。2026-12-13 Sheldon 定，取代原来「私用码即身份」的 `config/uchar/`（已作废，等网站导出改过来后删）。字段见 `doc/数据结构.md` 4.5.1。
 
-- 第 16 平面分两个区：正式区 U+100000–U+10BFFF 给审定过的字，草稿区 U+10C000–U+10FFFD 给还不确定的字。各区顺序发，永不复用。
-- 草稿字审定后另发一个正式码，草稿码留痕；各书文本里的草稿码用 `rewrite` 一次改完。
-- 只收汉字。篆隶等古文字形和符号跟着册走，不进这张表。
+- 登记册 `config/zid/`：`zid.tsv` 主表；`xref/<scheme>.tsv` 外界编号（IRG 工作集流水号、国标区位、项目组字表 id），每种一个文件；`font/<字体>.tsv` zid→PUA，basic 字体 `U+100000＋zid−1`。
+- 草稿审定后 zid 不变，只改状态；被 Unicode 收录的改 superseded 并记码位，编号留着。
+- 只收汉字。篆隶等古文字形和符号跟着册走，不进登记册。字和原文本的对应另外维护。
 
 ```
-python -m guji_hanzi uchar check                 # 登记册自身的规矩
-python -m guji_hanzi uchar find ⿰木孚             # 查重：是不是已有码位、登记册里有没有同形的
-python -m guji_hanzi uchar add --zone draft --ids ⿰木某 --first-seen 书:章:格 --exemplar <刻例图 sha256> --by 某人
-python -m guji_hanzi uchar promote U+10C000 --by 某人 --near 某
-python -m guji_hanzi uchar scan 文本…             # 文本里的私用码逐个归类；有外来码、没登记的码时退出码 1
-python -m guji_hanzi uchar rewrite 文本…          # 把已转正、已取代、已合并的码换成去向
+python -m guji_hanzi zid check                                  # 登记册自身的规矩
+python -m guji_hanzi zid import-zibiao <han 目录> --by 某人       # 项目组字表的私用区字发 draft zid（可重跑）
+python -m guji_hanzi zid add --ids ⿰木某 --by 某人 [--near 某]
+python -m guji_hanzi zid status 12 superseded --to U+31350
 ```
-
-查重先把 IDS 里的部件按折叠表写成代表形（艹 写成 艸、氵 写成 水），再和全部已收字的 IDS 比。命中就不发码；折叠表偏宽，命中了但人看确实不是同一个字的，先留在草稿区并在 `note` 里写明。
 
 登记册现在不在库的清单里，改它不会出新版；等第一批码发出来，和那一次出版一起并进清单。
 
