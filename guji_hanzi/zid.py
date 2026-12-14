@@ -28,8 +28,7 @@ from dataclasses import dataclass, fields, replace
 from pathlib import Path
 
 from . import hanzi_root
-from .ids import split_alternatives
-from .uchar import ids_problem
+from .ids import ids_problem, split_alternatives
 
 DIR = Path("config") / "zid"
 STATUSES = ("draft", "assigned", "superseded", "merged", "withdrawn")
@@ -67,6 +66,13 @@ class Row:
 COLS = tuple(f.name for f in fields(Row))
 XREF_COLS = ("zid", "code", "src")
 FONT_COLS = ("zid", "pua")
+
+
+def today() -> str:
+    """洛杉矶时间的今天。"""
+    import datetime as _dt
+    from zoneinfo import ZoneInfo
+    return _dt.datetime.now(ZoneInfo("America/Los_Angeles")).strftime("%Y-%m-%d")
 
 
 def zname(z: int) -> str:

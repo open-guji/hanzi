@@ -12,7 +12,7 @@
 
 | 路径 | 是什么 |
 |---|---|
-| `guji_hanzi/` | 只用标准库的包：读口（`db`、`pack`、`families`）、构建（`build`、`importers`）、两版比较（`diff`）、未收字登记册（`zid`；旧的 `uchar` 已作废）、表结构与来源登记（`schema`） |
+| `guji_hanzi/` | 只用标准库的包：读口（`db`、`pack`、`families`）、构建（`build`、`importers`）、两版比较（`diff`）、未收字登记册（`zid`）、表结构与来源登记（`schema`） |
 | `config/hanzi/core/` | 核心包的规范表（边、未收形、来源），构建产出，**不手改** |
 | `config/hanzi/manifest.json`、`versions/` | 当前版与历次版本的清单（每个文件的 sha、原始资料的 sha、统计） |
 | `config/hanzi/inputs/<版本>/` | 那一版构建时用的小表快照，重建旧版用 |
@@ -81,7 +81,7 @@ python -m guji_hanzi diff current pending --chars 某书字表.tsv   # 只看这
 
 ## 未收字登记册（zid）
 
-Unicode 没收的汉字，每个发一个 **zid**（open-hanzi-id）：从 1 起的整数，只增不回收，人看写 `Z1`。私用区码位只是字体的输出编码，按字体各记一张表。2026-12-13 Sheldon 定，取代原来「私用码即身份」的 `config/uchar/`（已作废，等网站导出改过来后删）。字段见 `doc/数据结构.md` 4.5.1。
+Unicode 没收的汉字，每个发一个 **zid**（open-hanzi-id）：从 1 起的整数，只增不回收，人看写 `Z1`。私用区码位只是字体的输出编码，按字体各记一张表。2026-12-13 Sheldon 定，取代原来「私用码即身份」的 `config/uchar/`（2026-12-14 已删）。字段见 `doc/数据结构.md` 4.5.1。
 
 - 登记册 `config/zid/`：`zid.tsv` 主表；`xref/<scheme>.tsv` 外界编号（IRG 工作集流水号、国标区位、项目组字表 id），每种一个文件；`font/<字体>.tsv` zid→PUA，basic 字体 `U+100000＋zid−1`。
 - 草稿审定后 zid 不变，只改状态；被 Unicode 收录的改 superseded 并记码位，编号留着。

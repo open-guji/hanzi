@@ -62,3 +62,46 @@ def leaves(seq: str) -> list[str]:
             out.append(c)
         i += 1
     return out
+
+
+# 表意文字描述字符各要几个操作数
+_ARITY = {**{chr(c): 2 for c in range(0x2FF0, 0x3000)}, "⿲": 3, "⿳": 3, "⿾": 1, "⿿": 1, "㇯": 2}
+assert set(_ARITY) == set(IDC)
+
+
+def _is_private(c: str) -> bool:
+    o = ord(c)
+    return 0xE000 <= o <= 0xF8FF or 0xF0000 <= o <= 0xFFFFD or 0x100000 <= o <= 0x10FFFD
+
+
+def ids_problem(ids: str) -> str:
+    """IDS 写得对不对：前缀式、每个描述字符的操作数够数、没有多余的尾巴。对＝空串。
+
+    操作数可以是任何单个字符（汉字、部首、笔画），但不许空白、ASCII、私用区码位（私用码只是字体输出，不进 IDS）。"""
+    if not ids:
+        return "空"
+
+    def walk(i: int) -> int:
+        if i >= len(ids):
+            raise ValueError("操作数不够")
+        c = ids[i]
+        if c in _ARITY:
+            i += 1
+            for _ in range(_ARITY[c]):
+                i = walk(i)
+            return i
+        if c.isspace() or c.isascii():
+            raise ValueError(f"第 {i + 1} 个字符 {c!r} 不能当部件")
+        if _is_private(c):
+            raise ValueError(f"第 {i + 1} 个字符是私用区码位 U+{ord(c):X}")
+        return i + 1
+
+    try:
+        end = walk(0)
+    except ValueError as e:
+        return str(e)
+    if end != len(ids):
+        return f"第 {end + 1} 个字符起是多余的"
+    if len(ids) == 1:
+        return "只有一个字符，不是组字式"
+    return ""
