@@ -11,10 +11,9 @@
 - 倒排：部件 → 直接含它的字（`p/`，按部件码位高位分片）；输入码首字母 → `{码: [字…]}`（`k/`）。
 - 同一库、同一参数 ⇒ 逐字节相同的输出（键排序、紧凑写法、无时间戳）。
 - 只用标准库；`db` 要带部件库（`HanziDB.open(parts=True)`）。旧版没有 `charsrc` 表时，字记录里就没有编号与输入码。
-- 私用区（规范 guji-format `spec/10-guji-uchar.md`）：本标准的码（第 16 平面，登记册 `config/uchar/uchar.tsv`）
-  当字头出记录，字段 `u`；最近字的记录里 `un` 列出指向它的、现在能用的码。外来私用码（字表带来的第 15 平面码等）
-  不当字头，不进 `c/` 与输入码倒排，只进别名表 `x/pua`。刻例图从 `config/uchar/exemplar/<sha256>.<扩展名>`
-  原样拷到 `e/`（文件名本身就是内容指纹）。
+- 未收字（zid，登记册 `config/zid/`）：整册一个文件 `z/all`（七千多条，gzip 后一两百 KB，网站浏览、查询都用它）；
+  最近字的记录里 `zn` 列出 `near` 是本字、现在能用的 zid。私用码一律不当字头（不进 `c/` 与输入码倒排），
+  外来私用码（字表带来的第 15 平面码等）只进别名表 `x/pua`。
 """
 from __future__ import annotations
 
@@ -23,7 +22,6 @@ import json
 import shutil
 import sqlite3
 
-from . import uchar as U
 from collections import defaultdict
 from pathlib import Path
 
@@ -53,28 +51,39 @@ def _rows(con: sqlite3.Connection, sql: str) -> list[tuple]:
 
 
 def _foreign(ch: str) -> bool:
-    """外来私用码：私用区里、又不在本标准两个区里的码位。"""
-    return U.is_private(ch) and not U.is_ours(ch)
+    """私用区码位（基本平面、第 15、16 平面）：不当字头。"""
+    o = ord(ch)
+    return 0xE000 <= o <= 0xF8FF or 0xF0000 <= o <= 0xFFFFD or 0x100000 <= o <= 0x10FFFD
 
 
-def _registry(path) -> list:
-    if path is None:
-        return []
-    p = Path(path)
-    return U.load(p) if p.exists() else []
+def _zid(root):
+    """zid 登记册；`root` 是登记册目录（仓里的 `config/zid/`），`None` 或没有登记册时为 `None`。"""
+    if root is None or not (Path(root) / "zid.tsv").exists():
+        return None
+    from . import zid as Z
+    return Z.load(root)
 
 
-def records(db, registry=None) -> dict[str, dict]:
+def zid_rows(reg) -> list[list]:
+    """登记册 → `[[zid, ids, near, 状态, 去向, 字形, ["scheme:code"…], by, at, note], …]`，按 zid 排。"""
+    xr: dict[int, list[str]] = defaultdict(list)
+    for scheme in sorted(reg.xref):
+        for z, code, _src in reg.xref[scheme]:
+            xr[z].append(f"{scheme}:{code}")
+    return [[r.zid, r.ids, r.near, r.status, r.replaced_by, r.glyph, xr.get(r.zid, []), r.by, r.at, r.note]
+            for r in sorted(reg.rows, key=lambda r: r.zid)]
+
+
+def records(db, zid_root=None) -> dict[str, dict]:
     """全库 → `{字: 记录}`。记录字段（短名，省流量）：
 
     `b` 区、`rs` 部首部外（kRSUnicode）、`s` 总笔画、`kx` 康熙位置、`ids` `[[IDS, 地区], …]`、
     `src` `{地区: [源编号…]}`、`wb`／`cj` 五笔／仓颉、`ws` IRG 工作集流水号（`WS2024-02701`）、`gb` 国标区位（`G0-5027`）、
     `r` `{对方: [[关系, 方向, [来源…]], …]}`（方向 `>`＝本字是正字、`<`＝对方是正字、空＝无向）、
     `f` `[[IDS 键, 来源, 出处], …]`（归到本字名下的未编码形）、`n` `[[对方, 来源, 类, 分], …]`（形近）、
-    `u` 本标准私用码的登记（`{z 区, st 状态, to 去向, ids, near, fs 首见, ex 刻例图, xr 别家编号, g 字形, by, at, note}`，
-    空值不出）、`un` `[本标准私用码…]`（`near` 是本字、状态还能用的码）。
+    `zn` `[zid…]`（未收字登记册里 `near` 是本字、状态还能用的）。
 
-    `registry`：登记册路径；`None` 时不出 `u`／`un`。外来私用码不出记录。"""
+    `zid_root`：登记册目录（`config/zid/`）；`None` 时不出 `zn`。私用码不出记录。"""
     db._parts()
     con = db.con
     rec: dict[str, dict] = defaultdict(dict)
@@ -110,13 +119,10 @@ def records(db, registry=None) -> dict[str, dict]:
     for a, b, src, kind, score, *_ in con.execute("SELECT a, b, src, kind, score FROM near ORDER BY a, b, src"):
         rec[a].setdefault("n", []).append([b, src, kind, round(score or 0, 4)])
         rec[b].setdefault("n", []).append([a, src, kind, round(score or 0, 4)])
-    for row in _registry(registry):
-        u = {"z": row.zone or "", "st": row.status, "to": row.replaced_by, "ids": row.ids, "near": row.near,
-             "fs": row.first_seen, "ex": row.exemplar, "xr": row.xref, "g": row.glyph, "by": row.by,
-             "at": row.at, "note": row.note}
-        rec[row.char]["u"] = {k: v for k, v in u.items() if v}
-        if row.near and row.status in U.WRITABLE:
-            rec[row.near].setdefault("un", []).append(row.char)
+    reg = _zid(zid_root)
+    for row in sorted(reg.rows, key=lambda r: r.zid) if reg else ():
+        if row.near and row.status in ("draft", "assigned") and row.near in rec:
+            rec[row.near].setdefault("zn", []).append(row.zid)
     return {c: r for c, r in rec.items() if len(c) == 1 and not _foreign(c)}
 
 
@@ -143,16 +149,16 @@ def aliases(db) -> dict[str, list]:
     return {c: sorted(map(list, {tuple(x) for x in v})) for c, v in sorted(out.items())}
 
 
-def export(db, out: Path, *, release: str = "", clean: bool = True, registry=None, exemplars=None) -> dict:
+def export(db, out: Path, *, release: str = "", clean: bool = True, zid_root=None) -> dict:
     """导出到 `out/`，返回索引（也写成 `index.<sha>.json`，`pointer.json` 指向它）。
 
-    `registry` 登记册路径、`exemplars` 刻例图目录；缺省都不出（测试与旧版用）。"""
+    `zid_root` 登记册目录（`config/zid/`）；缺省不出未收字（测试与旧版用）。"""
     out = Path(out)
     if clean and out.exists():
         shutil.rmtree(out)
     out.mkdir(parents=True, exist_ok=True)
-    rows = _registry(registry)
-    rec = records(db, registry)
+    reg = _zid(zid_root)
+    rec = records(db, zid_root)
 
     shards: dict[int, dict[str, dict]] = defaultdict(dict)
     for ch, r in rec.items():
@@ -184,19 +190,9 @@ def export(db, out: Path, *, release: str = "", clean: bool = True, registry=Non
     if al:
         name, n = _put(out, "x", "pua", al)
         files["x:pua"], sizes[name] = name, n
-    if rows:
-        lst = [[r.char, r.zone or "", r.status, r.ids, r.near] for r in sorted(rows, key=lambda r: r.cp)]
-        name, n = _put(out, "u", "list", lst)
-        files["u:list"], sizes[name] = name, n
-    shots: dict[str, str] = {}
-    if exemplars and Path(exemplars).is_dir():
-        have = {p.stem: p for p in Path(exemplars).iterdir() if p.is_file()}
-        for sha in sorted({r.exemplar for r in rows if r.exemplar}):
-            if sha in have:
-                name = f"e/{sha}{have[sha].suffix.lower()}"
-                (out / "e").mkdir(exist_ok=True)
-                shutil.copyfile(have[sha], out / name)
-                shots[sha], sizes[name] = name, have[sha].stat().st_size
+    if reg and reg.rows:
+        name, n = _put(out, "z", "all", zid_rows(reg))
+        files["z:all"], sizes[name] = name, n
 
     blocks: dict[str, int] = defaultdict(int)
     for ch, r in rec.items():
@@ -206,13 +202,11 @@ def export(db, out: Path, *, release: str = "", clean: bool = True, registry=Non
     index = {"format": FORMAT, "version": db.version, "release": release, "files": files,
              "blocks": dict(sorted(blocks.items())), "sources": srcs,
              "chars": len(rec), "bytes": sum(sizes.values())}
-    if rows:
-        uz: dict[str, int] = defaultdict(int)
-        for r in rows:
-            uz[f"{r.zone}:{r.status}"] += 1
-        index["uchar"] = dict(sorted(uz.items()))
-    if shots:
-        index["exemplars"] = shots
+    if reg and reg.rows:
+        zs: dict[str, int] = defaultdict(int)
+        for r in reg.rows:
+            zs[r.status] += 1
+        index["zid"] = dict(sorted(zs.items()))
     name, _ = _put(out, "", "index", index)
     (out / "pointer.json").write_bytes(_dump({"format": FORMAT, "index": name, "version": db.version,
                                               "release": release}))
@@ -226,4 +220,4 @@ def changed_files(old: Path, new: Path) -> list[str]:
                   if p.is_file() and (p.relative_to(new).as_posix() not in have or p.name == "pointer.json"))
 
 
-__all__ = ["FORMAT", "records", "aliases", "export", "changed_files"]
+__all__ = ["FORMAT", "records", "aliases", "zid_rows", "export", "changed_files"]
