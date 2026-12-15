@@ -134,7 +134,7 @@ def records(db, zid_root=None) -> dict[str, dict]:
     return {c: r for c, r in rec.items() if len(c) == 1 and not _foreign(c)}
 
 
-def aliases(db) -> dict[str, list]:
+def aliases(db, reg=None) -> dict[str, list]:
     """外来私用码 → `[[来源, IDS, 正字], …]`。字形来自未收字形（`forms`，有正字）和字表私用字自带的 IDS
     （`ids` 里这个码的行，正字给空串）；两样都没有、只在 `charsrc` 里出现的码给 `[[来源, "", ""]]`。"""
     db._parts()
@@ -154,6 +154,13 @@ def aliases(db) -> dict[str, list]:
     for ch, _kind, _val, src in _rows(db.con, "SELECT * FROM parts.charsrc ORDER BY ch, kind, val"):
         if len(ch) == 1 and _foreign(ch) and ch not in out:
             out[ch].append([src, "", ""])
+    if reg is not None:                            # 字表私用码 → zid：来源写字表版本，字形用登记册的 IDS，正字用最近字
+        by = {r.zid: r for r in reg.rows}
+        for z, code, src in reg.xref.get("zbpua", []):
+            r = by.get(z)
+            if r is None or not code.startswith("U+"):
+                continue
+            out[chr(int(code[2:], 16))].append([src, r.ids, r.near])
     return {c: sorted(map(list, {tuple(x) for x in v})) for c, v in sorted(out.items())}
 
 
@@ -195,7 +202,7 @@ def export(db, out: Path, *, release: str = "", clean: bool = True, zid_root=Non
         name, n = _put(out, "k", f"{kind}-{first}", codes[(kind, first)])
         files[f"k:{kind}-{first}"], sizes[name] = name, n
 
-    al = aliases(db)
+    al = aliases(db, reg)
     if al:
         name, n = _put(out, "x", "pua", al)
         files["x:pua"], sizes[name] = name, n

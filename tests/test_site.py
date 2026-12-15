@@ -79,7 +79,8 @@ def test_private_use(tmp_path):
     zd = tmp_path / "zid"
     reg = Z.Registry([Z.Row(1, "⿰玉旦", "款", "draft", "", "none", "CV3", "2026-12-06", "全唐文"),
                       Z.Row(2, "⿰木孚", "款", "withdrawn", "", "none", "Claude", "2026-12-13", "")],
-                     {"irgws": [(2, "WS2024-00001", "x")], "gb": [(1, "G2-1234", "x")]}, {})
+                     {"irgws": [(2, "WS2024-00001", "x")], "gb": [(1, "G2-1234", "x")],
+                      "zbpua": [(1, "U+F0005", "zibiao:20261215")]}, {})
     Z.dump(reg, zd)
     idx = site.export(db, tmp_path / "o", zid_root=zd)
     out = tmp_path / "o"
@@ -88,9 +89,10 @@ def test_private_use(tmp_path):
     assert not any(key.startswith("c:f") or key.startswith("c:10") for key in idx["files"])  # 私用码不当字头
     assert "k:wb-f" not in idx["files"] and "k:wb-a" not in idx["files"]   # 也不进输入码倒排
     al = json.loads((out / idx["files"]["x:pua"]).read_text(encoding="utf-8"))
-    assert al == {chr(0xF0001): [["local:zibiao", "", ""]], foreign: [["local:zibiao", "⿰⿱上示欠", "款"]]}
+    assert al == {chr(0xF0001): [["local:zibiao", "", ""]], foreign: [["local:zibiao", "⿰⿱上示欠", "款"]],
+                  chr(0xF0005): [["zibiao:20261215", "⿰玉旦", "款"]]}
     assert json.loads((out / idx["files"]["z:all"]).read_text(encoding="utf-8")) == [
-        [1, "⿰玉旦", "款", "draft", "", "none", ["gb:G2-1234"], "CV3", "2026-12-06", "全唐文"],
+        [1, "⿰玉旦", "款", "draft", "", "none", ["gb:G2-1234", "zbpua:U+F0005"], "CV3", "2026-12-06", "全唐文"],
         [2, "⿰木孚", "款", "withdrawn", "", "none", ["irgws:WS2024-00001"], "Claude", "2026-12-13", ""]]
     assert idx["zid"] == {"draft": 1, "withdrawn": 1}
     assert not any(k.startswith(("u:", "e/")) for k in idx["files"]) and "uchar" not in idx
