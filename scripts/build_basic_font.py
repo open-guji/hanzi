@@ -9,6 +9,7 @@
 - 同一个 zid 对应多个字表 id 时取第一个有字形的。
 - 脚本跑完逐个核对：新码位的 cmap、字宽、字形轮廓（按绘制指令）与来源完全一致，且码位 ↔ zid 与登记册一致；有一处不一致就退出码 1。
 - 字体名「Open Hanzi Basic」，不用来源字体的名字；许可跟随来源（OFL 1.1），版权行保留。
+- `--mark`：把登记册里的 `glyph` 同步成 src／none，网站据此知道哪些 zid 有字形可显示。
 - 需要 fontTools（`pip install fonttools`），不属于 guji_hanzi 包，只在做字体时用。
 """
 from __future__ import annotations
@@ -62,6 +63,9 @@ def main() -> int:
     ap.add_argument("--source", type=Path, required=True)
     ap.add_argument("--out", type=Path, required=True)
     ap.add_argument("--version", default="0.1", help="字体版本号")
+    ap.add_argument("--woff2", type=Path, default=None, help="另存一份 woff2（网站用，要装 brotli）")
+    ap.add_argument("--mark", action="store_true",
+                    help="核对通过后，把登记册里有字形的 zid 的 glyph 写成 src、没有的写成 none（原地改 config/zid/zid.tsv）")
     args = ap.parse_args()
 
     reg = Z.load()
@@ -129,6 +133,15 @@ def main() -> int:
         print("核对不一致：\n  " + "\n  ".join(bad[:10]), file=sys.stderr)
         return 1
     print("核对通过：码位、字宽、轮廓与来源逐个一致，码位 ↔ zid 与登记册一致")
+    if args.woff2:
+        out.flavor = "woff2"
+        out.save(args.woff2)
+        print(f"woff2：{args.woff2}（{args.woff2.stat().st_size:,} 字节）")
+    if args.mark:
+        have = {by_pua[new] for new in mapping}
+        n = Z.set_glyphs(reg, {r.zid: ("src" if r.zid in have else "none") for r in reg.rows if r.glyph in ("none", "src")})
+        Z.dump(reg)
+        print(f"登记册 glyph 已更新 {n} 行（有字形 {len(have)} 个写 src）")
     return 0
 
 

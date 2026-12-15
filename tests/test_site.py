@@ -94,3 +94,19 @@ def test_private_use(tmp_path):
         [2, "⿰木孚", "款", "withdrawn", "", "none", ["irgws:WS2024-00001"], "Claude", "2026-12-13", ""]]
     assert idx["zid"] == {"draft": 1, "withdrawn": 1}
     assert not any(k.startswith(("u:", "e/")) for k in idx["files"]) and "uchar" not in idx
+
+
+def test_font_copied_by_content(tmp_path):
+    """basic 字体的 woff2 拷成 f/<名>.<sha12>.woff2，索引 font 记路径；不给就没有这个键。"""
+    import hashlib
+    from guji_hanzi import HanziDB
+    root = tmp_path / "db"
+    root.mkdir()
+    db = HanziDB.from_tables(root, {"edges": [], "forms": [], "sources": [], "near": []},
+                             {"chars": [("款", ord("款"), "URO", "76.8", 12, "", "")], "ids": [], "comps": [], "charsrc": []})
+    f = tmp_path / "x.woff2"
+    f.write_bytes(b"wOF2-fake")
+    idx = site.export(db, tmp_path / "o", font=f)
+    name = f"f/open-hanzi-basic.{hashlib.sha256(b'wOF2-fake').hexdigest()[:12]}.woff2"
+    assert idx["font"] == name and (tmp_path / "o" / name).read_bytes() == b"wOF2-fake"
+    assert "font" not in site.export(db, tmp_path / "o2")
