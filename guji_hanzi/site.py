@@ -64,6 +64,14 @@ def _zid(root):
     return Z.load(root)
 
 
+def basic_base(reg) -> int | None:
+    """basic 字体的码位基址：`font/open-hanzi-basic.tsv` 里 zid → 码位是 `基址 + zid − 1` 的线性排法才给，否则 None。"""
+    from . import zid as Z
+    rows = reg.fonts.get(Z.BASIC_FONT) or []
+    bases = {int(pua[2:], 16) - z + 1 for z, pua in rows}
+    return bases.pop() if len(bases) == 1 else None
+
+
 def zid_rows(reg) -> list[list]:
     """登记册 → `[[zid, ids, near, 状态, 去向, 字形, ["scheme:code"…], by, at, note], …]`，按 zid 排。"""
     xr: dict[int, list[str]] = defaultdict(list)
@@ -213,6 +221,8 @@ def export(db, out: Path, *, release: str = "", clean: bool = True, zid_root=Non
              "chars": len(rec), "bytes": sum(sizes.values())}
     if font_name:
         index["font"] = font_name
+    if reg and (base := basic_base(reg)) is not None:
+        index["basic"] = {"base": base}
     if reg and reg.rows:
         zs: dict[str, int] = defaultdict(int)
         for r in reg.rows:
@@ -231,4 +241,4 @@ def changed_files(old: Path, new: Path) -> list[str]:
                   if p.is_file() and (p.relative_to(new).as_posix() not in have or p.name == "pointer.json"))
 
 
-__all__ = ["FORMAT", "records", "aliases", "zid_rows", "export", "changed_files"]
+__all__ = ["FORMAT", "records", "aliases", "zid_rows", "basic_base", "export", "changed_files"]
