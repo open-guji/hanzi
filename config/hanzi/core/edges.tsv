@@ -22627,6 +22627,7 @@
 仛	托	variant	0	zi:link		GHZR-1935.04-1>ZITOOLS-仛-1;GZ-dox.1.0-0>GZ-dox.1.4-0	
 仛	秃	variant	0	zi:link		GZ-dox.1.0-0>GZ-dox.1.6-0	
 仛	𰺸	variant	0	zi:link		GZ-dox.1.0-0>GZ-dox.1.5-0	
+仝	全	distinct	0	local:never			仝全是异义，不是异体；用户 sheldon 2026-12-14 定（字典有边，仍按异义处理；无逐条用例，待补）
 仝	全	variant	0	charcomp:rt			
 仝	全	variant	0	zi:link		GHZR-0148.02-0>TVAR-A00283_013_1-0;GHZR-0148.02-6>TVAR-A00283_013_1-0	
 仝	同	simp	1	cjkvi-simplified			
@@ -33874,6 +33875,7 @@
 勽	菢	variant	0	yitizi			
 勾	區	borrow	0	hydzd-borrowed		5299	
 勾	句	borrow	0	hydzd-borrowed		5299	
+勾	句	distinct	0	local:never			勾句是异义，不是异体；用户 sheldon 2026-12-14 定（3 家字典有边，仍按异义处理；无逐条用例，待补）
 勾	句	variant	0	charcomp:rt			
 勾	句	variant	0	yitizi			
 勾	句	variant	0	zi:link		GHZR-0283.04-15>GHZR-0618.05-11;GHZR-0618.05-0>GHZR-0283.04-0	
@@ -122220,6 +122222,7 @@
 祇	只	simp	1	local:zibiao			
 祇	示	variant	1	hydzd			
 祇	祗	borrow	0	hydzd-borrowed		5309	
+祇	祗	distinct	0	local:never			祇祗是异义，不是异体；用户 sheldon 2026-12-14 定（字典有 moe、hydzd、unihan 等边，仍按异义处理；无逐条用例，待补）
 祇	祗	variant	0	charcomp:rt			
 祇	祗	variant	0	zi:link		GHZR-2557.03-0>GHZR-2562.09-5;GHZR-2562.09-0>GHZR-2557.03-6	
 祇	祗	variant	1	local:zibiao			
@@ -174516,6 +174519,7 @@
 釅	酽	simp	1	unihan:kTraditionalVariant			
 釅	酽	variant	1	local:zibiao			
 釅	𲆥	related	0	charcomp:rt			
+釆	采	distinct	0	local:never			釆采是异义，不是异体；用户 sheldon 2026-12-14 定（2 家字典有边，仍按异义处理；无逐条用例，待补）
 釆	采	variant	0	charcomp:rt			
 釆	采	variant	0	yitizi			
 釆	采	variant	0	zi:link		GHZR-2177.02-0>TVAR-A04253_001-0;GHZR-2177.02-10>TVAR-A04253_001-0;GHZR-2177.02-11>TVAR-A04253_001-0;GHZR-2177.02-12>TVAR-A04253_001-0;GHZR-2177.02-13>TVAR-A04253_001-0;GHZR-2177.02-15>TVAR-A04253_001-0;GHZR-2177.02-18>TVAR-A04253_001-0;GHZR-2177.02-1>TVAR-A04253_001-0;GHZR-2177.02-21>TVAR-A04253_001-0;GHZR-2177.02-24>TVAR-A04253_001-0;GHZR-2177.02-25>TVAR-A04253_001-0;GHZR-2177.02-2>TVAR-A04253_001-0;GHZR-4155.11-0>UCV-336-2-0	
@@ -181069,6 +181073,7 @@
 閑	𫔮	variant	0	yitizi			
 閑	𰊨	variant	0	zi:link		GZ-henz.0.0-0>GZ-henz.0.6-0	
 閑	𲈵	related	0	charcomp:rt			
+閒	間	distinct	0	local:never			閒間是异义，不是异体；用户 sheldon 2026-12-14 定（字典有 moe 等边，仍按异义处理；无逐条用例，待补）
 閒	間	variant	0	charcomp:rt			
 閒	間	variant	0	yitizi			
 閒	間	variant	0	zi:link		GHZR-4365.04-0>GHZR-4364.08-0;GHZR-4365.04-15>GHZR-4364.08-1;GHZR-4365.04-18>GHZR-4364.08-1;GHZR-4365.04-20>GHZR-4364.08-5;GHZR-4365.04-21>GHZR-4364.08-5;GHZR-4365.04-22>GHZR-4364.08-5;GHZR-4365.04-6>GHZR-4364.08-0;V1-6A73-2>V2-907C-0	

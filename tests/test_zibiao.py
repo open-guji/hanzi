@@ -87,7 +87,7 @@ def _built(tmp_path):
         {"ch": PUA1, "u": "U+F1000", "ids": ["⿰糹𤣥"]},
         {"ch": "说", "u": "U+8BF4", "diff": ["說"]}]), encoding="utf-8")
     repo = cfg.parent
-    m = build(src, cfg, tmp_path / "out")
+    m = build(src, cfg, tmp_path / "out", builder=5)       # 5 以前字表私用码还当键
     r2 = FakeR2(tmp_path / "r2")
     publish(tmp_path / "out", repo, blob_dir=r2.root)
     return m, repo, HanziDB.open(repo=repo, root=tmp_path / "data", fetch=r2)
@@ -162,3 +162,10 @@ def test_tongjia_goes_through_build_and_stays_out_of_family(tmp_path):
     fam = db.family("说")
     assert "說" in fam and "悦" not in fam
     assert any(e.rel == "borrow" for e in db.edges("说", "悦"))
+
+
+def test_forms_ref_is_zid_when_map_given():
+    _, forms, _ = I.zibiao_rows([{"ch": "歷", "diff": [PUA1]}, {"ch": PUA1, "ids": ["⿰糹𤣥"]}], {"U+F1000": 7})
+    assert forms == [("⿰糹𤣥", "歷", "local:zibiao", "Z7")]
+    _, forms, _ = I.zibiao_rows([{"ch": "歷", "diff": [PUA1]}, {"ch": PUA1, "ids": ["⿰糹𤣥"]}], {})
+    assert forms[0][3] == ""

@@ -151,13 +151,16 @@ CODE_KINDS = ("wubi", "cangjie")
 NUM_RE = {"irgws": re.compile(r"WS\d{4}-\d{5}"), "gb": re.compile(r"G\d-\d{4}")}
 
 
-def zibiao_codes(text: str) -> tuple[list[tuple], dict]:
+def zibiao_codes(text: str, drop_pua: bool = False) -> tuple[list[tuple], dict]:
     """`zibiao-codes.tsv` → charsrc 行 `(字, 码表, 码, local:zibiao)`。码表 `wubi`／`cangjie` 的码统一小写；
     `irgws`／`gb` 的编号要合 `NUM_RE` 的格式；空码、格式不对的、别的码表丢（记 `bad`）。"""
     rows: list[tuple] = []
     st = Counter()
     for line in text.splitlines():
         p = line.split("\t")
+        if drop_pua and len(p) == 3 and len(p[0]) == 1 and is_pua(p[0]):
+            st["pua_skip"] += 1                   # 未收字的编号在 zid 的 xref 里，不以私用码为键进 charsrc
+            continue
         ok = len(p) == 3 and len(p[0]) == 1 and p[2].strip() and (
             p[1] in CODE_KINDS or (p[1] in NUM_RE and NUM_RE[p[1]].fullmatch(p[2])))
         if not ok:
@@ -257,7 +260,7 @@ def zibiao_ids(docs: list[dict]) -> tuple[list[tuple], dict]:
     return sorted(out), {"rows": len(out), "chars": len({r[0] for r in out})}
 
 
-def zibiao_rows(docs: list[dict]) -> tuple[list[Edge], list[tuple], dict]:
+def zibiao_rows(docs: list[dict], zid_of: dict[str, int] | None = None) -> tuple[list[Edge], list[tuple], dict]:
     """字表 jsonl 行（见 `build.zibiao_condense`）→ (边, 未编码形, stats)。
 
     - `diff`：字头的异体，记 (字头, 异体, variant, 有向, local:zibiao)；
@@ -265,7 +268,8 @@ def zibiao_rows(docs: list[dict]) -> tuple[list[Edge], list[tuple], dict]:
     - `tong`：字头的通假字，记 (字头, 通假字, borrow, 无向, local:zibiao)。字表没说谁本字谁借字，所以不分方向；
       `borrow` 不在族读取缺省走的关系里，永不当异体；
     - 任一端是私用区（未收字）的对**不进边表**：进 `forms`，key＝私用区那个字的 IDS，regular＝另一端编码字，
-      ref＝私用区码位。两端都是私用区的暂不收（stats `both_pua`）。
+      ref＝私用区码位；给了 `zid_of`（字表私用码 `U+F0000` → zid，来自 `xref/zbpua`，清单格式 6 起）就写 `Z<n>`，
+      没有 zid 的（已有 Unicode 码的）留空——我们不定义私用码，库里不再以字表私用码为键。两端都是私用区的暂不收（stats `both_pua`）。
     只收单个编码汉字之间的边（同 `schema.is_legacy_cjk` 口径）。"""
     ids = {d["ch"]: _ids_key(d.get("ids")) for d in docs if d.get("ch") and is_pua(d["ch"])}
     rows: list[Edge] = []
@@ -291,7 +295,9 @@ def zibiao_rows(docs: list[dict]) -> tuple[list[Edge], list[tuple], dict]:
                     if not key or not S.is_legacy_cjk(reg):
                         st[f"{field}_pua_unusable"] += 1
                         continue
-                    forms.append((key, reg, ZIBIAO_TAG, f"U+{ord(pua):04X}"))
+                    code = f"U+{ord(pua):04X}"
+                    forms.append((key, reg, ZIBIAO_TAG, code if zid_of is None else
+                                  (f"Z{zid_of[code]}" if code in zid_of else "")))
                     st[f"{field}_forms"] += 1
                 elif S.is_legacy_cjk(a) and S.is_legacy_cjk(b):
                     rows.append((a, b, rel, 0 if rel == S.BORROW else 1, ZIBIAO_TAG, "", "", ""))
