@@ -40,7 +40,7 @@ def test_import_assigns_in_zibiao_id_order_and_is_rerunnable(tmp_path):
                                        (4, "han-000006", "zibiao:x")]
     assert sorted(reg.xref["irgws"]) == [(2, "WS2015-00013", "zibiao:x"), (2, "WS2024-00002", "zibiao:x")]
     assert sorted(reg.xref["gb"]) == [(2, "G4-4141", "zibiao:x"), (2, "G5-4141", "zibiao:x")]
-    assert reg.fonts[Z.BASIC_FONT] == [(1, "U+100000"), (2, "U+100001"), (3, "U+100002"), (4, "U+100003")]
+    assert reg.fonts[Z.BASIC_FONT] == [(1, "U+F0000"), (2, "U+F0001"), (3, "U+F0002"), (4, "U+F0003")]
     assert Z.validate(reg) == []
 
     Z.dump(reg, tmp_path)
@@ -60,7 +60,7 @@ def test_status_changes_drop_from_basic_font_and_keep_the_number():
     with pytest.raises(ValueError):
         Z.add(reg, ids="⿰木孚", by="t", at="2026-12-13")                # 同形不另发
     Z.set_status(reg, 2, "superseded", "U+31350")
-    assert reg.fonts[Z.BASIC_FONT] == [(1, "U+100000")]                  # 码位空着，不让给别的字
+    assert reg.fonts[Z.BASIC_FONT] == [(1, "U+F0000")]                  # 码位空着，不让给别的字
     assert Z.add(reg, ids="⿰木孚", by="t", at="2026-12-13").zid == 3     # 已被收录的不挡新发，编号也不回收
     assert Z.validate(reg) == []
 
@@ -70,7 +70,7 @@ def test_validate_catches_problems():
                       Z.Row(3, ids="⿰玉旦", by="a", at="2026-12-06", status="merged", replaced_by="Z9"),
                       Z.Row(4, ids="玉", by="a", at="x", status="assigned")],
                      {"irgws": [(1, "WS24-1", "s")], "kanripo": [(1, "x", "s")]},
-                     {Z.BASIC_FONT: [(1, "U+100005")]})
+                     {Z.BASIC_FONT: [(1, "U+F0005")]})
     bad = "\n".join(Z.validate(reg))
     for want in ("连续", "Z3 已并入", "Z4 缺登记人或日期", "Z4 已审定，IDS 不合格", "格式不对", "不收这种字符集",
                  "与公式"):

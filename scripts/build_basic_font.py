@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""生成 basic 字体 open-hanzi-basic：zid → 第 16 平面码位（U+100000 + zid − 1）的字形。
+"""生成 basic 字体 open-hanzi-basic：zid → 第 15 平面码位（U+F0000 + zid − 1）的字形。
 
     python scripts/build_basic_font.py --han-dir <han_*.jsonl 目录> --source JusongMinchoExt1-Regular.otf --out open-hanzi-basic.otf
 
