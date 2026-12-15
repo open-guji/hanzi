@@ -101,6 +101,7 @@ def main(argv: list[str] | None = None) -> int:
     st = sub.add_parser("site", help="导出字典网站的静态分片（按内容命名，见 guji_hanzi/site.py）")
     st.add_argument("out", type=Path)
     st.add_argument("--version", default="", help="库版本，缺省当前版")
+    st.add_argument("--font", type=Path, default=None, help="basic 字体的 woff2（拷进 f/，索引 font 键）")
     st.add_argument("--old", type=Path, default=None, help="上次导出的目录：列出这次要上传的文件")
     args = ap.parse_args(argv)
     if args.cmd == "site":
@@ -110,7 +111,7 @@ def main(argv: list[str] | None = None) -> int:
         m = read_manifest(args.version or None)
         from . import hanzi_root
         from .zid import DIR as ZID_DIR
-        res = site.export(db, args.out, release=m.get("release", ""), zid_root=hanzi_root() / ZID_DIR)
+        res = site.export(db, args.out, release=m.get("release", ""), zid_root=hanzi_root() / ZID_DIR, font=args.font)
         print(f"{res['version']}：{res['chars']} 字、{res['files_n']} 个文件、{res['bytes']:,} 字节 → {args.out}"
               f"（入口 {res['index']}）", file=sys.stderr)
         if args.old:

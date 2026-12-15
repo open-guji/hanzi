@@ -64,6 +64,14 @@ def _zid(root):
     return Z.load(root)
 
 
+def basic_base(reg) -> int | None:
+    """basic 字体的码位基址：`font/open-hanzi-basic.tsv` 里 zid → 码位是 `基址 + zid − 1` 的线性排法才给，否则 None。"""
+    from . import zid as Z
+    rows = reg.fonts.get(Z.BASIC_FONT) or []
+    bases = {int(pua[2:], 16) - z + 1 for z, pua in rows}
+    return bases.pop() if len(bases) == 1 else None
+
+
 def zid_rows(reg) -> list[list]:
     """登记册 → `[[zid, ids, near, 状态, 去向, 字形, ["scheme:code"…], by, at, note], …]`，按 zid 排。"""
     xr: dict[int, list[str]] = defaultdict(list)
@@ -149,10 +157,11 @@ def aliases(db) -> dict[str, list]:
     return {c: sorted(map(list, {tuple(x) for x in v})) for c, v in sorted(out.items())}
 
 
-def export(db, out: Path, *, release: str = "", clean: bool = True, zid_root=None) -> dict:
+def export(db, out: Path, *, release: str = "", clean: bool = True, zid_root=None, font=None) -> dict:
     """导出到 `out/`，返回索引（也写成 `index.<sha>.json`，`pointer.json` 指向它）。
 
-    `zid_root` 登记册目录（`config/zid/`）；缺省不出未收字（测试与旧版用）。"""
+    `zid_root` 登记册目录（`config/zid/`）；缺省不出未收字（测试与旧版用）。
+    `font` basic 字体的 woff2 文件，拷成 `f/open-hanzi-basic.<sha12>.woff2`，索引里 `font` 记路径。"""
     out = Path(out)
     if clean and out.exists():
         shutil.rmtree(out)
@@ -194,6 +203,14 @@ def export(db, out: Path, *, release: str = "", clean: bool = True, zid_root=Non
         name, n = _put(out, "z", "all", zid_rows(reg))
         files["z:all"], sizes[name] = name, n
 
+    font_name = ""
+    if font and Path(font).is_file():
+        data = Path(font).read_bytes()
+        font_name = f"f/open-hanzi-basic.{hashlib.sha256(data).hexdigest()[:12]}.woff2"
+        (out / "f").mkdir(exist_ok=True)
+        (out / font_name).write_bytes(data)
+        sizes[font_name] = len(data)
+
     blocks: dict[str, int] = defaultdict(int)
     for ch, r in rec.items():
         if r.get("b"):
@@ -202,6 +219,10 @@ def export(db, out: Path, *, release: str = "", clean: bool = True, zid_root=Non
     index = {"format": FORMAT, "version": db.version, "release": release, "files": files,
              "blocks": dict(sorted(blocks.items())), "sources": srcs,
              "chars": len(rec), "bytes": sum(sizes.values())}
+    if font_name:
+        index["font"] = font_name
+    if reg and (base := basic_base(reg)) is not None:
+        index["basic"] = {"base": base}
     if reg and reg.rows:
         zs: dict[str, int] = defaultdict(int)
         for r in reg.rows:
@@ -220,4 +241,4 @@ def changed_files(old: Path, new: Path) -> list[str]:
                   if p.is_file() and (p.relative_to(new).as_posix() not in have or p.name == "pointer.json"))
 
 
-__all__ = ["FORMAT", "records", "aliases", "zid_rows", "export", "changed_files"]
+__all__ = ["FORMAT", "records", "aliases", "zid_rows", "basic_base", "export", "changed_files"]

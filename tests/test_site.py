@@ -94,3 +94,35 @@ def test_private_use(tmp_path):
         [2, "⿰木孚", "款", "withdrawn", "", "none", ["irgws:WS2024-00001"], "Claude", "2026-12-13", ""]]
     assert idx["zid"] == {"draft": 1, "withdrawn": 1}
     assert not any(k.startswith(("u:", "e/")) for k in idx["files"]) and "uchar" not in idx
+
+
+def test_font_copied_by_content(tmp_path):
+    """basic 字体的 woff2 拷成 f/<名>.<sha12>.woff2，索引 font 记路径；不给就没有这个键。"""
+    import hashlib
+    from guji_hanzi import HanziDB
+    root = tmp_path / "db"
+    root.mkdir()
+    db = HanziDB.from_tables(root, {"edges": [], "forms": [], "sources": [], "near": []},
+                             {"chars": [("款", ord("款"), "URO", "76.8", 12, "", "")], "ids": [], "comps": [], "charsrc": []})
+    f = tmp_path / "x.woff2"
+    f.write_bytes(b"wOF2-fake")
+    idx = site.export(db, tmp_path / "o", font=f)
+    name = f"f/open-hanzi-basic.{hashlib.sha256(b'wOF2-fake').hexdigest()[:12]}.woff2"
+    assert idx["font"] == name and (tmp_path / "o" / name).read_bytes() == b"wOF2-fake"
+    assert "font" not in site.export(db, tmp_path / "o2")
+
+
+def test_basic_base_from_font_table(tmp_path):
+    """basic 字体基址从 font 表推出：线性排法才给，进索引 basic.base；换了基址网站不用改。"""
+    from guji_hanzi import HanziDB
+    from guji_hanzi import zid as Z
+    root = tmp_path / "db"
+    root.mkdir()
+    db = HanziDB.from_tables(root, {"edges": [], "forms": [], "sources": [], "near": []},
+                             {"chars": [("款", ord("款"), "URO", "76.8", 12, "", "")], "ids": [], "comps": [], "charsrc": []})
+    for base in (0x100000, 0xF0000):
+        reg = Z.Registry([Z.Row(1, "⿰玉旦"), Z.Row(2, "⿰木孚")], {}, {Z.BASIC_FONT: [(1, f"U+{base:X}"), (2, f"U+{base + 1:X}")]})
+        Z.dump(reg, tmp_path / f"z{base:x}")
+        assert site.export(db, tmp_path / f"o{base:x}", zid_root=tmp_path / f"z{base:x}")["basic"] == {"base": base}
+    reg = Z.Registry([Z.Row(1, "⿰玉旦"), Z.Row(2, "⿰木孚")], {}, {Z.BASIC_FONT: [(1, "U+100000"), (2, "U+100005")]})
+    assert site.basic_base(reg) is None

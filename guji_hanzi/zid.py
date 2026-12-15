@@ -310,6 +310,18 @@ def add(reg: Registry, *, ids: str, by: str, at: str, near: str = "", note: str 
     return row
 
 
+def set_glyphs(reg: Registry, glyph: dict[int, str]) -> int:
+    """批量改字形来历 `{zid: src|auto|hand|none}`，返回改了几行。"""
+    n = 0
+    for i, r in enumerate(reg.rows):
+        g = glyph.get(r.zid)
+        if g is not None and g != r.glyph:
+            assert g in GLYPHS, g
+            reg.rows[i] = replace(r, glyph=g)
+            n += 1
+    return n
+
+
 def set_status(reg: Registry, z: int, status: str, replaced_by: str = "") -> Row:
     i = next(i for i, r in enumerate(reg.rows) if r.zid == z)
     reg.rows[i] = replace(reg.rows[i], status=status, replaced_by=replaced_by)
