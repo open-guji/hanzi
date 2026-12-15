@@ -47,10 +47,10 @@ def test_import_assigns_in_zibiao_id_order_and_is_rerunnable(tmp_path):
     again = Z.load(tmp_path)
     assert again.rows == reg.rows
     st2 = Z.import_zibiao(again, _docs(), src="zibiao:x", by="t", at="2026-12-14")
-    assert st2["new"] == 0 and st2["skipped"] == 3
+    assert st2["new"] == 0 and len(st2["same_as"]) == 3      # 重跑靠 IDS 认老字，字表 id 重新填
     Z.dump(again, tmp_path / "b")
     Z.dump(reg, tmp_path / "a")
-    for name in ("zid.tsv", "xref/han.tsv", "xref/irgws.tsv", "xref/gb.tsv", "font/open-hanzi-basic.tsv"):
+    for name in ("zid.tsv", "xref/han.tsv", "xref/zbpua.tsv", "xref/irgws.tsv", "xref/gb.tsv", "font/open-hanzi-basic.tsv"):
         assert (tmp_path / "a" / name).read_bytes() == (tmp_path / "b" / name).read_bytes()
 
 
@@ -96,3 +96,16 @@ def test_repo_registry_is_valid():
     reg = Z.load(hanzi_root() / Z.DIR)
     assert Z.validate(reg) == []
     assert reg.rows[0].ids == "⿰玉旦"
+
+
+def test_rerun_with_renumbered_han_ids_keeps_zid(tmp_path):
+    """字表 id 按行序编号，换版会重排：重跑后 zid 不变，han 对照换成新版的号。"""
+    reg = Z.Registry([], {}, {})
+    Z.import_zibiao(reg, _docs(), src="zibiao:x", by="t", at="2026-12-14")
+    before = {r.zid: r.ids for r in reg.rows}
+    docs = _docs()
+    for d in docs:
+        d["id"] = "han-9" + d["id"][5:]
+    st = Z.import_zibiao(reg, docs, src="zibiao:y", by="t", at="2026-12-15")
+    assert st["new"] == 0 and {r.zid: r.ids for r in reg.rows} == before
+    assert all(c.startswith("han-9") for _, c, _ in reg.xref["han"]) and {s for *_, s in reg.xref["han"]} == {"zibiao:y"}
