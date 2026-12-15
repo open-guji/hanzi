@@ -6,7 +6,7 @@
 - zid 是从 1 起的整数，只增不回收，永不改派；人看写 `Z1`。编号不含语义。
 - 状态是属性：草稿审定后 zid 不变，只改 `status`。
 - 私用区码位只是字体的输出编码：`font/<字体>.tsv` 记 zid → PUA。basic 字体 `open-hanzi-basic`
-  按 `U+100000 + zid − 1`，只收 draft／assigned。
+  按 `U+F0000 + zid`，只收 draft／assigned。
 - 外界字符集的编号每种一个文件 `xref/<scheme>.tsv`，只收大型、稳定、成熟的（IRG 工作集流水号、国标区位）
   和项目组字表的字 id（`han`）。
 - 字和原文本的对应不进登记册。
@@ -40,11 +40,13 @@ SCHEMES = {
     "irgws": re.compile(r"WS\d{4}-\d{5}"),
     "gb": re.compile(r"G\d-\d{4}"),
     "han": re.compile(r"han-\d{6}"),
+    #: 项目组字表里这个字占的私用码（只当他们那一版的对照，我们不定义、不依赖）
+    "zbpua": re.compile(r"U\+(?:E[0-9A-F]{3}|F[0-8][0-9A-F]{2}|F[0-9A-F]{4}|10[0-9A-F]{4})"),
     "cns": re.compile(r"\d{1,2}-[0-9A-F]{4}"),
 }
 BASIC_FONT = "open-hanzi-basic"
-BASIC_BASE = 0x100000
-BASIC_LAST = 0x10FFFD
+BASIC_BASE = 0xF0000        # 第 15 平面（私用区 A）起：码位 = U+F0000 + zid（zid 从 1 起，所以 U+F0000 本身空着）；到 U+FFFFD，容量 zid 1–65,533
+BASIC_LAST = 0xFFFFD
 _DATE = re.compile(r"\d{4}-\d{2}-\d{2}")
 _CODEPOINT = re.compile(r"U\+[0-9A-F]{4,6}")
 
@@ -80,7 +82,7 @@ def zname(z: int) -> str:
 
 
 def basic_pua(z: int) -> str:
-    return f"U+{BASIC_BASE + z - 1:06X}"
+    return f"U+{BASIC_BASE + z:04X}"
 
 
 def _root(root) -> Path:
@@ -136,9 +138,9 @@ def dump(reg: Registry, root=None) -> Path:
 
 
 def basic_font(rows: list[Row]) -> list[tuple[int, str]]:
-    """basic 字体的映射：draft／assigned 的 zid，按公式落在第 16 平面。"""
+    """basic 字体的映射：draft／assigned 的 zid，按公式落在第 15 平面（A 区）。"""
     return [(r.zid, basic_pua(r.zid)) for r in sorted(rows, key=lambda r: r.zid)
-            if r.status in WRITABLE and BASIC_BASE + r.zid - 1 <= BASIC_LAST]
+            if r.status in WRITABLE and BASIC_BASE + r.zid <= BASIC_LAST]
 
 
 def validate(reg: Registry) -> list[str]:
@@ -195,14 +197,14 @@ def validate(reg: Registry) -> list[str]:
         for z, pua in rows:
             if z not in by:
                 bad.append(f"font/{font}：{zname(z)} 不在主表")
-            if not _CODEPOINT.fullmatch(pua) or not (0x100000 <= int(pua[2:], 16) <= BASIC_LAST
+            if not _CODEPOINT.fullmatch(pua) or not (0x10000 <= int(pua[2:], 16) <= 0x10FFFD
                                                      or 0xF0000 <= int(pua[2:], 16) <= 0xFFFFD
                                                      or 0xE000 <= int(pua[2:], 16) <= 0xF8FF):
                 bad.append(f"font/{font}：{zname(z)} 码位 {pua} 不在私用区")
             if seen.setdefault(pua, z) != z:
                 bad.append(f"font/{font}：{pua} 给了两个 zid")
     if BASIC_FONT in reg.fonts and sorted(reg.fonts[BASIC_FONT]) != basic_font(reg.rows):
-        bad.append(f"font/{BASIC_FONT}.tsv 与公式（U+100000＋zid−1，只收 draft／assigned）不符：跑 zid font 重出")
+        bad.append(f"font/{BASIC_FONT}.tsv 与公式（U+F0000＋zid，只收 draft／assigned）不符：跑 zid font 重出")
     return bad
 
 
@@ -222,7 +224,9 @@ def _is_pua(c: str) -> bool:
 def import_zibiao(reg: Registry, docs: list[dict], *, src: str, by: str, at: str) -> dict:
     """项目组字表（`han_*.jsonl` 的行）里的私用区字 → 发 draft zid，按字表 id 顺序；原地改 `reg`。
 
-    - 已在 `xref/han` 里的字表 id 跳过（可重跑）；
+    - **字表 id（`han-NNNNNN`）按行序编号，换一版字表就会重排**（12-15 版插了 3 个编码字，旧私用字有 5,259 个换了号），
+      所以它只在发它的那一版字表里算数：重跑时先删掉旧的 `zibiao:*` 来源的 han／irgws／gb 行，按这一版重填；
+      zid 靠 IDS 认老字，不靠字表 id，已发的 zid 不变；
     - 任一种 IDS 写法与字表里某个已编码字的写法相同的，算已有 Unicode 码，不发（列进返回值 `encoded`）；
     - 与登记册里还能用的 zid IDS 相同的，不另发，只补 xref（`same_as`）；
     - IDS 取第一种写法（去掉地区标记）；`near` 取字表异体关系里唯一的那个已编码字；
@@ -242,9 +246,11 @@ def import_zibiao(reg: Registry, docs: list[dict], *, src: str, by: str, at: str
                 near[ch].add(b)
             if b and _is_pua(b) and not _is_pua(ch):
                 near[b].add(ch)
-    have_han = {code: z for z, code, _ in reg.xref.get("han", [])}
+    prev_pua = {code: z for z, code, src_ in reg.xref.get("zbpua", []) if src_.startswith("zibiao:")}
+    for scheme in ("han", "zbpua", "irgws", "gb"):                  # 旧版字表的外界编号作废，按这一版重填
+        reg.xref[scheme] = [x for x in reg.xref.get(scheme, []) if not x[2].startswith("zibiao:")]
     live = {r.ids: r.zid for r in reg.rows if r.status in WRITABLE and r.ids != "?"}
-    st = {"new": 0, "skipped": 0, "encoded": [], "same_as": []}
+    st = {"new": 0, "skipped": 0, "encoded": [], "same_as": [], "now_encoded": []}
 
     def add_x(scheme: str, z: int, code: str) -> None:
         if SCHEMES[scheme].fullmatch(code):
@@ -252,16 +258,16 @@ def import_zibiao(reg: Registry, docs: list[dict], *, src: str, by: str, at: str
 
     for d in sorted((d for d in docs if _is_pua(d.get("ch", ""))), key=lambda d: d.get("id", "")):
         hid = d.get("id", "")
-        if hid in have_han:
-            st["skipped"] += 1
-            continue
         alts = _first_ids(d.get("ids"))
         hit = next((enc[s] for s in alts if s in enc), "")
         if hit:
             st["encoded"].append((hid, d.get("unicode", ""), alts[0], hit))
             continue
         ids = alts[0] if alts else "?"
-        if ids in live:
+        if ids == "?" and d.get("unicode", "") in prev_pua:       # 没有 IDS 的字只能靠上一版的私用码认
+            z = prev_pua[d["unicode"]]
+            st["same_as"].append((hid, zname(z)))
+        elif ids in live:
             z = live[ids]
             st["same_as"].append((hid, zname(z)))
         else:
@@ -272,12 +278,15 @@ def import_zibiao(reg: Registry, docs: list[dict], *, src: str, by: str, at: str
             live[ids] = z
             st["new"] += 1
         add_x("han", z, hid)
+        add_x("zbpua", z, d.get("unicode", ""))
         for rnd, vals in sorted((d.get("IRG_code") or {}).items()):
             for v in ([vals] if isinstance(vals, str) else vals or ()):
                 add_x("irgws", z, f"{rnd}-{str(v).strip()}")
         for p in ((d.get("book_source") or {}).get("ch") or {}).get("proposal") or ():
             if isinstance(p, dict):
                 add_x("gb", z, f"{p.get('name', '')}-{p.get('se_num', '')}")
+    # 已发的 zid 的 IDS 现在有了 Unicode 码（字表补了编码字）：只报，不自动改状态
+    st["now_encoded"] = [(r.zid, r.ids, enc[r.ids]) for r in reg.rows if r.status in WRITABLE and r.ids in enc]
     reg.fonts[BASIC_FONT] = basic_font(reg.rows)
     return st
 

@@ -59,7 +59,7 @@ def test_builder5_puts_pua_ids_in_parts_and_builder4_rebuild_is_unchanged(tmp_pa
     _write_han(tmp_path / "j")
     zibiao_condense(tmp_path / "j", src / ZIBIAO_FILE)
     zibiao_codes(tmp_path / "j", src / ZIBIAO_CODES_FILE)
-    m5 = build(src, cfg, tmp_path / "o5")
+    m5 = build(src, cfg, tmp_path / "o5", builder=5)
     assert m5["builder"] == 5 and m5["stats"]["local:zibiao"]["ids"] == {"rows": 2, "chars": 1}
     ids = (tmp_path / "o5" / "parts" / "ids.tsv").read_text(encoding="utf-8")
     assert f"{PUA}\tlocal:zibiao\t⿰亻汇\t.,G\n" in ids
@@ -90,3 +90,19 @@ def test_site_record_and_alias_carry_new_fields(tmp_path):
     assert al == {PUA: [["local:zibiao", "⿰亻汇", ""]],
                   "\U000f102e": [["local:zibiao", "⿰⿱上示欠", "款"]]}             # 同一写法不重复
     assert not any(k.startswith("c:f") for k in idx["files"])
+
+
+def test_builder6_is_keyed_by_zid_not_by_zibiao_private_codes(tmp_path):
+    """清单格式 6：字表私用字的 IDS、编号不进 ids／charsrc；forms.ref 写 zid（靠 xref/zbpua），没有 zid 的留空。"""
+    src = _make_src(tmp_path)
+    cfg = _make_cfg(tmp_path)
+    _write_han(tmp_path / "j")
+    zibiao_condense(tmp_path / "j", src / ZIBIAO_FILE)
+    zibiao_codes(tmp_path / "j", src / ZIBIAO_CODES_FILE)
+    m6 = build(src, cfg, tmp_path / "o6")
+    assert m6["builder"] == 6 and "ids" not in m6["stats"]["local:zibiao"]
+    ids = (tmp_path / "o6" / "parts" / "ids.tsv").read_text(encoding="utf-8")
+    assert "local:zibiao" not in ids
+    rows = (tmp_path / "o6" / "parts" / "charsrc.tsv").read_text(encoding="utf-8")
+    assert PUA not in rows and "一\tgb\tG0-5027\tlocal:zibiao\n" in rows
+    assert m6["stats"]["zibiao-codes"]["pua_skip"] >= 1

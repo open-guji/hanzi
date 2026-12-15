@@ -6,7 +6,7 @@
 
 ## 现在是哪一版
 
-当前版 `hanzi-a4c161410e24`（2026.12.3，清单 `config/hanzi/manifest.json`）：关系边 228,776 条、未收形 37,960 条、来源 23 个；部件包（字属性、IDS、直接部件、各地源编号与输入码 charsrc）按 sha 放在对象存储，第一次用到部件检索时才取。
+当前版 `hanzi-6f9fbd66edd1`（2026.12.5，清单 `config/hanzi/manifest.json`）：关系边 228,781 条、未收形 37,960 条、来源 23 个；部件包（字属性、IDS、直接部件、各地源编号与输入码 charsrc）按 sha 放在对象存储，第一次用到部件检索时才取。
 
 ## 目录
 
@@ -24,6 +24,7 @@
 | `config/variants/variants.json` | 管线第三步现役的异体表，留作导出核对的对照 |
 | `guji_hanzi/site.py` | 字典网站的静态分片导出（按内容命名，`python -m guji_hanzi site <目录>`），见 `doc/字典网站-数据存放-2026-12-11.md` |
 | `scripts/build_hanzi_db.py` | 构建、发布、核对可复现、列出待进库的边、上传 |
+| `doc/编号与字体关系-2026-12-15.md` | zid、字表（han-id、私用码、沮诵明朝）、basic 字体几套编号的关系与现状核对 |
 | `doc/数据结构.md` | 数据结构手册：每张表、清单、网站分片的字段、类型、含义、示例 |
 | `doc/改动层与版本.md` | 人定小表逐表的格式与出处写法、版本与发布的规矩 |
 | `doc/` | 总设计、需求起点、第一期验收 |
@@ -83,7 +84,7 @@ python -m guji_hanzi diff current pending --chars 某书字表.tsv   # 只看这
 
 Unicode 没收的汉字，每个发一个 **zid**（open-hanzi-id）：从 1 起的整数，只增不回收，人看写 `Z1`。私用区码位只是字体的输出编码，按字体各记一张表。2026-12-13 Sheldon 定，取代原来「私用码即身份」的 `config/uchar/`（2026-12-14 已删）。字段见 `doc/数据结构.md` 4.5.1。 basic 字体 `open-hanzi-basic` 由 `scripts/build_basic_font.py` 从沮诵明朝擴1（OFL）生成，字体文件不进本仓。
 
-- 登记册 `config/zid/`：`zid.tsv` 主表；`xref/<scheme>.tsv` 外界编号（IRG 工作集流水号、国标区位、项目组字表 id），每种一个文件；`font/<字体>.tsv` zid→PUA，basic 字体 `U+100000＋zid−1`。
+- 登记册 `config/zid/`：`zid.tsv` 主表；`xref/<scheme>.tsv` 外界编号（IRG 工作集流水号、国标区位、项目组字表 id），每种一个文件；`font/<字体>.tsv` zid→PUA，basic 字体 `U+F0000＋zid`（第 15 平面，A 区）。
 - 草稿审定后 zid 不变，只改状态；被 Unicode 收录的改 superseded 并记码位，编号留着。
 - 只收汉字。篆隶等古文字形和符号跟着册走，不进登记册。字和原文本的对应另外维护。
 

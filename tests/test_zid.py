@@ -40,17 +40,17 @@ def test_import_assigns_in_zibiao_id_order_and_is_rerunnable(tmp_path):
                                        (4, "han-000006", "zibiao:x")]
     assert sorted(reg.xref["irgws"]) == [(2, "WS2015-00013", "zibiao:x"), (2, "WS2024-00002", "zibiao:x")]
     assert sorted(reg.xref["gb"]) == [(2, "G4-4141", "zibiao:x"), (2, "G5-4141", "zibiao:x")]
-    assert reg.fonts[Z.BASIC_FONT] == [(1, "U+100000"), (2, "U+100001"), (3, "U+100002"), (4, "U+100003")]
+    assert reg.fonts[Z.BASIC_FONT] == [(1, "U+F0001"), (2, "U+F0002"), (3, "U+F0003"), (4, "U+F0004")]
     assert Z.validate(reg) == []
 
     Z.dump(reg, tmp_path)
     again = Z.load(tmp_path)
     assert again.rows == reg.rows
     st2 = Z.import_zibiao(again, _docs(), src="zibiao:x", by="t", at="2026-12-14")
-    assert st2["new"] == 0 and st2["skipped"] == 3
+    assert st2["new"] == 0 and len(st2["same_as"]) == 3      # 重跑靠 IDS 认老字，字表 id 重新填
     Z.dump(again, tmp_path / "b")
     Z.dump(reg, tmp_path / "a")
-    for name in ("zid.tsv", "xref/han.tsv", "xref/irgws.tsv", "xref/gb.tsv", "font/open-hanzi-basic.tsv"):
+    for name in ("zid.tsv", "xref/han.tsv", "xref/zbpua.tsv", "xref/irgws.tsv", "xref/gb.tsv", "font/open-hanzi-basic.tsv"):
         assert (tmp_path / "a" / name).read_bytes() == (tmp_path / "b" / name).read_bytes()
 
 
@@ -60,7 +60,7 @@ def test_status_changes_drop_from_basic_font_and_keep_the_number():
     with pytest.raises(ValueError):
         Z.add(reg, ids="⿰木孚", by="t", at="2026-12-13")                # 同形不另发
     Z.set_status(reg, 2, "superseded", "U+31350")
-    assert reg.fonts[Z.BASIC_FONT] == [(1, "U+100000")]                  # 码位空着，不让给别的字
+    assert reg.fonts[Z.BASIC_FONT] == [(1, "U+F0001")]                  # 码位空着，不让给别的字
     assert Z.add(reg, ids="⿰木孚", by="t", at="2026-12-13").zid == 3     # 已被收录的不挡新发，编号也不回收
     assert Z.validate(reg) == []
 
@@ -70,7 +70,7 @@ def test_validate_catches_problems():
                       Z.Row(3, ids="⿰玉旦", by="a", at="2026-12-06", status="merged", replaced_by="Z9"),
                       Z.Row(4, ids="玉", by="a", at="x", status="assigned")],
                      {"irgws": [(1, "WS24-1", "s")], "kanripo": [(1, "x", "s")]},
-                     {Z.BASIC_FONT: [(1, "U+100005")]})
+                     {Z.BASIC_FONT: [(1, "U+F0006")]})
     bad = "\n".join(Z.validate(reg))
     for want in ("连续", "Z3 已并入", "Z4 缺登记人或日期", "Z4 已审定，IDS 不合格", "格式不对", "不收这种字符集",
                  "与公式"):
@@ -96,3 +96,16 @@ def test_repo_registry_is_valid():
     reg = Z.load(hanzi_root() / Z.DIR)
     assert Z.validate(reg) == []
     assert reg.rows[0].ids == "⿰玉旦"
+
+
+def test_rerun_with_renumbered_han_ids_keeps_zid(tmp_path):
+    """字表 id 按行序编号，换版会重排：重跑后 zid 不变，han 对照换成新版的号。"""
+    reg = Z.Registry([], {}, {})
+    Z.import_zibiao(reg, _docs(), src="zibiao:x", by="t", at="2026-12-14")
+    before = {r.zid: r.ids for r in reg.rows}
+    docs = _docs()
+    for d in docs:
+        d["id"] = "han-9" + d["id"][5:]
+    st = Z.import_zibiao(reg, docs, src="zibiao:y", by="t", at="2026-12-15")
+    assert st["new"] == 0 and {r.zid: r.ids for r in reg.rows} == before
+    assert all(c.startswith("han-9") for _, c, _ in reg.xref["han"]) and {s for *_, s in reg.xref["han"]} == {"zibiao:y"}

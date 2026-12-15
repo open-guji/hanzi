@@ -32,7 +32,11 @@ from .ids import leaves
 #: 4（2026-12-11）起部件包多一张 `charsrc`（IRG 各地源编号、五笔、仓颉），给字典网站用。
 #: 5（2026-12-13）起字表的私用区字（外来私用码）带的 IDS 进 `ids`（src `local:zibiao`）；
 #: 字表的 IRG 工作集流水号、国标区位随 `zibiao-codes.tsv` 进 `charsrc`（新资料才有，旧资料重建不变）。
-BUILDER_VERSION = 5
+#: 6（2026-12-15）起库里不再以字表私用码为键：字表私用字的 IDS 不进 `ids`、私用字的编号不进 `charsrc`
+#: （都归 zid 登记册），`forms.ref` 写 zid（`Z<n>`，靠 `config/zid/xref/zbpua.tsv`）。
+BUILDER_VERSION = 6
+#: 这一版起以 zid 为键。
+ZID_KEYED_SINCE = 6
 #: 字表私用字的 IDS 从这一版清单格式起进 `ids`。
 ZIBIAO_IDS_SINCE = 5
 #: 字表 jsonl 的文件名：12-06 版 `dict_*.jsonl`，12-12 版 `han/han_*.jsonl`。
@@ -48,7 +52,7 @@ ZIBIAO_FILE = "zibiao.jsonl"
 ZIBIAO_CODES_FILE = "zibiao-codes.tsv"
 #: 构建读的本仓小表（相对 `config/`）。它们天天有人往里加行，不在清单的 `raw` 里；
 #: 发布时各留一份快照在 `config/hanzi/inputs/<版本>/`，以后才能逐字节重建那一版（见 `frozen_inputs`）。
-CFG_INPUTS = ("variants/local_edges.json", "variants/never_group.json")
+CFG_INPUTS = ("variants/local_edges.json", "variants/never_group.json", "zid/xref/zbpua.tsv")
 INPUTS_DIR = "inputs"
 
 
@@ -309,7 +313,8 @@ def collect(src: Path, cfg: Path, builder: int = BUILDER_VERSION) -> tuple[dict[
         tables["charsrc"] += rows
         used_src.add(I.IRG_TAG)
     if want_charsrc and (src / ZIBIAO_CODES_FILE).exists():
-        rows, stats["zibiao-codes"] = I.zibiao_codes((src / ZIBIAO_CODES_FILE).read_text(encoding="utf-8"))
+        rows, stats["zibiao-codes"] = I.zibiao_codes((src / ZIBIAO_CODES_FILE).read_text(encoding="utf-8"),
+                                                  drop_pua=builder >= ZID_KEYED_SINCE)
         tables["charsrc"] += rows
         used_src.add(I.ZIBIAO_TAG)
 
@@ -348,11 +353,18 @@ def collect(src: Path, cfg: Path, builder: int = BUILDER_VERSION) -> tuple[dict[
 
     if (src / ZIBIAO_FILE).exists():
         docs = [json.loads(x) for x in (src / ZIBIAO_FILE).read_text(encoding="utf-8").splitlines() if x]
-        rows, forms, stats["local:zibiao"] = I.zibiao_rows(docs)
+        zid_of = None
+        if builder >= ZID_KEYED_SINCE:
+            zid_of = {}
+            if (p := cfg / "zid" / "xref" / "zbpua.tsv").exists():
+                for ln in p.read_text(encoding="utf-8").splitlines()[1:]:
+                    z, code, _s = ln.split("\t")
+                    zid_of[code] = int(z)
+        rows, forms, stats["local:zibiao"] = I.zibiao_rows(docs, zid_of)
         edges += rows
         tables["forms"] += forms
         used_src.add(I.ZIBIAO_TAG)
-        if builder >= ZIBIAO_IDS_SINCE:
+        if ZIBIAO_IDS_SINCE <= builder < ZID_KEYED_SINCE:
             zibiao_ids, stats["local:zibiao"]["ids"] = I.zibiao_ids(docs)
 
     if (p := cfg / "variants" / "local_edges.json").exists():

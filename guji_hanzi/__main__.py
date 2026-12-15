@@ -52,6 +52,8 @@ def _zid(args) -> int:
                 "\t".join(x) + "\n" for x in st["encoded"]), encoding="utf-8")
         print(f"新发 {st['new']}，已有跳过 {st['skipped']}，已有 Unicode 码不发 {len(st['encoded'])}，"
               f"与已有 zid 同形 {len(st['same_as'])}")
+        for z, i, c in st["now_encoded"]:
+            print(f"  注意：{Z.zname(z)} {i} 现在有 Unicode 码 {c}，状态没动，请定")
     elif args.action == "add":
         row = Z.add(reg, ids=args.ids, by=args.by, at=at, near=args.near, note=args.note)
         print(f"{Z.zname(row.zid)}\t{row.ids}")
@@ -83,7 +85,7 @@ def main(argv: list[str] | None = None) -> int:
     zs.add_parser("check")
     zi = zs.add_parser("import-zibiao")
     zi.add_argument("dir", type=Path, help="字表 jsonl 目录（han_*.jsonl／dict_*.jsonl）")
-    zi.add_argument("--src", default="zibiao:20261212", help="xref 的来源标签")
+    zi.add_argument("--src", default="zibiao:20261215", help="xref 的来源标签")
     zi.add_argument("--report", type=Path, default=None, help="已有 Unicode 码、没发号的字列到这个 tsv")
     za = zs.add_parser("add")
     za.add_argument("--ids", required=True)
