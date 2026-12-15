@@ -6,7 +6,7 @@
 - zid 是从 1 起的整数，只增不回收，永不改派；人看写 `Z1`。编号不含语义。
 - 状态是属性：草稿审定后 zid 不变，只改 `status`。
 - 私用区码位只是字体的输出编码：`font/<字体>.tsv` 记 zid → PUA。basic 字体 `open-hanzi-basic`
-  按 `U+F0000 + zid − 1`，只收 draft／assigned。
+  按 `U+F0000 + zid`，只收 draft／assigned。
 - 外界字符集的编号每种一个文件 `xref/<scheme>.tsv`，只收大型、稳定、成熟的（IRG 工作集流水号、国标区位）
   和项目组字表的字 id（`han`）。
 - 字和原文本的对应不进登记册。
@@ -45,7 +45,7 @@ SCHEMES = {
     "cns": re.compile(r"\d{1,2}-[0-9A-F]{4}"),
 }
 BASIC_FONT = "open-hanzi-basic"
-BASIC_BASE = 0xF0000        # 第 15 平面（私用区 A）起；容量到 U+FFFFD，共 65,534 个 zid
+BASIC_BASE = 0xF0000        # 第 15 平面（私用区 A）起：码位 = U+F0000 + zid（zid 从 1 起，所以 U+F0000 本身空着）；到 U+FFFFD，容量 zid 1–65,533
 BASIC_LAST = 0xFFFFD
 _DATE = re.compile(r"\d{4}-\d{2}-\d{2}")
 _CODEPOINT = re.compile(r"U\+[0-9A-F]{4,6}")
@@ -82,7 +82,7 @@ def zname(z: int) -> str:
 
 
 def basic_pua(z: int) -> str:
-    return f"U+{BASIC_BASE + z - 1:04X}"
+    return f"U+{BASIC_BASE + z:04X}"
 
 
 def _root(root) -> Path:
@@ -140,7 +140,7 @@ def dump(reg: Registry, root=None) -> Path:
 def basic_font(rows: list[Row]) -> list[tuple[int, str]]:
     """basic 字体的映射：draft／assigned 的 zid，按公式落在第 15 平面（A 区）。"""
     return [(r.zid, basic_pua(r.zid)) for r in sorted(rows, key=lambda r: r.zid)
-            if r.status in WRITABLE and BASIC_BASE + r.zid - 1 <= BASIC_LAST]
+            if r.status in WRITABLE and BASIC_BASE + r.zid <= BASIC_LAST]
 
 
 def validate(reg: Registry) -> list[str]:
@@ -204,7 +204,7 @@ def validate(reg: Registry) -> list[str]:
             if seen.setdefault(pua, z) != z:
                 bad.append(f"font/{font}：{pua} 给了两个 zid")
     if BASIC_FONT in reg.fonts and sorted(reg.fonts[BASIC_FONT]) != basic_font(reg.rows):
-        bad.append(f"font/{BASIC_FONT}.tsv 与公式（U+F0000＋zid−1，只收 draft／assigned）不符：跑 zid font 重出")
+        bad.append(f"font/{BASIC_FONT}.tsv 与公式（U+F0000＋zid，只收 draft／assigned）不符：跑 zid font 重出")
     return bad
 
 
