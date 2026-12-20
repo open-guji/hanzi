@@ -6,7 +6,7 @@
 
 ## 现在是哪一版
 
-当前版 `hanzi-6f9fbd66edd1`（2026.12.5，清单 `config/hanzi/manifest.json`）：关系边 228,781 条、未收形 37,960 条、来源 23 个；部件包（字属性、IDS、直接部件、各地源编号与输入码 charsrc）按 sha 放在对象存储，第一次用到部件检索时才取。
+当前版 `hanzi-b45303ea9c62`（2026.12.6，清单 `config/hanzi/manifest.json`）：关系边 228,781 条、未收形 37,960 条、来源 23 个；部件包（字属性、IDS、直接部件、各地源编号与输入码 charsrc）按 sha 放在对象存储，第一次用到部件检索时才取。
 
 ## 目录
 
@@ -22,6 +22,8 @@
 | `config/ids/*.tsv` | 两张形近对表 |
 | `config/zid/` | 未收字登记册（zid），见下文 |
 | `config/variants/variants.json` | 管线第三步现役的异体表，留作导出核对的对照 |
+| `guji_hanzi/glyphs.py`、`bundle.py` | 来源字形图包（26.9 万个 SVG 压成按字分片的 deflate 文件，独立于库版本）、确定性打包，见 `doc/字典网站-合并朋友的字典前端-2026-12-20.md` |
+| `config/dicts/irgsrc.names.tsv`、`leafatoms.txt` | 来源前缀名称表、拆分树检索的部件粒度表（人定小表） |
 | `guji_hanzi/site.py` | 字典网站的静态分片导出（按内容命名，`python -m guji_hanzi site <目录>`），见 `doc/字典网站-数据存放-2026-12-11.md` |
 | `scripts/build_hanzi_db.py` | 构建、发布、核对可复现、列出待进库的边、上传 |
 | `doc/编号与字体关系-2026-12-15.md` | zid、字表（han-id、私用码、沮诵明朝）、basic 字体几套编号的关系与现状核对 |

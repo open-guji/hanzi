@@ -100,6 +100,7 @@ LEGACY_NEVER_TAGS = frozenset({"unihan:kSpoofingVariant", "hydzd-borrowed"})
 # tier：open 可商用／nc 非商业／unclear 无 LICENSE／own 本项目／fact-ref 针对性查询所得事实。
 # 用户 2026-10-19 定：关系是事实，tier 只作出处标注与日后对外打包的过滤键，不挡导入（总设计 §3）。
 UNIHAN_URL = "https://www.unicode.org/Public/UCD/latest/ucd/Unihan.zip"
+DERIVED_AGE_URL = "https://www.unicode.org/Public/UCD/latest/ucd/DerivedAge.txt"
 CJKVI_BASE = "https://raw.githubusercontent.com/cjkvi/cjkvi-variants/master/"
 YIBAI_BASE = "https://raw.githubusercontent.com/yi-bai/ids/master/"
 YITIZI_URL = "https://cdn.jsdelivr.net/npm/yitizi@0.1.3/index.js"
@@ -123,6 +124,8 @@ SOURCES: dict[str, dict[str, str]] = {
                "license": "Unicode License v3", "tier": "open"},
     "unihan:irg": {"name": "Unihan kIRG_*Source（IRG 各地源编号）", "url": UNIHAN_URL,
                    "license": "Unicode License v3", "tier": "open"},
+    "unicode:DerivedAge": {"name": "Unicode DerivedAge（字符首次收入的 Unicode 版本）", "url": DERIVED_AGE_URL,
+                           "license": "Unicode License v3", "tier": "open"},
     "twedu": {"name": "cjkvi-variants twedu（台湾教育部異體字字典）",
               "url": CJKVI_BASE + "twedu-variants.txt", "license": "无 LICENSE（版权声明）",
               "tier": "unclear"},
@@ -168,6 +171,7 @@ UNIHAN_PARTS = ("Unihan_Variants.txt", "Unihan_IRGSources.txt", "Unihan_Readings
 
 SRC_FILES: dict[str, str] = {
     **{f"unihan-{n}": UNIHAN_URL for n in UNIHAN_PARTS},
+    "unicode-DerivedAge.txt": DERIVED_AGE_URL,
     "cjkvi-twedu-variants.txt": CJKVI_BASE + "twedu-variants.txt",
     "cjkvi-hydzd-variants.txt": CJKVI_BASE + "hydzd-variants.txt",
     "cjkvi-hydzd-borrowed.txt": CJKVI_BASE + "hydzd-borrowed.txt",

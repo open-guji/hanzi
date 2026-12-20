@@ -64,6 +64,31 @@ def leaves(seq: str) -> list[str]:
     return out
 
 
+def leaves_all(seq: str) -> list[str]:
+    """同 `leaves`，但按出现次序留全（不去重）：「⿱白⿰氺白」→ 白 氺 白。拆分树检索按个数比对，要这个。"""
+    out: list[str] = []
+    i = 0
+    n = len(seq)
+    while i < n:
+        c = seq[i]
+        if c == "#" and i + 1 < n and seq[i + 1] == "(":
+            j = seq.find(")", i)
+            i = n if j < 0 else j + 1
+            continue
+        if c in "{[":
+            j = seq.find("}" if c == "{" else "]", i)
+            i = n if j < 0 else j + 1
+            continue
+        if c == "(":
+            j = seq.find(")", i)
+            i = n if j < 0 else j + 1
+            continue
+        if _is_part(c):
+            out.append(c)
+        i += 1
+    return out
+
+
 # 表意文字描述字符各要几个操作数
 _ARITY = {**{chr(c): 2 for c in range(0x2FF0, 0x3000)}, "⿲": 3, "⿳": 3, "⿾": 1, "⿿": 1, "㇯": 2}
 assert set(_ARITY) == set(IDC)

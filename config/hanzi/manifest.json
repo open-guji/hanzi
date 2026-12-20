@@ -1,6 +1,6 @@
 {
- "builder": 6,
- "content_sha": "6f9fbd66edd1",
+ "builder": 7,
+ "content_sha": "b45303ea9c62",
  "edges_by_src_rel": {
   "charcomp:rt|related": 46211,
   "charcomp:rt|variant": 12179,
@@ -82,10 +82,10 @@
    "table": "forms"
   },
   "core/sources.tsv": {
-   "bytes": 3451,
+   "bytes": 3617,
    "pack": "core",
-   "rows": 23,
-   "sha256": "3638d26f0bea31f80d945266ad56735a9e412de26b4fc08b4561cf0c1ae40b38",
+   "rows": 24,
+   "sha256": "fa441546e73825fe75862e6880380453fead8e60727093b3097dd0f8755a082d",
    "table": "sources"
   },
   "near:ids-v1": {
@@ -112,10 +112,10 @@
    "table": "chars"
   },
   "parts/charsrc.tsv": {
-   "bytes": 16705879,
+   "bytes": 21016002,
    "pack": "parts",
-   "rows": 552471,
-   "sha256": "dc3bc5cd778c9c922994eebce1125245bcf46f0ebb3050783f6db397d13d2575",
+   "rows": 687515,
+   "sha256": "f9b1ee0997c11c015d80c858aea207f5ebe2220eff6c6452fca4dc2a3cb99f73",
    "table": "charsrc"
   },
   "parts/comps.tsv": {
@@ -144,7 +144,7 @@
    "sha256": "66fb10f97166efbba3f28a75deade8c0e8cfdfd667c7d968ba5882c0e2407276"
   }
  },
- "prev": "hanzi-123291dc8f0e",
+ "prev": "hanzi-6f9fbd66edd1",
  "raw": {
   "charcomp-dt.jsonl": {
    "bytes": 3223919,
@@ -177,6 +177,10 @@
   "cjkvi-twedu-variants.txt": {
    "bytes": 563773,
    "sha256": "acdda9d67772a95a94cec964fea5ac2e478e364a962429b4cf563e7cd24d4cdb"
+  },
+  "unicode-DerivedAge.txt": {
+   "bytes": 142568,
+   "sha256": "58b04334e3a31f9612694bbc3f6bff4a302b7d424565bca9c47e30aa74f8dbac"
   },
   "unihan-Unihan_DictionaryIndices.txt": {
    "bytes": 8921637,
@@ -211,15 +215,15 @@
    "sha256": "1b57843cd331f4473ed31585244605c97d99d8db60387dfa82cfb38c63ef17af"
   },
   "zibiao-codes.tsv": {
-   "bytes": 4887313,
-   "sha256": "c8cff05993258741cad77d4890f949ad387f0535faa3ab538ed61d5e414c0905"
+   "bytes": 6654237,
+   "sha256": "46e7c2d476c09475bcbaca81160c464accc72f8b021874fc082527d7c3aa8eec"
   },
   "zibiao.jsonl": {
    "bytes": 1974046,
    "sha256": "15dc04dd0f0dffbc59df47ca50711f6e160ecc7ab90f28fdc395bf5f263dab49"
   }
  },
- "release": "2026.12.5",
+ "release": "2026.12.6",
  "stats": {
   "charcomp:rt": {
    "edges": 58887,
@@ -284,6 +288,26 @@
    "line_meta": 4,
    "self_loop": 4
   },
+  "unicode:DerivedAge": {
+   "1.1": 20914,
+   "10.0": 7494,
+   "11.0": 5,
+   "13.0": 4969,
+   "14.0": 9,
+   "15.0": 4193,
+   "15.1": 622,
+   "17.0": 4316,
+   "18.0": 1,
+   "3.0": 6582,
+   "3.1": 42711,
+   "4.1": 22,
+   "5.1": 8,
+   "5.2": 4157,
+   "6.0": 222,
+   "6.1": 1,
+   "8.0": 5771,
+   "rows": 101997
+  },
   "unihan:irg": {
    "G": 70262,
    "H": 17655,
@@ -340,11 +364,13 @@
    "cangjie": 120369,
    "gb": 43488,
    "irgws": 13861,
-   "pua_skip": 7801,
-   "rows": 284017,
+   "prop": 80950,
+   "prop_in_unihan": 47903,
+   "pua_skip": 23952,
+   "rows": 364967,
    "wubi": 106299
   }
  },
  "unihan_version": "18.0.0",
- "version": "hanzi-6f9fbd66edd1"
+ "version": "hanzi-b45303ea9c62"
 }

@@ -28,6 +28,7 @@ from dataclasses import dataclass, fields, replace
 from pathlib import Path
 
 from . import hanzi_root
+from . import importers as I
 from .ids import ids_problem, split_alternatives
 
 DIR = Path("config") / "zid"
@@ -282,9 +283,8 @@ def import_zibiao(reg: Registry, docs: list[dict], *, src: str, by: str, at: str
         for rnd, vals in sorted((d.get("IRG_code") or {}).items()):
             for v in ([vals] if isinstance(vals, str) else vals or ()):
                 add_x("irgws", z, f"{rnd}-{str(v).strip()}")
-        for p in ((d.get("book_source") or {}).get("ch") or {}).get("proposal") or ():
-            if isinstance(p, dict):
-                add_x("gb", z, f"{p.get('name', '')}-{p.get('se_num', '')}")
+        for p in I.proposals(d, "ma"):
+            add_x("gb", z, f"{p.get('name', '')}-{p.get('se_num', '')}")
     # 已发的 zid 的 IDS 现在有了 Unicode 码（字表补了编码字）：只报，不自动改状态
     st["now_encoded"] = [(r.zid, r.ids, enc[r.ids]) for r in reg.rows if r.status in WRITABLE and r.ids in enc]
     reg.fonts[BASIC_FONT] = basic_font(reg.rows)
