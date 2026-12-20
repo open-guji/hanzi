@@ -145,10 +145,49 @@ def unihan_irg(text: str) -> tuple[list[tuple], dict]:
     return rows, st_out
 
 
+AGE_TAG = "unicode:DerivedAge"
+
+
+def derived_age(text: str, chars) -> tuple[list[tuple], dict]:
+    """`DerivedAge.txt` → charsrc 行 `(字, age, Unicode 版本, unicode:DerivedAge)`，只给 `chars`（库里的统一汉字）里的字。
+    版本写 `1.1`、`3.0`、`17.0`，Unicode 官方的「首次收入的版本」。"""
+    want = set(chars)
+    rows: list[tuple] = []
+    st = Counter()
+    for line in text.splitlines():
+        line = line.split("#", 1)[0].strip()
+        if not line or ";" not in line:
+            continue
+        rng, ver = (x.strip() for x in line.split(";", 1))
+        lo, _, hi = rng.partition("..")
+        lo_i, hi_i = int(lo, 16), int(hi or lo, 16)
+        if hi_i < 0x3400 or (0x4DC0 <= lo_i and hi_i <= 0x4DFF):
+            continue
+        for cp in range(lo_i, hi_i + 1):
+            ch = chr(cp)
+            if ch in want:
+                rows.append((ch, "age", ver, AGE_TAG))
+                st[ver] += 1
+    st_out = dict(sorted(st.items(), key=lambda kv: tuple(int(x) for x in kv[0].split("."))))
+    st_out["rows"] = len(rows)
+    return rows, st_out
+
+
 #: 字表输入码（`zibiao-codes.tsv`，由 `build.zibiao_codes` 从字表 jsonl 抽出）：`字\t码表\t码`。
 CODE_KINDS = ("wubi", "cangjie")
 #: 同一张表里的编号（2026-12-12 版字表起）：IRG 工作集流水号、国标 G0–G9 区位。原样存，不改大小写。
-NUM_RE = {"irgws": re.compile(r"WS\d{4}-\d{5}"), "gb": re.compile(r"G\d-\d{4}")}
+#: `prop`（2026-12-20 版字表起，清单格式 7）：台湾提案本 T1–T24 的编号，写法同 Unihan 的 T 源（`T1-7125`，十六进制）；
+#: 其中 Unihan 已有的 `irg:T` 构建时去掉（见 `build.collect`），只留 Unihan 没有的。
+NUM_RE = {"irgws": re.compile(r"WS\d{4}-\d{5}"), "gb": re.compile(r"G\d-\d{4}"),
+          "prop": re.compile(r"T\d{1,2}-[0-9A-F]{4,5}")}
+
+
+def proposals(d: dict, area: str) -> list[dict]:
+    """字表一行的提案本编号：`area` 是 `ma`（大陆，G 系）或 `tw`（台湾，T 系）。
+    12-20 版字表的键是 `book_source.ch_ma`／`ch_tw`；12-15 版及以前大陆的键叫 `ch`（没有台湾）。"""
+    bs = d.get("book_source") or {}
+    keys = ("ch_ma", "ch") if area == "ma" else ("ch_tw",)
+    return [p for k in keys for p in (bs.get(k) or {}).get("proposal") or () if isinstance(p, dict)]
 
 
 def zibiao_codes(text: str, drop_pua: bool = False) -> tuple[list[tuple], dict]:

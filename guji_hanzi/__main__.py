@@ -6,7 +6,9 @@
     python -m guji_hanzi zid import-zibiao <han 目录> --by 某人   # 项目组字表的私用区字发 draft zid（可重跑）
     python -m guji_hanzi zid add --ids ⿰木孚 --by 某人      # 手工发一个 draft zid
     python -m guji_hanzi zid status 12 superseded --to U+31350    # 改状态（merged 用 --to Z7）
-    python -m guji_hanzi site <输出目录> [--version V] [--old 上次导出目录]   # 字典网站静态分片
+    python -m guji_hanzi site <输出目录> [--version V] [--old 上次导出目录] [--glyph-index g/index.<sha>.json]   # 字典网站静态分片
+    python -m guji_hanzi glyphs <svg 的 zip 或目录> <输出目录> [--version V] [--verify]   # 来源字形图包（g/），独立于库版本
+    python -m guji_hanzi bundle <目录> <输出.tar.gz>        # 确定性打包，打印 sha256（传 R2 用）
 
 
 版本写清单里的版本号（`hanzi-6793f7864c8f`），`current` 指当前版，`pending` 指「当前版＋仓里小表现在的样子」。
@@ -103,7 +105,26 @@ def main(argv: list[str] | None = None) -> int:
     st.add_argument("--version", default="", help="库版本，缺省当前版")
     st.add_argument("--font", type=Path, default=None, help="basic 字体的 woff2（拷进 f/，索引 font 键）")
     st.add_argument("--old", type=Path, default=None, help="上次导出的目录：列出这次要上传的文件")
+    st.add_argument("--glyph-index", default="", help="字形包的清单文件名（glyphs 命令的输出），索引 glyph 键记它")
+    g = sub.add_parser("glyphs", help="来源字形图包：SVG → 按字分片的 deflate 文件（见 guji_hanzi/glyphs.py）")
+    g.add_argument("src", type=Path)
+    g.add_argument("out", type=Path)
+    g.add_argument("--version", default="", help="取字形主人的库版本，缺省当前版")
+    g.add_argument("--verify", action="store_true", help="每片编完解回去与原文件逐字节核对")
+    b = sub.add_parser("bundle", help="把导出目录打成确定性 tar.gz")
+    b.add_argument("src", type=Path)
+    b.add_argument("dest", type=Path)
     args = ap.parse_args(argv)
+    if args.cmd == "bundle":
+        from .bundle import bundle
+        print(bundle(args.src, args.dest))
+        return 0
+    if args.cmd == "glyphs":
+        from . import glyphs
+        from .db import HanziDB
+        res = glyphs.pack(args.src, HanziDB.open(version=args.version or None, parts=True), args.out, verify=args.verify)
+        print(json.dumps(res, ensure_ascii=False, indent=1))
+        return 0
     if args.cmd == "site":
         from . import site
         from .db import HanziDB
@@ -111,7 +132,8 @@ def main(argv: list[str] | None = None) -> int:
         m = read_manifest(args.version or None)
         from . import hanzi_root
         from .zid import DIR as ZID_DIR
-        res = site.export(db, args.out, release=m.get("release", ""), zid_root=hanzi_root() / ZID_DIR, font=args.font)
+        res = site.export(db, args.out, release=m.get("release", ""), zid_root=hanzi_root() / ZID_DIR, font=args.font,
+                          glyph_index=args.glyph_index)
         print(f"{res['version']}：{res['chars']} 字、{res['files_n']} 个文件、{res['bytes']:,} 字节 → {args.out}"
               f"（入口 {res['index']}）", file=sys.stderr)
         if args.old:

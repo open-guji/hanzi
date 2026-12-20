@@ -99,7 +99,7 @@ def test_builder6_is_keyed_by_zid_not_by_zibiao_private_codes(tmp_path):
     _write_han(tmp_path / "j")
     zibiao_condense(tmp_path / "j", src / ZIBIAO_FILE)
     zibiao_codes(tmp_path / "j", src / ZIBIAO_CODES_FILE)
-    m6 = build(src, cfg, tmp_path / "o6")
+    m6 = build(src, cfg, tmp_path / "o6", builder=6)
     assert m6["builder"] == 6 and "ids" not in m6["stats"]["local:zibiao"]
     ids = (tmp_path / "o6" / "parts" / "ids.tsv").read_text(encoding="utf-8")
     assert "local:zibiao" not in ids

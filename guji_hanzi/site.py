@@ -25,8 +25,21 @@ import sqlite3
 from collections import defaultdict
 from pathlib import Path
 
-#: 分片文件格式的代号；网站按它认读法，改了字段要加一。
+#: 分片文件格式的代号；网站按它认读法，改了字段要加一。12-20 加的 `ag`、`pr`、`d/`、`glyph`、`srcnames`、`agey`
+#: 都是只增不改，老网站读新数据照常，所以没有加一。
 FORMAT = 1
+
+#: Unicode 各版本发布的年份（字详情的「某年加入」用）。来源：团队成员的字典前端 dict3 的 `age_year`，核过 Unicode 官方发布年份。
+UNICODE_YEAR = {"1.1": 1993, "2.0": 1996, "2.1": 1998, "3.0": 1999, "3.1": 2001, "3.2": 2002, "4.0": 2003, "4.1": 2005,
+                "5.0": 2006, "5.1": 2008, "5.2": 2009, "6.0": 2010, "6.1": 2012, "6.2": 2012, "6.3": 2013, "7.0": 2014,
+                "8.0": 2015, "9.0": 2016, "10.0": 2017, "11.0": 2018, "12.0": 2019, "12.1": 2019, "13.0": 2020,
+                "14.0": 2021, "15.0": 2022, "15.1": 2023, "16.0": 2024, "17.0": 2025, "18.0": 2026}
+#: 来源前缀名称表（人定小表，每行写谁定、哪天、为什么）。
+IRGSRC_NAMES = Path("config") / "dicts" / "irgsrc.names.tsv"
+#: 部件粒度表：拆到这些字就停（见文件头的出处说明）。
+LEAFATOMS = Path("config") / "dicts" / "leafatoms.txt"
+#: 笔画：拆到全是这些的字当部件原子，不再往下拆（同团队成员字典前端 dict.js 的 STROKES）。
+STROKES = frozenset("一丨丿丶乀乛𠃍𠃌㇇乙㇈𠄎亅㇁乚𠃊㇄𠄌𠃑㇉𠃋𡿨㇂") | {chr(c) for c in range(0x31C0, 0x31F0)}
 
 
 def _dump(obj) -> bytes:
@@ -89,7 +102,8 @@ def records(db, zid_root=None) -> dict[str, dict]:
     `src` `{地区: [源编号…]}`、`wb`／`cj` 五笔／仓颉、`ws` IRG 工作集流水号（`WS2024-02701`）、`gb` 国标区位（`G0-5027`）、
     `r` `{对方: [[关系, 方向, [来源…]], …]}`（方向 `>`＝本字是正字、`<`＝对方是正字、空＝无向）、
     `f` `[[IDS 键, 来源, 出处], …]`（归到本字名下的未编码形）、`n` `[[对方, 来源, 类, 分], …]`（形近）、
-    `zn` `[zid…]`（未收字登记册里 `near` 是本字、状态还能用的）。
+    `zn` `[zid…]`（未收字登记册里 `near` 是本字、状态还能用的）、
+    `pr` 台湾提案本编号（Unihan 没有的那些，`T9-772A`）、`ag` Unicode 版本（`3.1`）。
 
     `zid_root`：登记册目录（`config/zid/`）；`None` 时不出 `zn`。私用码不出记录。"""
     db._parts()
@@ -113,6 +127,10 @@ def records(db, zid_root=None) -> dict[str, dict]:
             rec[ch].setdefault("wb" if kind == "wubi" else "cj", []).append(val)
         elif kind in ("irgws", "gb"):
             rec[ch].setdefault("ws" if kind == "irgws" else "gb", []).append(val)
+        elif kind == "prop":
+            rec[ch].setdefault("pr", []).append(val)
+        elif kind == "age":
+            rec[ch]["ag"] = val
     rel: dict[str, dict[str, dict[tuple[str, str], set[str]]]] = defaultdict(lambda: defaultdict(lambda: defaultdict(set)))
     for a, b, r, directed, src, *_ in con.execute("SELECT a, b, rel, directed, src FROM edges"):
         if a == b:
@@ -164,11 +182,104 @@ def aliases(db, reg=None) -> dict[str, list]:
     return {c: sorted(map(list, {tuple(x) for x in v})) for c, v in sorted(out.items())}
 
 
-def export(db, out: Path, *, release: str = "", clean: bool = True, zid_root=None, font=None) -> dict:
+def irgsrc_names(root=None) -> dict[str, list[str]]:
+    """`config/dicts/irgsrc.names.tsv` → `{前缀: [名称, 地区, 类别]}`；没有这张表时给空。"""
+    from . import hanzi_root
+    p = Path(root or hanzi_root()) / IRGSRC_NAMES
+    if not p.exists():
+        return {}
+    out: dict[str, list[str]] = {}
+    for line in p.read_text(encoding="utf-8").splitlines():
+        if not line or line.startswith("#"):
+            continue
+        c = line.split("\t")
+        out[c[0]] = [c[1], c[2], c[3]]
+    return out
+
+
+def book_lists(rec: dict[str, dict], names) -> dict[str, str]:
+    """按「提案本」与 IRG 工作集轮次列字：`{G0: "一丁七…", T1: …, WS2024: …}`，每个值是按码位排好的字连成的串。
+    提案本取 `names`（来源名称表）里有的前缀：G 系看 `gb`，T 系看 Unihan 的 T 源 `src.T` 与字表的 `pr`；轮次看 `ws`。"""
+    acc: dict[str, set[str]] = defaultdict(set)
+    for ch, r in rec.items():
+        for code in r.get("gb", ()):
+            acc[code.split("-")[0]].add(ch)
+        for code in (r.get("src") or {}).get("T", ()):
+            acc[code.split("-")[0]].add(ch)
+        for code in r.get("pr", ()):
+            acc[code.split("-")[0]].add(ch)
+        for code in r.get("ws", ()):
+            acc[code.split("-")[0]].add(ch)
+    keep = set(names) | {k for k in acc if k.startswith("WS")}
+    return {k: "".join(sorted(v, key=ord)) for k, v in sorted(acc.items()) if k in keep}
+
+
+def leaf_atoms(root=None) -> frozenset[str]:
+    """`config/dicts/leafatoms.txt`：不带 `#` 的行里每个字符是一个粒度停点。没有这张表时是空集（只在笔画与无 IDS 处停）。"""
+    from . import hanzi_root
+    p = Path(root or hanzi_root()) / LEAFATOMS
+    if not p.exists():
+        return frozenset()
+    return frozenset(c for line in p.read_text(encoding="utf-8").splitlines() if not line.startswith("#")
+                     for c in line.strip())
+
+
+def leaf_rows(db, reg=None, atoms_set=frozenset()) -> list[str]:
+    """拆分树检索用的叶子表：`["字\t原子…", …]`，只列有结构的字；没有结构的字、拆到底仍是笔画的字，原子就是它自己，不列。
+    粒度表里的字本身就是一个原子，但有结构的另写一行 `字\t\t一层部件`（第二列空＝原子是它自己），这样「亻木」也能找到「休」。
+
+    原子＝没有 IDS 的字、IDS 里全是笔画的字、粒度表（`config/dicts/leafatoms.txt`）里的字；复合部件一路拆到原子，
+    **按个数保留**（⿱白⿰氺白 → 白氺白）。
+    一字多种写法取第一种（无地区标记的优先）。未收字（zid）也列，键写 `Z<zid>`，用登记册里的 IDS。
+    同一库、同一登记册 ⇒ 逐字节相同。"""
+    from .ids import leaves_all
+    seqs: dict[str, str] = {}
+    for ch, seq, regions in _rows(db.con, "SELECT ch, seq, regions FROM parts.ids WHERE src = 'yibai:lv1' ORDER BY ch, seq"):
+        if len(ch) == 1 and (ch not in seqs or (regions == "" and seqs[ch][1] != "")):
+            seqs[ch] = (seq, regions)
+    memo: dict[str, tuple[str, ...]] = {}
+
+    def atoms(c: str, depth: int = 0) -> tuple[str, ...]:
+        if c in memo:
+            return memo[c]
+        got = seqs.get(c)
+        if got is None or depth > 12 or c in atoms_set:
+            return (c,)
+        parts = leaves_all(got[0])
+        if not parts or all(p in STROKES for p in parts) or parts == [c]:
+            res: tuple[str, ...] = (c,)
+        else:
+            res = tuple(a for p in parts for a in atoms(p, depth + 1))
+        memo[c] = res
+        return res
+
+    rows = []
+    for ch in sorted(seqs):
+        if _foreign(ch):
+            continue
+        a = atoms(ch)
+        if a != (ch,):
+            rows.append(f"{ch}\t{''.join(a)}")
+        elif ch in atoms_set:                       # 粒度表里的字本身是一个部件，但也能按它的一层部件查到（休＝亻木）
+            parts = leaves_all(seqs[ch][0])
+            if parts and parts != [ch] and not all(p in STROKES for p in parts):
+                rows.append(f"{ch}\t\t{''.join(a2 for p in parts for a2 in atoms(p, 1))}")
+    if reg is not None:
+        for r in sorted(reg.rows, key=lambda r: r.zid):
+            if r.status in ("draft", "assigned") and r.ids and r.ids != "?":
+                parts = leaves_all(r.ids)
+                if parts:
+                    rows.append(f"Z{r.zid}\t{''.join(a for p in parts for a in atoms(p))}")
+    return rows
+
+
+def export(db, out: Path, *, release: str = "", clean: bool = True, zid_root=None, font=None,
+           glyph_index: str = "", repo_root=None) -> dict:
     """导出到 `out/`，返回索引（也写成 `index.<sha>.json`，`pointer.json` 指向它）。
 
     `zid_root` 登记册目录（`config/zid/`）；缺省不出未收字（测试与旧版用）。
-    `font` basic 字体的 woff2 文件，拷成 `f/open-hanzi-basic.<sha12>.woff2`，索引里 `font` 记路径。"""
+    `font` basic 字体的 woff2 文件，拷成 `f/open-hanzi-basic.<sha12>.woff2`，索引里 `font` 记路径。
+    `glyph_index` 字形包的清单文件名（`g/index.<sha>.json`，由 `glyphs.pack` 另外导出、另外上传），索引里 `glyph` 记它。"""
     out = Path(out)
     if clean and out.exists():
         shutil.rmtree(out)
@@ -218,6 +329,17 @@ def export(db, out: Path, *, release: str = "", clean: bool = True, zid_root=Non
         (out / font_name).write_bytes(data)
         sizes[font_name] = len(data)
 
+    lr = leaf_rows(db, reg, leaf_atoms(repo_root))
+    if lr:
+        name, n = _put(out, "d", "leaf", lr)
+        files["d:leaf"], sizes[name] = name, n
+
+    names = irgsrc_names(repo_root)
+    lists = book_lists(rec, names)
+    for k, v in lists.items():
+        name, n = _put(out, "s", k, v)
+        files[f"s:{k}"], sizes[name] = name, n
+
     blocks: dict[str, int] = defaultdict(int)
     for ch, r in rec.items():
         if r.get("b"):
@@ -228,6 +350,13 @@ def export(db, out: Path, *, release: str = "", clean: bool = True, zid_root=Non
              "chars": len(rec), "bytes": sum(sizes.values())}
     if font_name:
         index["font"] = font_name
+    if glyph_index:
+        index["glyph"] = glyph_index
+    if names:
+        index["srcnames"] = names
+    if lists:
+        index["books"] = {k: len(v) for k, v in lists.items()}
+    index["agey"] = UNICODE_YEAR
     if reg and (base := basic_base(reg)) is not None:
         index["basic"] = {"base": base}
     if reg and reg.rows:
@@ -248,4 +377,5 @@ def changed_files(old: Path, new: Path) -> list[str]:
                   if p.is_file() and (p.relative_to(new).as_posix() not in have or p.name == "pointer.json"))
 
 
-__all__ = ["FORMAT", "records", "aliases", "zid_rows", "basic_base", "export", "changed_files"]
+__all__ = ["FORMAT", "records", "aliases", "zid_rows", "basic_base", "export", "changed_files", "irgsrc_names",
+           "leaf_rows", "leaf_atoms", "book_lists", "UNICODE_YEAR"]

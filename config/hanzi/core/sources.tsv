@@ -10,6 +10,7 @@ local:zibiao	本项目字表（项目组自己整理的字头异体与简繁，�
 near:ids-v1	本项目 IDS 形近对表 v1	config/ids/ids_confusable_pairs_v1.tsv	自有	own	
 near:v1	本项目形近对表 v1（IDS＋字体模板余弦）	config/ids/confusable_pairs_v1.tsv	自有	own	
 twedu	cjkvi-variants twedu（台湾教育部異體字字典）	https://raw.githubusercontent.com/cjkvi/cjkvi-variants/master/twedu-variants.txt	无 LICENSE（版权声明）	unclear	
+unicode:DerivedAge	Unicode DerivedAge（字符首次收入的 Unicode 版本）	https://www.unicode.org/Public/UCD/latest/ucd/DerivedAge.txt	Unicode License v3	open	
 unihan	Unihan 码位属性	https://www.unicode.org/Public/UCD/latest/ucd/Unihan.zip	Unicode License v3	open	
 unihan:irg	Unihan kIRG_*Source（IRG 各地源编号）	https://www.unicode.org/Public/UCD/latest/ucd/Unihan.zip	Unicode License v3	open	
 unihan:kSemanticVariant	Unihan kSemanticVariant	https://www.unicode.org/Public/UCD/latest/ucd/Unihan.zip	Unicode License v3	open	

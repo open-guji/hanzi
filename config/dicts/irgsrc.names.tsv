@@ -1,0 +1,29 @@
+# 来源前缀 → 名称。给字典网站在字形出处里写「这是哪部字书／哪个字面」；前缀是 IRG 源编号的字母部分（`G0-5027` 的 `G0`、`T1-7125` 的 `T1`）。
+# 前缀	名称	地区	类别	谁定	哪天	为什么
+G0	GB/T 2312-80 信息交换用汉字编码字符集 基本集	ch_ma	proposal	团队成员的字典前端（js/dict-maps.js 的 book_source），Sheldon 12-20 转来	2026-12-20	字形出处表要写这个提案本的全名；G3、G5、G7 的「未见，从 unicode 表」是他原话，未核
+G1	GB/T 12345-90 信息交换用汉字编码字符集 第一辅助集	ch_ma	proposal	团队成员的字典前端（js/dict-maps.js 的 book_source），Sheldon 12-20 转来	2026-12-20	字形出处表要写这个提案本的全名；G3、G5、G7 的「未见，从 unicode 表」是他原话，未核
+G2	GB/T 7589-87 信息交换用汉字编码字符集 第二辅助集	ch_ma	proposal	团队成员的字典前端（js/dict-maps.js 的 book_source），Sheldon 12-20 转来	2026-12-20	字形出处表要写这个提案本的全名；G3、G5、G7 的「未见，从 unicode 表」是他原话，未核
+G3	GB/T 13131 信息交换用汉字编码字符集 第二辅助集 繁体版本（未见，从unicode表）	ch_ma	proposal	团队成员的字典前端（js/dict-maps.js 的 book_source），Sheldon 12-20 转来	2026-12-20	字形出处表要写这个提案本的全名；G3、G5、G7 的「未见，从 unicode 表」是他原话，未核
+G4	GB/T 7590-87 信息交换用汉字编码字符集 第四辅助集	ch_ma	proposal	团队成员的字典前端（js/dict-maps.js 的 book_source），Sheldon 12-20 转来	2026-12-20	字形出处表要写这个提案本的全名；G3、G5、G7 的「未见，从 unicode 表」是他原话，未核
+G5	GB/T 13132 信息交换用汉字编码字符集 第四辅助集 繁体版本（未见，从unicode表）	ch_ma	proposal	团队成员的字典前端（js/dict-maps.js 的 book_source），Sheldon 12-20 转来	2026-12-20	字形出处表要写这个提案本的全名；G3、G5、G7 的「未见，从 unicode 表」是他原话，未核
+G7	现代汉语通用字表（未见，从unicode表）	ch_ma	proposal	团队成员的字典前端（js/dict-maps.js 的 book_source），Sheldon 12-20 转来	2026-12-20	字形出处表要写这个提案本的全名；G3、G5、G7 的「未见，从 unicode 表」是他原话，未核
+G8	GB/T 8565.2-1988 信息处理文本通信用编码字符集第二部分:图形字符集	ch_ma	proposal	团队成员的字典前端（js/dict-maps.js 的 book_source），Sheldon 12-20 转来	2026-12-20	字形出处表要写这个提案本的全名；G3、G5、G7 的「未见，从 unicode 表」是他原话，未核
+T1	CNS 11643 全字庫 中文標準交換碼 一區	ch_tw	proposal	团队成员的字典前端（js/dict-maps.js 的 book_source），Sheldon 12-20 转来	2026-12-20	字形出处表要写这个提案本的全名；G3、G5、G7 的「未见，从 unicode 表」是他原话，未核
+T2	CNS 11643 全字庫 中文標準交換碼 二區	ch_tw	proposal	团队成员的字典前端（js/dict-maps.js 的 book_source），Sheldon 12-20 转来	2026-12-20	字形出处表要写这个提案本的全名；G3、G5、G7 的「未见，从 unicode 表」是他原话，未核
+T3	CNS 11643 全字庫 中文標準交換碼 三區	ch_tw	proposal	团队成员的字典前端（js/dict-maps.js 的 book_source），Sheldon 12-20 转来	2026-12-20	字形出处表要写这个提案本的全名；G3、G5、G7 的「未见，从 unicode 表」是他原话，未核
+T4	CNS 11643 全字庫 中文標準交換碼 四區	ch_tw	proposal	团队成员的字典前端（js/dict-maps.js 的 book_source），Sheldon 12-20 转来	2026-12-20	字形出处表要写这个提案本的全名；G3、G5、G7 的「未见，从 unicode 表」是他原话，未核
+T5	CNS 11643 全字庫 中文標準交換碼 五區	ch_tw	proposal	团队成员的字典前端（js/dict-maps.js 的 book_source），Sheldon 12-20 转来	2026-12-20	字形出处表要写这个提案本的全名；G3、G5、G7 的「未见，从 unicode 表」是他原话，未核
+T6	CNS 11643 全字庫 中文標準交換碼 六區	ch_tw	proposal	团队成员的字典前端（js/dict-maps.js 的 book_source），Sheldon 12-20 转来	2026-12-20	字形出处表要写这个提案本的全名；G3、G5、G7 的「未见，从 unicode 表」是他原话，未核
+T7	CNS 11643 全字庫 中文標準交換碼 七區	ch_tw	proposal	团队成员的字典前端（js/dict-maps.js 的 book_source），Sheldon 12-20 转来	2026-12-20	字形出处表要写这个提案本的全名；G3、G5、G7 的「未见，从 unicode 表」是他原话，未核
+T9	CNS 11643 全字庫 中文標準交換碼 九區	ch_tw	proposal	团队成员的字典前端（js/dict-maps.js 的 book_source），Sheldon 12-20 转来	2026-12-20	字形出处表要写这个提案本的全名；G3、G5、G7 的「未见，从 unicode 表」是他原话，未核
+T10	CNS 11643 全字庫 中文標準交換碼 十區	ch_tw	proposal	团队成员的字典前端（js/dict-maps.js 的 book_source），Sheldon 12-20 转来	2026-12-20	字形出处表要写这个提案本的全名；G3、G5、G7 的「未见，从 unicode 表」是他原话，未核
+T11	CNS 11643 全字庫 中文標準交換碼 十一區	ch_tw	proposal	团队成员的字典前端（js/dict-maps.js 的 book_source），Sheldon 12-20 转来	2026-12-20	字形出处表要写这个提案本的全名；G3、G5、G7 的「未见，从 unicode 表」是他原话，未核
+T12	CNS 11643 全字庫 中文標準交換碼 十二區	ch_tw	proposal	团队成员的字典前端（js/dict-maps.js 的 book_source），Sheldon 12-20 转来	2026-12-20	字形出处表要写这个提案本的全名；G3、G5、G7 的「未见，从 unicode 表」是他原话，未核
+T13	CNS 11643 全字庫 中文標準交換碼 十三區	ch_tw	proposal	团队成员的字典前端（js/dict-maps.js 的 book_source），Sheldon 12-20 转来	2026-12-20	字形出处表要写这个提案本的全名；G3、G5、G7 的「未见，从 unicode 表」是他原话，未核
+T14	CNS 11643 全字庫 中文標準交換碼 十四區	ch_tw	proposal	团队成员的字典前端（js/dict-maps.js 的 book_source），Sheldon 12-20 转来	2026-12-20	字形出处表要写这个提案本的全名；G3、G5、G7 的「未见，从 unicode 表」是他原话，未核
+T15	CNS 11643 全字庫 中文標準交換碼 十五區	ch_tw	proposal	团队成员的字典前端（js/dict-maps.js 的 book_source），Sheldon 12-20 转来	2026-12-20	字形出处表要写这个提案本的全名；G3、G5、G7 的「未见，从 unicode 表」是他原话，未核
+T16	CNS 11643 全字庫 中文標準交換碼 十六區	ch_tw	proposal	团队成员的字典前端（js/dict-maps.js 的 book_source），Sheldon 12-20 转来	2026-12-20	字形出处表要写这个提案本的全名；G3、G5、G7 的「未见，从 unicode 表」是他原话，未核
+T17	CNS 11643 全字庫 中文標準交換碼 十七區	ch_tw	proposal	团队成员的字典前端（js/dict-maps.js 的 book_source），Sheldon 12-20 转来	2026-12-20	字形出处表要写这个提案本的全名；G3、G5、G7 的「未见，从 unicode 表」是他原话，未核
+T18	CNS 11643 全字庫 中文標準交換碼 十八區	ch_tw	proposal	团队成员的字典前端（js/dict-maps.js 的 book_source），Sheldon 12-20 转来	2026-12-20	字形出处表要写这个提案本的全名；G3、G5、G7 的「未见，从 unicode 表」是他原话，未核
+T19	CNS 11643 全字庫 中文標準交換碼 十九區	ch_tw	proposal	团队成员的字典前端（js/dict-maps.js 的 book_source），Sheldon 12-20 转来	2026-12-20	字形出处表要写这个提案本的全名；G3、G5、G7 的「未见，从 unicode 表」是他原话，未核
+T24	CNS 11643 全字庫 中文標準交換碼 二十四區	ch_tw	proposal	团队成员的字典前端（js/dict-maps.js 的 book_source），Sheldon 12-20 转来	2026-12-20	字形出处表要写这个提案本的全名；G3、G5、G7 的「未见，从 unicode 表」是他原话，未核

@@ -34,9 +34,13 @@ from .ids import leaves
 #: 字表的 IRG 工作集流水号、国标区位随 `zibiao-codes.tsv` 进 `charsrc`（新资料才有，旧资料重建不变）。
 #: 6（2026-12-15）起库里不再以字表私用码为键：字表私用字的 IDS 不进 `ids`、私用字的编号不进 `charsrc`
 #: （都归 zid 登记册），`forms.ref` 写 zid（`Z<n>`，靠 `config/zid/xref/zbpua.tsv`）。
-BUILDER_VERSION = 6
+#: 7（2026-12-20）起 `charsrc` 多两种编号：`prop`（字表带的台湾提案本 T1–T24 编号，Unihan 已有的去掉）和 `age`
+#: （Unicode 版本，取官方 DerivedAge）；字表的 G 提案编号认 `book_source.ch_ma`（新字表的键，旧的叫 `ch`）。
+BUILDER_VERSION = 7
 #: 这一版起以 zid 为键。
 ZID_KEYED_SINCE = 6
+#: 这一版起 `charsrc` 有 `prop`、`age`。
+PROP_AGE_SINCE = 7
 #: 字表私用字的 IDS 从这一版清单格式起进 `ids`。
 ZIBIAO_IDS_SINCE = 5
 #: 字表 jsonl 的文件名：12-06 版 `dict_*.jsonl`，12-12 版 `han/han_*.jsonl`。
@@ -50,6 +54,8 @@ ZIBIAO_FILE = "zibiao.jsonl"
 #: 项目组字表的输入码（五笔、仓颉）与编号（IRG 工作集流水号 `irgws`、国标区位 `gb`）：由 `zibiao_codes()`
 #: 从同一份 jsonl 抽出，清单格式 4 起进 `charsrc`。
 ZIBIAO_CODES_FILE = "zibiao-codes.tsv"
+#: Unicode DerivedAge（每个字首次收入的版本），清单格式 7 起进 `charsrc`。
+AGE_FILE = "unicode-DerivedAge.txt"
 #: 构建读的本仓小表（相对 `config/`）。它们天天有人往里加行，不在清单的 `raw` 里；
 #: 发布时各留一份快照在 `config/hanzi/inputs/<版本>/`，以后才能逐字节重建那一版（见 `frozen_inputs`）。
 CFG_INPUTS = ("variants/local_edges.json", "variants/never_group.json", "zid/xref/zbpua.tsv")
@@ -174,8 +180,9 @@ def zibiao_codes(jsonl_dir: Path, dest: Path) -> dict:
 
     - `wubi`、`cangjie`：`input_code` 里的输入码，一律小写；
     - `irgws`：`IRG_code` 的 IRG 工作集流水号，写成 `WS2024-02701`（键是轮次，值是字符串或数组，两种都认）；
-    - `gb`：`book_source.ch.proposal` 的国标区位，写成 `G0-5027`（name 是 G 源字面，se_num 是四位区位；
-      num 是由区位算出的序号，不收）。"""
+    - `gb`：`book_source.ch_ma.proposal`（旧版叫 `ch`）的国标区位，写成 `G0-5027`（name 是 G 源字面，se_num 是四位区位；
+      num 是由区位算出的序号，不收）；
+    - `prop`：`book_source.ch_tw.proposal` 的台湾提案本编号，写成 `T1-7125`（12-20 版字表起才有）。"""
     rows: set[tuple[str, str, str]] = set()
     for f in _zibiao_files(jsonl_dir):
         for line in f.read_text(encoding="utf-8").splitlines():
@@ -194,10 +201,14 @@ def zibiao_codes(jsonl_dir: Path, dest: Path) -> dict:
                     code = f"{rnd}-{str(v).strip()}"
                     if I.NUM_RE["irgws"].fullmatch(code):
                         rows.add((ch, "irgws", code))
-            for p in ((d.get("book_source") or {}).get("ch") or {}).get("proposal") or ():
+            for p in I.proposals(d, "ma"):
                 code = f"{p.get('name', '')}-{p.get('se_num', '')}"
-                if isinstance(p, dict) and I.NUM_RE["gb"].fullmatch(code):
+                if I.NUM_RE["gb"].fullmatch(code):
                     rows.add((ch, "gb", code))
+            for p in I.proposals(d, "tw"):
+                code = f"{p.get('name', '')}-{str(p.get('se_num', '')).upper()}"
+                if I.NUM_RE["prop"].fullmatch(code):
+                    rows.add((ch, "prop", code))
     dest.parent.mkdir(parents=True, exist_ok=True)
     dest.write_text("".join(f"{a}\t{b}\t{c}\n" for a, b, c in sorted(rows)), encoding="utf-8")
     return {"rows": len(rows), "chars": len({r[0] for r in rows})}
@@ -315,8 +326,21 @@ def collect(src: Path, cfg: Path, builder: int = BUILDER_VERSION) -> tuple[dict[
     if want_charsrc and (src / ZIBIAO_CODES_FILE).exists():
         rows, stats["zibiao-codes"] = I.zibiao_codes((src / ZIBIAO_CODES_FILE).read_text(encoding="utf-8"),
                                                   drop_pua=builder >= ZID_KEYED_SINCE)
+        if builder >= PROP_AGE_SINCE:
+            # Unihan 已有的 T 源编号不再重复记成 prop，只留 Unihan 没有的提案本编号
+            have = {(r[0], r[2]) for r in tables["charsrc"] if r[1] == "irg:T"}
+            dup = {r for r in rows if r[1] == "prop" and (r[0], r[2]) in have}
+            rows = [r for r in rows if r not in dup]
+            stats["zibiao-codes"]["prop_in_unihan"] = len(dup)
+        else:
+            rows = [r for r in rows if r[1] != "prop"]
         tables["charsrc"] += rows
         used_src.add(I.ZIBIAO_TAG)
+    if builder >= PROP_AGE_SINCE and (src / AGE_FILE).exists():
+        rows, stats["unicode:DerivedAge"] = I.derived_age((src / AGE_FILE).read_text(encoding="utf-8"),
+                                                          [r[0] for r in tables["chars"]])
+        tables["charsrc"] += rows
+        used_src.add(I.AGE_TAG)
 
     for fname, tag in (("cjkvi-twedu-variants.txt", "twedu"), ("cjkvi-hydzd-variants.txt", "hydzd"),
                        ("cjkvi-hydzd-borrowed.txt", "hydzd-borrowed"),
@@ -443,7 +467,9 @@ def build(src: Path, cfg: Path, out: Path, *, release: str = "", prev: str = "",
             stats[tag] = {"pairs": n}
     sha = content_sha(files)
     raw = {p.name: {"sha256": sha256_file(p), "bytes": p.stat().st_size}
-           for p in sorted(src.iterdir()) if p.name in S.SRC_FILES or p.name in (ZI_FILE, ZIBIAO_FILE)
+           for p in sorted(src.iterdir())
+           if (p.name in S.SRC_FILES and (p.name != AGE_FILE or builder >= PROP_AGE_SINCE))
+           or p.name in (ZI_FILE, ZIBIAO_FILE)
            or (builder >= S.SINCE_BUILDER["charsrc"] and p.name == ZIBIAO_CODES_FILE)} \
         if src.exists() else {}
     manifest = {
