@@ -107,3 +107,10 @@ def test_bundle_is_deterministic(tmp_path):
     os.utime(tmp_path / "d" / "pointer.json", (1, 1))
     b = bundle(tmp_path / "d", tmp_path / "2.tar.gz")
     assert a == b and (tmp_path / "1.tar.gz").read_bytes() == (tmp_path / "2.tar.gz").read_bytes()
+
+
+def test_book_lists_by_proposal_and_round():
+    rec = {"一": {"gb": ["G0-5027", "G1-5027"], "src": {"T": ["T1-4421"]}, "ws": ["WS2015-00013"]},
+           "丁": {"pr": ["T9-772A"], "gb": ["G1-3290"]}, "乙": {"src": {"G": ["G0-1"]}}}
+    out = site.book_lists(rec, {"G0": [], "G1": [], "T1": [], "T9": []})
+    assert out == {"G0": "一", "G1": "一丁", "T1": "一", "T9": "丁", "WS2015": "一"}

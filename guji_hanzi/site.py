@@ -197,6 +197,23 @@ def irgsrc_names(root=None) -> dict[str, list[str]]:
     return out
 
 
+def book_lists(rec: dict[str, dict], names) -> dict[str, str]:
+    """按「提案本」与 IRG 工作集轮次列字：`{G0: "一丁七…", T1: …, WS2024: …}`，每个值是按码位排好的字连成的串。
+    提案本取 `names`（来源名称表）里有的前缀：G 系看 `gb`，T 系看 Unihan 的 T 源 `src.T` 与字表的 `pr`；轮次看 `ws`。"""
+    acc: dict[str, set[str]] = defaultdict(set)
+    for ch, r in rec.items():
+        for code in r.get("gb", ()):
+            acc[code.split("-")[0]].add(ch)
+        for code in (r.get("src") or {}).get("T", ()):
+            acc[code.split("-")[0]].add(ch)
+        for code in r.get("pr", ()):
+            acc[code.split("-")[0]].add(ch)
+        for code in r.get("ws", ()):
+            acc[code.split("-")[0]].add(ch)
+    keep = set(names) | {k for k in acc if k.startswith("WS")}
+    return {k: "".join(sorted(v, key=ord)) for k, v in sorted(acc.items()) if k in keep}
+
+
 def leaf_atoms(root=None) -> frozenset[str]:
     """`config/dicts/leafatoms.txt`：不带 `#` 的行里每个字符是一个粒度停点。没有这张表时是空集（只在笔画与无 IDS 处停）。"""
     from . import hanzi_root
@@ -317,6 +334,12 @@ def export(db, out: Path, *, release: str = "", clean: bool = True, zid_root=Non
         name, n = _put(out, "d", "leaf", lr)
         files["d:leaf"], sizes[name] = name, n
 
+    names = irgsrc_names(repo_root)
+    lists = book_lists(rec, names)
+    for k, v in lists.items():
+        name, n = _put(out, "s", k, v)
+        files[f"s:{k}"], sizes[name] = name, n
+
     blocks: dict[str, int] = defaultdict(int)
     for ch, r in rec.items():
         if r.get("b"):
@@ -329,8 +352,10 @@ def export(db, out: Path, *, release: str = "", clean: bool = True, zid_root=Non
         index["font"] = font_name
     if glyph_index:
         index["glyph"] = glyph_index
-    if names := irgsrc_names(repo_root):
+    if names:
         index["srcnames"] = names
+    if lists:
+        index["books"] = {k: len(v) for k, v in lists.items()}
     index["agey"] = UNICODE_YEAR
     if reg and (base := basic_base(reg)) is not None:
         index["basic"] = {"base": base}
@@ -353,4 +378,4 @@ def changed_files(old: Path, new: Path) -> list[str]:
 
 
 __all__ = ["FORMAT", "records", "aliases", "zid_rows", "basic_base", "export", "changed_files", "irgsrc_names",
-           "leaf_rows", "leaf_atoms", "UNICODE_YEAR"]
+           "leaf_rows", "leaf_atoms", "book_lists", "UNICODE_YEAR"]
